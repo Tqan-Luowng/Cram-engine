@@ -308,6 +308,7 @@ export default function App() {
                 allQuestionsMap={allQuestionsMap}
                 imageBank={pack.images}
                 clusters={pack.clusters}
+                sourceDocId={pack?.meta?.sourceDocId || null}
                 initialCustomIds={customDrillIds}
                 onClearCustomIds={() => setCustomDrillIds(null)}
                 settings={progress?.settings}
@@ -325,6 +326,7 @@ export default function App() {
                 allQuestionsMap={allQuestionsMap}
                 imageBank={pack.images}
                 clusters={pack.clusters}
+                sourceDocId={pack?.meta?.sourceDocId || null}
                 settings={progress?.settings}
                 onUpdateSettings={handleUpdateSettings}
                 onRecordAnswer={handleRecordAnswer}

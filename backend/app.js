@@ -220,6 +220,72 @@ app.get('/api/cortex/documents/:docId/assets/:assetName', async (req, res) => {
   }
 });
 
+app.get('/api/cortex/documents', async (req, res) => {
+  try {
+    const r = await fetch(`${CORTEXPREP_URL}/api/v1/documents`, {
+      headers: cortexHeaders(),
+    });
+    const data = await r.json().catch(() => ([]));
+    if (!r.ok) {
+      return res.status(r.status).json({ error: data?.error?.message || `HTTP ${r.status}`, details: data?.error });
+    }
+    res.json(data);
+  } catch (err) {
+    res.status(502).json({ error: `Không gọi được CortexPrep API: ${err.message}` });
+  }
+});
+
+app.get('/api/cortex/documents/:docId/export-bundle', async (req, res) => {
+  try {
+    const { docId } = req.params;
+    const r = await fetch(
+      `${CORTEXPREP_URL}/api/v1/documents/${encodeURIComponent(docId)}/export-bundle`,
+      { headers: cortexHeaders() }
+    );
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      return res.status(r.status).json({ error: data?.error?.message || `HTTP ${r.status}`, details: data?.error });
+    }
+    res.json(data);
+  } catch (err) {
+    res.status(502).json({ error: `Không gọi được CortexPrep API: ${err.message}` });
+  }
+});
+
+app.delete('/api/cortex/documents/:docId', async (req, res) => {
+  try {
+    const { docId } = req.params;
+    const r = await fetch(
+      `${CORTEXPREP_URL}/api/v1/documents/${encodeURIComponent(docId)}`,
+      { method: 'DELETE', headers: cortexHeaders() }
+    );
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      return res.status(r.status).json({ error: data?.error?.message || `HTTP ${r.status}`, details: data?.error });
+    }
+    res.json(data);
+  } catch (err) {
+    res.status(502).json({ error: `Không gọi được CortexPrep API: ${err.message}` });
+  }
+});
+
+app.post('/api/cortex/jobs/summary', async (req, res) => {
+  try {
+    const r = await fetch(`${CORTEXPREP_URL}/api/v1/jobs/summary`, {
+      method: 'POST',
+      headers: cortexHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(req.body),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      return res.status(r.status).json({ error: data?.error?.message || `HTTP ${r.status}`, details: data?.error });
+    }
+    res.status(r.status).json(data);
+  } catch (err) {
+    res.status(502).json({ error: `Không gọi được CortexPrep API: ${err.message}` });
+  }
+});
+
 app.post('/api/cortex/jobs/cram-pack', async (req, res) => {
   try {
     const r = await fetch(`${CORTEXPREP_URL}/api/v1/jobs/cram-pack`, {

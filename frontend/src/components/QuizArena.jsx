@@ -35,6 +35,7 @@ export default function QuizArena({
   questions,
   allQuestionsMap,
   imageBank = {},
+  sourceDocId = null,
   initialCustomIds = null,
   onClearCustomIds,
   settings = {},
@@ -74,6 +75,9 @@ export default function QuizArena({
   const [deepExplainMap, setDeepExplainMap] = useState({});
   const [deepExplainLoading, setDeepExplainLoading] = useState(false);
   const [deepExplainError, setDeepExplainError] = useState('');
+  const [batchDiagnosis, setBatchDiagnosis] = useState(null);
+  const [batchDiagLoading, setBatchDiagLoading] = useState(false);
+  const [batchDiagError, setBatchDiagError] = useState('');
   const noteRef = useRef(null);
   const autoAdvTimer = useRef(null);
 
@@ -155,6 +159,7 @@ export default function QuizArena({
         ? currentOrder[currentAns.pickPos]
         : null;
       const res = await api.cortexExplainWrong({
+        ...(sourceDocId ? { doc_id: sourceDocId } : {}),
         wrong_items: [
           {
             question_id: String(currentQ.id),
@@ -176,6 +181,33 @@ export default function QuizArena({
       setDeepExplainError(err.message || 'Không gọi được CortexPrep API.');
     } finally {
       setDeepExplainLoading(false);
+    }
+  };
+
+  const handleDiagnoseDeathList = async () => {
+    if (batchDiagLoading || !queue.length) return;
+    setBatchDiagError('');
+    setBatchDiagLoading(true);
+    try {
+      const slice = queue.slice(0, 20).map((qid) => allQuestionsMap[qid]).filter(Boolean);
+      const res = await api.cortexExplainWrong({
+        ...(sourceDocId ? { doc_id: sourceDocId } : {}),
+        wrong_items: slice.map((q) => ({
+          question_id: String(q.id),
+          stem: q.stem,
+          options: q.options,
+          correct_index: q.correctIndex,
+          user_selected_index: null,
+          category: q.category || 'Chung',
+          was_guess: (q.guessCount || 0) > 0 && (q.wrongCount || 0) === 0,
+          short_explain: q.shortExplain || '',
+        })),
+      });
+      setBatchDiagnosis(res);
+    } catch (err) {
+      setBatchDiagError(err.message || 'Không gọi được CortexPrep API.');
+    } finally {
+      setBatchDiagLoading(false);
     }
   };
 
@@ -407,6 +439,17 @@ export default function QuizArena({
                     <option value={1}>1 lần đúng (gấp)</option>
                   </select>
                 </label>
+                {queue.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleDiagnoseDeathList}
+                    disabled={batchDiagLoading}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border border-indigo-300 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 disabled:opacity-50 cursor-pointer"
+                  >
+                    {batchDiagLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                    {batchDiagLoading ? 'Đang chẩn đoán...' : `Chẩn đoán lỗ hổng (${Math.min(20, queue.length)} câu)`}
+                  </button>
+                )}
               </div>
             ) : (
               <>
@@ -575,6 +618,58 @@ export default function QuizArena({
           </label>
         </div>
       </div>
+
+      {/* Death List Batch Diagnosis Panel */}
+      {isDeathMode && (batchDiagError || batchDiagnosis) && (
+        <div className="surface-card p-4 space-y-3 border border-indigo-200 dark:border-indigo-800 text-xs">
+          <div className="flex items-center justify-between gap-2">
+            <div className="font-bold text-sm text-indigo-700 dark:text-indigo-300 inline-flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4" />
+              Chẩn đoán lỗ hổng gốc từ CortexPrep
+            </div>
+            <button
+              type="button"
+              onClick={() => { setBatchDiagnosis(null); setBatchDiagError(''); }}
+              className="p-1 rounded hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          {batchDiagError && (
+            <div className="text-rose-600 dark:text-rose-400">{batchDiagError}</div>
+          )}
+          {batchDiagnosis?.weakness_patterns?.length > 0 && (
+            <div className="space-y-2">
+              <div className="font-bold">Nhóm lỗ hổng cần vá:</div>
+              {batchDiagnosis.weakness_patterns.map((wp, idx) => (
+                <div key={idx} className="p-2.5 rounded-lg bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/70 space-y-1 leading-relaxed">
+                  <div className="font-bold">{wp.topic} <span className="font-normal opacity-75">(câu: {wp.question_ids?.join(', ')})</span></div>
+                  <div><strong>Nguyên nhân gốc:</strong> {wp.root_cause}</div>
+                  <div className="text-emerald-700 dark:text-emerald-300"><strong>Cách hiểu đúng:</strong> {wp.conceptual_fix}</div>
+                </div>
+              ))}
+            </div>
+          )}
+          {batchDiagnosis?.explanations?.length > 0 && (
+            <div className="space-y-2">
+              <div className="font-bold">Giải thích chi tiết ({batchDiagnosis.explanations.length} câu):</div>
+              <div className="max-h-60 overflow-y-auto space-y-2 pr-1">
+                {batchDiagnosis.explanations.map((exp, idx) => (
+                  <div key={idx} className="p-2.5 rounded-lg border space-y-1 leading-relaxed" style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-subtle)' }}>
+                    <div className="font-bold">Câu ID #{exp.question_id}</div>
+                    <div><strong>Vì sao đúng:</strong> {exp.why_correct}</div>
+                    {exp.common_trap && <div><strong>Bẫy hay gặp:</strong> {exp.common_trap}</div>}
+                    {exp.mental_model_tip && <div className="text-indigo-700 dark:text-indigo-300 font-semibold">Mẹo bản chất: {exp.mental_model_tip}</div>}
+                    {exp.source_headings?.length > 0 && (
+                      <div className="text-[11px] opacity-75">Nguồn: {exp.source_headings.join(' · ')}</div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Arena + Collapsible Question Grid */}
       <div className="flex gap-4 items-start">
@@ -988,6 +1083,11 @@ export default function QuizArena({
                             {deepExplainMap[currentQ.id].mental_model_tip && (
                               <div className="text-indigo-700 dark:text-indigo-300 font-semibold">
                                 Cách nhớ bản chất: {deepExplainMap[currentQ.id].mental_model_tip}
+                              </div>
+                            )}
+                            {deepExplainMap[currentQ.id].source_headings?.length > 0 && (
+                              <div className="text-[11px] opacity-75">
+                                Nguồn tài liệu: {deepExplainMap[currentQ.id].source_headings.join(' · ')}
                               </div>
                             )}
                           </div>

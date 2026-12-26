@@ -119,6 +119,7 @@ function normalizePack(raw, fallbackId = 'custom-deck', customTitle) {
         createdAt: raw.meta?.createdAt || new Date().toISOString().slice(0, 10),
         learnerProfile: raw.meta?.learnerProfile || '',
         recommendedMinutes: Number(raw.meta?.recommendedMinutes || 60),
+        sourceDocId: raw.meta?.sourceDocId || null,
       },
       strategy: {
         summary: raw.strategy?.summary || 'Lộ trình 60 phút: Rà nhanh nhóm A → Đọc cụm nén B/C/TRAP → Làm đề mù → Xử tử câu sai → Chốt hạ.',

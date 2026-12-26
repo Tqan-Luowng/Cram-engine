@@ -1,0 +1,1774 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "deckId": "modern-server-side-development-with-nodejs-and-ai-trainer-cl",
+    "title": "Modern-Server-Side-Development-with-Nodejs-and-AI-Trainer-Classroom-Presentation",
+    "createdAt": "2026-12-26",
+    "learnerProfile": "Người học muốn hiểu sâu bản chất tài liệu.",
+    "recommendedMinutes": 60
+  },
+  "strategy": {
+    "summary": "Bộ đề Modern-Server-Side-Development-with-Nodejs-and-AI-Trainer-Classroom-Presentation tập trung sâu vào kiến trúc Node.js, lập trình bất đồng bộ, các module cốt lõi, Express.js và tích hợp dịch vụ AI. Với tỷ lệ câu hỏi bẫy cao (19/28), người học cần đặc biệt chú ý phân biệt các phương thức HTTP, cơ chế xử lý luồng sự kiện và các phương thức thao tác URL hoặc querystring.",
+    "timeAllocation": [
+      {
+        "phase": "triage",
+        "label": "Quét nhanh tổng quan đề",
+        "minutes": 5
+      },
+      {
+        "phase": "compress",
+        "label": "Ôn tập cốt lõi Module và Express",
+        "minutes": 15
+      },
+      {
+        "phase": "drill",
+        "label": "Luyện tập xử lý câu hỏi bẫy Async và AI",
+        "minutes": 20
+      },
+      {
+        "phase": "deathlist",
+        "label": "Xử lý vùng kiến trúc HTTP và Database",
+        "minutes": 12
+      },
+      {
+        "phase": "lastlook",
+        "label": "Rà soát lại các điểm mù",
+        "minutes": 8
+      }
+    ],
+    "eliminationRules": [
+      {
+        "id": "R1",
+        "title": "Loại trừ phương thức GET sai mục đích",
+        "spot": "Câu hỏi về GET vs. POST",
+        "action": "Loại ngay các đáp án nói GET dùng để truyền dữ liệu nhạy cảm hoặc ghi dữ liệu lớn vào body."
+      },
+      {
+        "id": "R2",
+        "title": "Nhận diện sai về Event Loop",
+        "spot": "Câu hỏi về Event Loop và bất đồng bộ",
+        "action": "Loại các đáp án cho rằng Node.js thực thi các tác vụ nặng theo cách đồng bộ chặn luồng chính."
+      },
+      {
+        "id": "R3",
+        "title": "Nhầm lẫn giữa các module built-in",
+        "spot": "Câu hỏi về querystring và url",
+        "action": "Loại các đáp án gán sai phương thức parse/decode hoặc dùng sai cú pháp trích xuất thành phần URL."
+      },
+      {
+        "id": "R4",
+        "title": "Sai lầm về kết nối AIaaS",
+        "spot": "Câu hỏi tích hợp AI trong Node.js",
+        "action": "Loại các phương án bỏ qua bước xác thực API Key hoặc không dùng biến môi trường .env để bảo mật."
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "cl_1",
+      "category": "Tổng quan",
+      "priority": "medium",
+      "title": "Tổng quan",
+      "mentalModel": "Tai lieu gioi thieu tong quan ve phat trien phia may chu (server-side) su dung Node.js va cac ky thuat AI. Noi dung bao gom kien truc client-server, vai tro va tam quan trong cua lap trinh server-side, kien truc web server, cung nhu cac dac diem va qua trinh cai dat cua Node.js.",
+      "keywordMap": [
+        {
+          "cue": "Server-side programming",
+          "target": "Programs running on the server to handle user instructions from the client"
+        },
+        {
+          "cue": "Node.js",
+          "target": "A modern server-side technology/programming language used for development"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "Static Websites",
+          "conceptB": "Dynamic Websites",
+          "distinction": "Static websites serve fixed content directly to users, whereas dynamic websites generate content in real-time based on user inputs, database interactions, and business logic."
+        }
+      ],
+      "questionIds": [
+        "1"
+      ]
+    },
+    {
+      "id": "cl_2",
+      "category": "Components and Functions of a Web Server",
+      "priority": "high",
+      "title": "Components and Functions of a Web Server",
+      "mentalModel": "A Web server processes client requests received via browsers and returns the requested pages by utilizing its hardware and software components. Its primary functions include storing, delivering, maintaining, and managing website content and access. Additionally, web servers operate through different architectures such as concurrent and single-process event-driven approaches depending on traffic.",
+      "keywordMap": [
+        {
+          "cue": "Hardware",
+          "target": "Connects the Web server to the network and enables data exchange"
+        },
+        {
+          "cue": "Software",
+          "target": "Processes client requests and responds with required information"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "Concurrent Approach",
+          "conceptB": "Single-Process-Event-Driven Approach",
+          "distinction": "Concurrent approach creates a thread for each request and suits heavy traffic, whereas single-process event-driven approach creates a single thread for all requests in a non-blocking manner and suits low traffic."
+        }
+      ],
+      "questionIds": [
+        "2"
+      ]
+    },
+    {
+      "id": "cl_4",
+      "category": "Objectives",
+      "priority": "medium",
+      "title": "Objectives",
+      "mentalModel": "Trang tài liệu này trình bày các mục tiêu học tập về Node.js, bao gồm kiến trúc, lợi ích, hạn chế, các ứng dụng dạng console, cấu trúc lập trình, cũng như so sánh giữa NPM và NVM. Ngoài ra, tài liệu còn giới thiệu về luồng công việc (workflow) của Node.js với event loop và cơ chế xử lý yêu cầu đồng thời.",
+      "keywordMap": [
+        {
+          "cue": "NPM",
+          "target": "Node Package Manager"
+        },
+        {
+          "cue": "NVM",
+          "target": "Node Version Manager"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "NPM",
+          "conceptB": "NVM",
+          "distinction": "NPM là trình quản lý gói (package manager) cho các thư viện Node.js, trong khi NVM là trình quản lý phiên bản (version manager) cho phép cài đặt và chuyển đổi giữa các phiên bản Node.js khác nhau."
+        }
+      ],
+      "questionIds": [
+        "3"
+      ]
+    },
+    {
+      "id": "cl_5",
+      "category": "Overview of REPL",
+      "priority": "high",
+      "title": "Overview of REPL",
+      "mentalModel": "Tài liệu giới thiệu về ứng dụng console trong Node.js, trong đó tập trung vào môi trường REPL (Read, Evaluate, Print, Loop) cho phép thực thi các đoạn mã nhỏ trực tiếp mà không cần tạo file .js. Ngoài ra, tài liệu cũng đề cập đến các lệnh REPL phổ biến và các cấu trúc lập trình cơ bản trong Node.js như kiểu dữ liệu, hàm và mảng.",
+      "keywordMap": [
+        {
+          "cue": "console.log()",
+          "target": "Display custom messages on the terminal"
+        },
+        {
+          "cue": "REPL",
+          "target": "Execute small code snippets directly without creating .js files"
+        },
+        {
+          "cue": ".help",
+          "target": "List all the REPL commands"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "Ctrl + c",
+          "conceptB": "Ctrl + c twice / Ctrl + d",
+          "distinction": "Nấn Ctrl + c một lần dùng để hủy lệnh hiện tại, trong khi nhấn Ctrl + c hai lần hoặc Ctrl + d dùng để thoát khỏi REPL."
+        },
+        {
+          "conceptA": ".break",
+          "conceptB": ".clear",
+          "distinction": "Cả hai lệnh đều dùng để thoát khỏi ngữ cảnh biểu thức nhiều dòng hoặc hủy bỏ lệnh đang nhập, thường được dùng thay thế cho nhau."
+        }
+      ],
+      "questionIds": [
+        "4"
+      ]
+    },
+    {
+      "id": "cl_7",
+      "category": "Types of Modules in Node.js",
+      "priority": "high",
+      "title": "Types of Modules in Node.js",
+      "mentalModel": "Node.js modules are reusable blocks of code divided into core, local, and third-party modules. Modules can be imported into applications using the require function and applied with various built-in methods, such as file system operations. Additionally, packages act as containers to collect associated modules together as a single unit.",
+      "keywordMap": [
+        {
+          "cue": "Core Modules",
+          "target": "Installed along with the Node.js installation"
+        },
+        {
+          "cue": "Local Modules",
+          "target": "Created locally within the application and distributed via NPM"
+        },
+        {
+          "cue": "require",
+          "target": "Used to import modules and packages into the application"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "Local Modules",
+          "conceptB": "Third Party Modules",
+          "distinction": "Local modules are created locally within a Node.js application, whereas third-party modules are created by external parties, made available online, and installed via NPM."
+        },
+        {
+          "conceptA": "Modules",
+          "conceptB": "Packages",
+          "distinction": "A module is a reusable block of code with functions wrapped together, while a package is a container that collects all associated modules together as a single unit."
+        }
+      ],
+      "questionIds": [
+        "5"
+      ]
+    },
+    {
+      "id": "cl_8",
+      "category": "Web Frameworks",
+      "priority": "high",
+      "title": "Web Frameworks",
+      "mentalModel": "This section covers web frameworks in Node.js, detailing their definition, common frameworks like Express.js, and architectural models such as MVC and REST API. Additionally, it introduces Node.js utility modules including DNS, Path, OS, Net, and Domain for various system-level operations.",
+      "keywordMap": [
+        {
+          "cue": "repetitive code",
+          "target": "Web Frameworks"
+        },
+        {
+          "cue": "HTTP methods",
+          "target": "REST API"
+        },
+        {
+          "cue": "operating systems",
+          "target": "OS Module"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "MVC",
+          "conceptB": "Full Stack MVC",
+          "distinction": "MVC splits code logic into Model, View, and Controller to handle requests, whereas Full Stack MVC provides specialized libraries and tools for managing both front-end and back-end applications."
+        }
+      ],
+      "questionIds": [
+        "6"
+      ]
+    },
+    {
+      "id": "cl_9",
+      "category": "Summary",
+      "priority": "high",
+      "title": "Summary",
+      "mentalModel": "Tài liệu tóm tắt các khái niệm nền tảng về module trong Node.js, bao gồm module cốt lõi (core modules), module tự tạo và module bên thứ ba. Nội dung cũng giới thiệu về các gói (packages), framework, và các module xây dựng sẵn quan trọng như http để phát triển ứng dụng phía server.",
+      "keywordMap": [
+        {
+          "cue": "Core modules",
+          "target": "Built-in modules đi kèm với quá trình cài đặt Node.js"
+        },
+        {
+          "cue": "http module",
+          "target": "Sử dụng để tạo HTTP servers và thực hiện các HTTP requests"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "Modules",
+          "conceptB": "Packages",
+          "distinction": "Modules là tập hợp các hàm có thể sử dụng ngay, trong khi Packages là tập hợp của một hoặc nhiều module được cài đặt qua NPM."
+        }
+      ],
+      "questionIds": [
+        "10"
+      ]
+    },
+    {
+      "id": "cl_10",
+      "category": "Creating a Simple HTTP Server",
+      "priority": "high",
+      "title": "Creating a Simple HTTP Server",
+      "mentalModel": "Tài liệu trình bày các phương thức của http.ClientRequest và http.ServerResponse, các bước tạo một máy chủ HTTP đơn giản, tạo phản hồi HTML, thực hiện yêu cầu HTTP Client dùng phương thức GET, cũng như cách sử dụng module url để phân tích cú pháp URL.",
+      "keywordMap": [
+        {
+          "cue": "response.writeHead",
+          "target": "Thiet lập statusCode, statusMessage và headers cho phản hồi HTTP"
+        },
+        {
+          "cue": "url.parse()",
+          "target": "Phân tích chuỗi URL thành một đối tượng chứa các thành phần của URL"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "http.ClientRequest",
+          "conceptB": "http.ServerResponse",
+          "distinction": "ClientRequest đại diện cho yêu cầu được tạo từ client, trong khi ServerResponse dùng để gửi phản hồi từ server về cho client."
+        }
+      ],
+      "questionIds": [
+        "7"
+      ]
+    },
+    {
+      "id": "cl_11",
+      "category": "Building the URL",
+      "priority": "high",
+      "title": "Building the URL",
+      "mentalModel": "Tài liệu hướng dẫn xây dựng và trích xuất thành phần URL bằng Node.js thông qua phương thức url.format(), đồng thời giới thiệu module events cùng lớp EventEmitter để lập trình hướng sự kiện. Các phương thức quan trọng của events module bao gồm on, once, removeListener, setMaxListeners và emit dùng cho việc quản lý và phát sự kiện.",
+      "keywordMap": [
+        {
+          "cue": "url.format()",
+          "target": "Creates a URL string from a URL object or components"
+        },
+        {
+          "cue": "EventEmitter",
+          "target": "Core class in events module for event-driven programming"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "on()",
+          "conceptB": "once()",
+          "distinction": "Phương thức on() lắng nghe sự kiện liên tục mỗi khi nó xảy ra, trong khi once() chỉ lắng nghe sự kiện đó đúng một lần duy nhất rồi tự động gỡ bỏ."
+        }
+      ],
+      "questionIds": [
+        "8"
+      ]
+    },
+    {
+      "id": "cl_12",
+      "category": "Objectives",
+      "priority": "medium",
+      "title": "Objectives",
+      "mentalModel": "This section outlines the objectives and core concepts for Node.js session 5, focusing on built-in and local modules. Key topics include the purpose and usage of the querystring module, sending emails, uploading files, and working with local modules.",
+      "keywordMap": [
+        {
+          "cue": "parse",
+          "target": "URL query string to object"
+        },
+        {
+          "cue": "stringify",
+          "target": "Object to URL query string"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "parse",
+          "conceptB": "stringify",
+          "distinction": "parse converts a query string into an object, whereas stringify converts an object into a URL query string."
+        }
+      ],
+      "questionIds": [
+        "9"
+      ]
+    },
+    {
+      "id": "cl_13",
+      "category": "querystring.decode Method",
+      "priority": "high",
+      "title": "querystring.decode Method",
+      "mentalModel": "Phần tài liệu đề cập đến phương thức querystring.decode như một bí danh của querystring.parse, dùng để xử lý đầu vào thành đối tượng JavaScript. Ngoài ra, tài liệu còn giới thiệu querystring.encode là bí danh của querystring.stringify, cùng với các module nodemailer và formidable dùng để gửi email và tải lên tệp trong ứng dụng Node.js.",
+      "keywordMap": [
+        {
+          "cue": "querystring.decode",
+          "target": "alias for querystring.parse"
+        },
+        {
+          "cue": "querystring.encode",
+          "target": "alias for querystring.stringify"
+        },
+        {
+          "cue": "nodemailer",
+          "target": "third-party library for emails in Node.js"
+        },
+        {
+          "cue": "formidable",
+          "target": "third-party module for uploading files"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "querystring.decode",
+          "conceptB": "querystring.encode",
+          "distinction": "decode là bí danh của parse (chuyển chuỗi thành object), còn encode là bí danh của stringify (chuyển object thành chuỗi)."
+        }
+      ],
+      "questionIds": [
+        "11"
+      ]
+    },
+    {
+      "id": "cl_14",
+      "category": "Summary",
+      "priority": "high",
+      "title": "Summary",
+      "mentalModel": "The section summarizes key Node.js concepts including the querystring module for URL manipulation, third-party libraries like nodemailer for emails and formidable for file uploads, and local modules for code reusability using module.exports. It also introduces the fundamentals of server-side development with the Express.js framework.",
+      "keywordMap": [
+        {
+          "cue": "nodemailer",
+          "target": "email-related tasks"
+        },
+        {
+          "cue": "formidable",
+          "target": "file uploads"
+        },
+        {
+          "cue": "module.exports",
+          "target": "exporting local modules"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "parse and stringify",
+          "conceptB": "decode and encode",
+          "distinction": "They are core interchangeable methods within the querystring module used for converting between query strings and objects."
+        }
+      ],
+      "questionIds": [
+        "12"
+      ]
+    },
+    {
+      "id": "cl_15",
+      "category": "What is Express.js?",
+      "priority": "high",
+      "title": "What is Express.js? > for:",
+      "mentalModel": "Express.js is a minimalist Node.js framework used for server-side programming, web and mobile applications, and API development. It utilizes an architecture involving View, Controller, and Model layers alongside middleware, routers, and handler functions. Key components include request and response objects with specific properties for handling client interactions and installation via npm.",
+      "keywordMap": [
+        {
+          "cue": "server-side programming",
+          "target": "Node.js runtime environment"
+        },
+        {
+          "cue": "npm install express",
+          "target": "Installing Express.js framework"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "request object",
+          "conceptB": "response object",
+          "distinction": "The request object handles incoming data and requests from the client, while the response object generates and sends data back to the client."
+        }
+      ],
+      "questionIds": [
+        "17"
+      ]
+    },
+    {
+      "id": "cl_16",
+      "category": "GET vs. POST Methods",
+      "priority": "high",
+      "title": "GET vs. POST Methods",
+      "mentalModel": "Tài liệu so sánh hai phương thức HTTP chính là GET và POST, đồng thời giới thiệu các phương thức xử lý yêu cầu tương ứng trong ứng dụng web. GET truyền dữ liệu qua URL, hỗ trợ cache, chỉ dùng ký tự ASCII nhưng kém bảo mật hơn. Ngược lại, POST đặt dữ liệu trong request body, hỗ trợ lượng lớn dữ liệu mọi định dạng, không lưu history/cache và bảo mật tốt hơn.",
+      "keywordMap": [
+        {
+          "cue": "Appends the data to the URL",
+          "target": "GET Method"
+        },
+        {
+          "cue": "Encloses the data in the request body",
+          "target": "POST Method"
+        },
+        {
+          "cue": "Can be bookmarked",
+          "target": "GET Method"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "GET Method",
+          "conceptB": "POST Method",
+          "distinction": "GET appends data to the URL, supports caching, ASCII only, and offers low security; while POST encloses data in the request body, supports all data types, cannot be cached, and offers high security."
+        }
+      ],
+      "questionIds": [
+        "13"
+      ]
+    },
+    {
+      "id": "cl_17",
+      "category": "Summary [1-2]",
+      "priority": "high",
+      "title": "Summary [1-2]",
+      "mentalModel": "The section summarizes the core features and architecture of Express.js, a minimalist server-side framework for Node.js. It details the MVC architecture components (view, controller, model), the request processing pipeline, and the usage of request and response objects alongside routing functions like app.get and app.post.",
+      "keywordMap": [
+        {
+          "cue": "app.get",
+          "target": "Define handlers for GET requests"
+        },
+        {
+          "cue": "app.post",
+          "target": "Define handlers for POST requests"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "Request object",
+          "conceptB": "Response object",
+          "distinction": "The request object handles incoming data and details from the client such as URL and headers, while the response object is responsible for generating and sending data back to the client."
+        },
+        {
+          "conceptA": "View component",
+          "conceptB": "Model component",
+          "distinction": "The view component generates HTML content for the client, whereas the model component handles underlying data and business logic."
+        }
+      ],
+      "questionIds": [
+        "14"
+      ]
+    },
+    {
+      "id": "cl_18",
+      "category": "Objectives",
+      "priority": "medium",
+      "title": "Objectives",
+      "mentalModel": "# Server-side\n\n# Development with\n\n# Node.js\n\n# Session:\n\n# 7\n\n# Asynchronous\n\n# and\n\n# Synchronous\n\n# Programming\n\n# Modern Server-Side\n\n# Development with Node.js\n\n# and AI Techniques\n\n---\n\n© Aptech Limited\n\n# Objectiv",
+      "keywordMap": [],
+      "confusablePairs": [],
+      "questionIds": [
+        "15"
+      ]
+    },
+    {
+      "id": "cl_19",
+      "category": "Using the callback Function",
+      "priority": "high",
+      "title": "Using the callback Function",
+      "mentalModel": "The document introduces asynchronous programming concepts in Node.js, highlighting the use of callback functions to handle operations without blocking execution. It also briefly covers Promise states, async and await keywords, synchronous programming pitfalls, and the Event Loop in Node.js.",
+      "keywordMap": [
+        {
+          "cue": "callback function",
+          "target": "passed as an argument and called when the outer function completes"
+        },
+        {
+          "cue": "event loop",
+          "target": "manages asynchronous and non-blocking operations continuously"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "async",
+          "conceptB": "await",
+          "distinction": "async labels a function as asynchronous and enables it to return a Promise, whereas await pauses execution within an async function until a Promise is fulfilled or rejected."
+        }
+      ],
+      "questionIds": [
+        "16"
+      ]
+    },
+    {
+      "id": "cl_20",
+      "category": "Summary [1-2]",
+      "priority": "medium",
+      "title": "Summary [1-2]",
+      "mentalModel": "# Phases of the Event Loop\n13\nTimer\nPending callbacks\nIdle, ignore\nClose callbacks\nCheck\nPoll\nLoop\nPhases\n\n---\n\n© Aptech Limited\n\n# Summary [1-2]\n14\n\nIn an asynchronous programming model, tasks are executed simultaneous",
+      "keywordMap": [],
+      "confusablePairs": [],
+      "questionIds": [
+        "19"
+      ]
+    },
+    {
+      "id": "cl_21",
+      "category": "Overview",
+      "priority": "medium",
+      "title": "Overview",
+      "mentalModel": "# Overview\n3\nApp2\nAPI\nApp1\n1\n2\n4\n3\n5\n6\nUser\nCard\n![image](asset:pdf_p114_img1.png)\n![image](asset:pdf_p114_img2.png)\n![image](asset:pdf_p114_img3.png)\n![image](asset:pdf_p114_img4.png)\n![image](asset:pdf_p114_img5.png)\n!",
+      "keywordMap": [],
+      "confusablePairs": [],
+      "questionIds": [
+        "18"
+      ]
+    },
+    {
+      "id": "cl_22",
+      "category": "9",
+      "priority": "high",
+      "title": "9",
+      "mentalModel": "This section outlines the steps to create a simple HTTP and RESTful API using Node.js and Express.js, including schema and validator setup. It also summarizes key API concepts, types of APIs, and introduces the session objectives for integrating Node.js with MongoDB to perform CRUD operations.",
+      "keywordMap": [
+        {
+          "cue": "Node.js and Express.js",
+          "target": "Server-side development and building APIs"
+        },
+        {
+          "cue": "CRUD operations",
+          "target": "Database interaction with MongoDB using Node.js"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "HTTP API",
+          "conceptB": "RESTful API",
+          "distinction": "An HTTP API uses the HTTP protocol for communication, whereas a RESTful API is a specific type of HTTP API that strictly follows the architectural constraints and principles of REST."
+        }
+      ],
+      "questionIds": [
+        "20"
+      ]
+    },
+    {
+      "id": "cl_23",
+      "category": "Introduction to Database Connectivity",
+      "priority": "high",
+      "title": "Introduction to Database Connectivity",
+      "mentalModel": "Tài liệu giới thiệu về kết nối cơ sở dữ liệu sử dụng Node.js, bao gồm cả cơ sở dữ liệu quan hệ và phi quan hệ như MongoDB. Nó hướng dẫn cách thiết lập môi trường, thực hiện các thao tác CRUD, xây dựng Web API bằng Express.js, và sử dụng công cụ cURL để kiểm thử các điểm cuối API.",
+      "keywordMap": [
+        {
+          "cue": "Express.js",
+          "target": "Node.js Web framework for creating Web applications and APIs"
+        },
+        {
+          "cue": "cURL",
+          "target": "Command-line tool for transferring data over network protocols like HTTP"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "Relational Databases",
+          "conceptB": "Non-Relational Databases",
+          "distinction": "Relational databases use drivers like mysql or pg, while non-relational databases like MongoDB use drivers such as mongodb."
+        }
+      ],
+      "questionIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "cl_24",
+      "category": "Objectives",
+      "priority": "high",
+      "title": "Objectives",
+      "mentalModel": "This document outlines the objectives and core topics for integrating artificial intelligence into Node.js server-side development. It covers AIaaS providers, API and SDK connections, prompt engineering best practices, lightweight machine learning libraries, and ethical considerations. Furthermore, it highlights the role of AI in modern web backends and Node.js as an orchestration layer.",
+      "keywordMap": [
+        {
+          "cue": "Node.js",
+          "target": "Orchestration Layer for AI Models"
+        },
+        {
+          "cue": "AIaaS",
+          "target": "Artificial Intelligence as a Service"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "Cloud ML APIs",
+          "conceptB": "Self-hosted AI libraries",
+          "distinction": "Cloud ML APIs are external services accessed via network requests, whereas self-hosted AI libraries like TensorFlow.js run locally within the application environment."
+        }
+      ],
+      "questionIds": [
+        "22"
+      ]
+    },
+    {
+      "id": "cl_25",
+      "category": "Streaming and Real-time AI Responses",
+      "priority": "high",
+      "title": "Streaming and Real-time AI Responses",
+      "mentalModel": "Tài liệu giới thiệu các cơ chế xử lý phản hồi AI theo thời gian thực và trực tuyến trong ứng dụng Node.js, bao gồm Server-Sent Events (SSE), quản lý Backpressure và WebSocket. Đồng thời, tài liệu hướng dẫn cách kết nối ứng dụng Node.js với các dịch vụ AIaaS thông qua việc tạo khóa API, lưu trữ bảo mật bằng tệp .env, và so sánh hai phương pháp kết nối là REST API Approach và Provider’s SDK Approach.",
+      "keywordMap": [
+        {
+          "cue": ".env",
+          "target": "Store the API key securely in environment variables"
+        },
+        {
+          "cue": "SSE",
+          "target": "Mechanism for streaming AI responses over HTTP"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "REST API Approach",
+          "conceptB": "Provider’s SDK Approach",
+          "distinction": "REST API approach uses HTTP protocol with minimal setup and requires custom code for streaming and error handling, whereas Provider's SDK approach requires installing a specific package, offers native streaming support, and manages errors automatically."
+        }
+      ],
+      "questionIds": [
+        "24"
+      ]
+    },
+    {
+      "id": "cl_26",
+      "category": "Handling AI Responses",
+      "priority": "high",
+      "title": "Handling AI Responses",
+      "mentalModel": "Handling AI responses involves parsing outputs safely with try-catch blocks and validating them against predefined schemas using AJV to meet application standards. Additionally, securing the system requires sanitizing user inputs and implementing rate limiting on API calls. Various AI/ML libraries like TensorFlow.js, Brain.js, and ML.js provide specialized capabilities for deep learning, neural networks, and traditional machine learning models.",
+      "keywordMap": [
+        {
+          "cue": "try-catch",
+          "target": "Parsing AI responses safely"
+        },
+        {
+          "cue": "AJV",
+          "target": "Validating JSON Schema"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "TensorFlow.js",
+          "conceptB": "Brain.js",
+          "distinction": "TensorFlow.js is used for defining, training, and saving advanced deep learning models, whereas Brain.js is designed for building and training basic neural networks."
+        }
+      ],
+      "questionIds": [
+        "23"
+      ]
+    },
+    {
+      "id": "cl_31",
+      "category": "Node.js in Action",
+      "priority": "medium",
+      "title": "Node.js in Action",
+      "mentalModel": "Tài liệu giới thiệu về phát triển ứng dụng web hiện đại sử dụng Node.js, HTML, CSS và cơ sở dữ liệu MongoDB trong dự án Wonderland Widescreen. Nội dung bao gồm các bước xây dựng ứng dụng phía máy server, thiết kế giao diện, kết nối cơ sở dữ liệu đám mây và cấu trúc thư mục dự án.",
+      "keywordMap": [
+        {
+          "cue": "MovieCollectionCluster",
+          "target": "MongoDB database name for the project"
+        },
+        {
+          "cue": "Connection string",
+          "target": "Used to connect Node.js application to MongoDB cloud"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "Templates folder (.html files)",
+          "conceptB": "Views folder (.ejs files)",
+          "distinction": "Templates chứa các tệp HTML tĩnh, trong khi views chứa các tệp EJS dùng cho việc hiển thị động."
+        }
+      ],
+      "questionIds": [
+        "28"
+      ]
+    },
+    {
+      "id": "cl_32",
+      "category": "Installing Packages in the Project",
+      "priority": "high",
+      "title": "Installing Packages in the Project",
+      "mentalModel": "Tài liệu hướng dẫn các bước cài đặt gói phần mềm trong dự án Node.js, cấu trúc thư mục ứng dụng bao gồm thư mục Templates và node_modules, tạo các file HTML giao diện, cũng như cách chạy ứng dụng thông qua Command Prompt và trình duyệt. Phần tóm tắt cuối bài nhấn mạnh sự kết hợp giữa các công nghệ client-side và server-side, vai trò của cơ sở dữ liệu MongoDB và vị trí lưu trữ tiêu chuẩn cho các tệp trong dự án.",
+      "keywordMap": [
+        {
+          "cue": "package.json",
+          "target": "Initialize a new Node.js project"
+        },
+        {
+          "cue": "node_modules",
+          "target": "Contains installed packages"
+        },
+        {
+          "cue": "Templates",
+          "target": "Contains HTML files"
+        },
+        {
+          "cue": "localhost:3000/",
+          "target": "Accessing the running application in browser"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "Templates folder",
+          "conceptB": "node_modules",
+          "distinction": "Templates chứa các tệp giao diện HTML và EJS, trong khi node_modules chứa các gói Node.js được cài đặt tự động."
+        }
+      ],
+      "questionIds": [
+        "25"
+      ]
+    },
+    {
+      "id": "cl_33",
+      "category": "Development with",
+      "priority": "medium",
+      "title": "Development with",
+      "mentalModel": "Tai lieu huong dan phat trien ung dung Node.js hien dai ket hop ky thuat AI, tap trung vao viec tao cac trang web (nhu form xoa phim, cap nhat ghe, dang nhap admin va user), quan ly file ung dung chinh, dua ma nguon len kho GitHub va trien khai ung dung len nen tang Render.",
+      "keywordMap": [
+        {
+          "cue": "GitHub repository",
+          "target": "Upload web application to enable global access"
+        },
+        {
+          "cue": "Render",
+          "target": "Deploy applications on cloud"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "GitHub",
+          "conceptB": "Render",
+          "distinction": "GitHub la noi luu tru ma nguon, trong khi Render la nen tang cloud de trien khai ung dung tu kho GitHub."
+        }
+      ],
+      "questionIds": [
+        "26"
+      ]
+    },
+    {
+      "id": "cl_34",
+      "category": "Accessing the Application in Web Browser",
+      "priority": "high",
+      "title": "Accessing the Application in Web Browser",
+      "mentalModel": "The section covers how to access and interact with the deployed movie application in a web browser by performing core dashboard actions such as adding movies, updating seats, booking seats, deleting movies, and admin login. Additionally, the summary highlights technical components like EJS files for HTML markups, passport middleware for authentication, express-session for user sessions, GitHub for version control, and Render for cloud deployment.",
+      "keywordMap": [
+        {
+          "cue": "views folder",
+          "target": "Stores the .ejs files"
+        },
+        {
+          "cue": "passport middleware",
+          "target": "Used for user session and authentication"
+        },
+        {
+          "cue": "Render",
+          "target": "Used to deploy Web applications on the cloud"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "Update Seats",
+          "conceptB": "Book Seats",
+          "distinction": "Update seats is managed via the update seats details page, while book seats involves selecting a specific movie and entering the number of seats to reserve."
+        }
+      ],
+      "questionIds": [
+        "27"
+      ]
+    }
+  ],
+  "images": {
+    "pdf_p1_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p1_img1.jpeg",
+    "pdf_p1_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p1_img2.jpeg",
+    "pdf_p2_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p2_img1.jpeg",
+    "pdf_p3_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p3_img1.jpeg",
+    "pdf_p5_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p5_img1.png",
+    "pdf_p5_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p5_img2.png",
+    "pdf_p5_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p5_img3.png",
+    "pdf_p5_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p5_img4.png",
+    "pdf_p5_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p5_img5.png",
+    "pdf_p5_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p5_img6.png",
+    "pdf_p5_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p5_img7.png",
+    "pdf_p5_img8.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p5_img8.png",
+    "pdf_p5_img9.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p5_img9.png",
+    "pdf_p5_img10.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p5_img10.png",
+    "pdf_p5_img11.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p5_img11.png",
+    "pdf_p5_img12.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p5_img12.png",
+    "pdf_p8_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p8_img1.png",
+    "pdf_p8_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p8_img2.png",
+    "pdf_p8_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p8_img3.png",
+    "pdf_p8_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p8_img4.png",
+    "pdf_p8_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p8_img5.png",
+    "pdf_p8_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p8_img6.png",
+    "pdf_p8_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p8_img7.png",
+    "pdf_p8_img8.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p8_img8.png",
+    "pdf_p8_img9.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p8_img9.png",
+    "pdf_p8_img10.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p8_img10.png",
+    "pdf_p10_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p10_img1.png",
+    "pdf_p11_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p11_img1.png",
+    "pdf_p11_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p11_img2.png",
+    "pdf_p11_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p11_img3.png",
+    "pdf_p11_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p11_img4.png",
+    "pdf_p11_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p11_img5.png",
+    "pdf_p11_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p11_img6.png",
+    "pdf_p16_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p16_img1.jpeg",
+    "pdf_p18_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p18_img1.png",
+    "pdf_p19_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p19_img1.jpeg",
+    "pdf_p19_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p19_img2.jpeg",
+    "pdf_p19_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p19_img3.png",
+    "pdf_p19_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p19_img4.png",
+    "pdf_p19_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p19_img5.png",
+    "pdf_p19_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p19_img6.png",
+    "pdf_p19_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p19_img7.png",
+    "pdf_p27_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p27_img1.jpeg",
+    "pdf_p27_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p27_img2.jpeg",
+    "pdf_p35_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p35_img1.png",
+    "pdf_p35_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p35_img2.png",
+    "pdf_p35_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p35_img3.png",
+    "pdf_p35_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p35_img4.png",
+    "pdf_p35_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p35_img5.png",
+    "pdf_p35_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p35_img6.png",
+    "pdf_p38_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p38_img1.jpeg",
+    "pdf_p38_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p38_img2.jpeg",
+    "pdf_p38_img3.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p38_img3.jpeg",
+    "pdf_p40_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p40_img1.png",
+    "pdf_p45_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p45_img1.png",
+    "pdf_p45_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p45_img2.png",
+    "pdf_p45_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p45_img3.png",
+    "pdf_p45_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p45_img4.png",
+    "pdf_p45_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p45_img5.png",
+    "pdf_p48_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p48_img1.jpeg",
+    "pdf_p51_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p51_img1.png",
+    "pdf_p51_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p51_img2.png",
+    "pdf_p53_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img1.png",
+    "pdf_p53_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img2.png",
+    "pdf_p53_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img3.png",
+    "pdf_p53_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img4.png",
+    "pdf_p53_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img5.png",
+    "pdf_p53_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img6.png",
+    "pdf_p53_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img7.png",
+    "pdf_p53_img8.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img8.png",
+    "pdf_p53_img9.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img9.png",
+    "pdf_p53_img10.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img10.png",
+    "pdf_p53_img11.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img11.png",
+    "pdf_p53_img12.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img12.png",
+    "pdf_p53_img13.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img13.png",
+    "pdf_p53_img14.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img14.png",
+    "pdf_p53_img15.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img15.png",
+    "pdf_p53_img16.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img16.png",
+    "pdf_p53_img17.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img17.png",
+    "pdf_p53_img18.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img18.png",
+    "pdf_p53_img19.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img19.png",
+    "pdf_p53_img20.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img20.png",
+    "pdf_p53_img21.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img21.png",
+    "pdf_p53_img22.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img22.png",
+    "pdf_p53_img23.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img23.png",
+    "pdf_p53_img24.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img24.png",
+    "pdf_p53_img25.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img25.png",
+    "pdf_p53_img26.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img26.png",
+    "pdf_p53_img27.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p53_img27.png",
+    "pdf_p56_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p56_img1.png",
+    "pdf_p56_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p56_img2.png",
+    "pdf_p56_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p56_img3.png",
+    "pdf_p56_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p56_img4.png",
+    "pdf_p56_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p56_img5.png",
+    "pdf_p56_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p56_img6.png",
+    "pdf_p57_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p57_img1.png",
+    "pdf_p57_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p57_img2.png",
+    "pdf_p57_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p57_img3.png",
+    "pdf_p57_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p57_img4.png",
+    "pdf_p57_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p57_img5.png",
+    "pdf_p57_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p57_img6.png",
+    "pdf_p60_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p60_img1.png",
+    "pdf_p60_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p60_img2.png",
+    "pdf_p60_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p60_img3.png",
+    "pdf_p60_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p60_img4.png",
+    "pdf_p60_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p60_img5.png",
+    "pdf_p60_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p60_img6.png",
+    "pdf_p60_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p60_img7.png",
+    "pdf_p60_img8.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p60_img8.png",
+    "pdf_p62_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p62_img1.png",
+    "pdf_p62_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p62_img2.png",
+    "pdf_p62_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p62_img3.png",
+    "pdf_p62_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p62_img4.png",
+    "pdf_p62_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p62_img5.png",
+    "pdf_p62_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p62_img6.png",
+    "pdf_p62_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p62_img7.png",
+    "pdf_p71_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p71_img1.jpeg",
+    "pdf_p71_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p71_img2.png",
+    "pdf_p71_img3.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p71_img3.jpeg",
+    "pdf_p71_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p71_img4.png",
+    "pdf_p72_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p72_img1.jpeg",
+    "pdf_p72_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p72_img2.jpeg",
+    "pdf_p76_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p76_img1.jpeg",
+    "pdf_p76_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p76_img2.jpeg",
+    "pdf_p76_img3.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p76_img3.jpeg",
+    "pdf_p76_img4.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p76_img4.jpeg",
+    "pdf_p76_img5.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p76_img5.jpeg",
+    "pdf_p76_img6.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p76_img6.jpeg",
+    "pdf_p76_img7.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p76_img7.jpeg",
+    "pdf_p76_img8.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p76_img8.jpeg",
+    "pdf_p82_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p82_img1.png",
+    "pdf_p82_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p82_img2.png",
+    "pdf_p82_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p82_img3.png",
+    "pdf_p82_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p82_img4.png",
+    "pdf_p82_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p82_img5.png",
+    "pdf_p82_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p82_img6.png",
+    "pdf_p82_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p82_img7.png",
+    "pdf_p82_img8.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p82_img8.png",
+    "pdf_p85_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p85_img1.jpeg",
+    "pdf_p85_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p85_img2.png",
+    "pdf_p92_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p92_img1.png",
+    "pdf_p92_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p92_img2.png",
+    "pdf_p92_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p92_img3.png",
+    "pdf_p92_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p92_img4.png",
+    "pdf_p94_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p94_img1.png",
+    "pdf_p94_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p94_img2.png",
+    "pdf_p94_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p94_img3.png",
+    "pdf_p94_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p94_img4.png",
+    "pdf_p99_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p99_img1.png",
+    "pdf_p99_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p99_img2.png",
+    "pdf_p99_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p99_img3.png",
+    "pdf_p99_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p99_img4.png",
+    "pdf_p99_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p99_img5.png",
+    "pdf_p99_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p99_img6.png",
+    "pdf_p99_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p99_img7.png",
+    "pdf_p99_img8.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p99_img8.png",
+    "pdf_p99_img9.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p99_img9.png",
+    "pdf_p100_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p100_img1.png",
+    "pdf_p100_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p100_img2.png",
+    "pdf_p100_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p100_img3.png",
+    "pdf_p100_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p100_img4.png",
+    "pdf_p100_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p100_img5.png",
+    "pdf_p100_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p100_img6.png",
+    "pdf_p100_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p100_img7.png",
+    "pdf_p100_img8.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p100_img8.png",
+    "pdf_p100_img9.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p100_img9.png",
+    "pdf_p103_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p103_img1.jpeg",
+    "pdf_p103_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p103_img2.jpeg",
+    "pdf_p103_img3.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p103_img3.jpeg",
+    "pdf_p106_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p106_img1.jpeg",
+    "pdf_p114_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img1.png",
+    "pdf_p114_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img2.png",
+    "pdf_p114_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img3.png",
+    "pdf_p114_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img4.png",
+    "pdf_p114_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img5.png",
+    "pdf_p114_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img6.png",
+    "pdf_p114_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img7.png",
+    "pdf_p114_img8.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img8.png",
+    "pdf_p114_img9.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img9.png",
+    "pdf_p114_img10.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img10.png",
+    "pdf_p114_img11.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img11.png",
+    "pdf_p114_img12.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img12.png",
+    "pdf_p114_img13.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img13.png",
+    "pdf_p114_img14.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img14.png",
+    "pdf_p114_img15.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img15.png",
+    "pdf_p114_img16.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img16.png",
+    "pdf_p114_img17.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img17.png",
+    "pdf_p114_img18.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p114_img18.png",
+    "pdf_p118_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p118_img1.jpeg",
+    "pdf_p118_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p118_img2.jpeg",
+    "pdf_p118_img3.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p118_img3.jpeg",
+    "pdf_p120_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p120_img1.png",
+    "pdf_p120_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p120_img2.png",
+    "pdf_p120_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p120_img3.png",
+    "pdf_p120_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p120_img4.png",
+    "pdf_p120_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p120_img5.png",
+    "pdf_p129_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p129_img1.jpeg",
+    "pdf_p129_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p129_img2.png",
+    "pdf_p129_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p129_img3.png",
+    "pdf_p129_img4.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p129_img4.jpeg",
+    "pdf_p129_img5.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p129_img5.jpeg",
+    "pdf_p129_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p129_img6.png",
+    "pdf_p129_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p129_img7.png",
+    "pdf_p129_img8.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p129_img8.png",
+    "pdf_p129_img9.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p129_img9.png",
+    "pdf_p134_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p134_img1.png",
+    "pdf_p134_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p134_img2.png",
+    "pdf_p134_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p134_img3.png",
+    "pdf_p135_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p135_img1.png",
+    "pdf_p135_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p135_img2.png",
+    "pdf_p136_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p136_img1.png",
+    "pdf_p136_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p136_img2.jpeg",
+    "pdf_p136_img3.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p136_img3.jpeg",
+    "pdf_p136_img4.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p136_img4.jpeg",
+    "pdf_p136_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p136_img5.png",
+    "pdf_p136_img6.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p136_img6.jpeg",
+    "pdf_p136_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p136_img7.png",
+    "pdf_p137_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p137_img1.png",
+    "pdf_p137_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p137_img2.png",
+    "pdf_p137_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p137_img3.png",
+    "pdf_p137_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p137_img4.png",
+    "pdf_p137_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p137_img5.png",
+    "pdf_p137_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p137_img6.png",
+    "pdf_p139_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p139_img1.jpeg",
+    "pdf_p140_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p140_img1.png",
+    "pdf_p140_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p140_img2.jpeg",
+    "pdf_p140_img3.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p140_img3.jpeg",
+    "pdf_p140_img4.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p140_img4.jpeg",
+    "pdf_p140_img5.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p140_img5.jpeg",
+    "pdf_p141_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p141_img1.jpeg",
+    "pdf_p141_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p141_img2.jpeg",
+    "pdf_p141_img3.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p141_img3.jpeg",
+    "pdf_p141_img4.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p141_img4.jpeg",
+    "pdf_p146_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p146_img1.jpeg",
+    "pdf_p152_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p152_img1.jpeg",
+    "pdf_p152_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p152_img2.jpeg",
+    "pdf_p152_img3.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p152_img3.jpeg",
+    "pdf_p152_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p152_img4.png",
+    "pdf_p152_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p152_img5.png",
+    "pdf_p153_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p153_img1.jpeg",
+    "pdf_p153_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p153_img2.jpeg",
+    "pdf_p153_img3.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p153_img3.jpeg",
+    "pdf_p153_img4.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p153_img4.jpeg",
+    "pdf_p153_img5.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p153_img5.jpeg",
+    "pdf_p158_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p158_img1.png",
+    "pdf_p160_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img1.jpeg",
+    "pdf_p160_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img2.png",
+    "pdf_p160_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img3.png",
+    "pdf_p160_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img4.png",
+    "pdf_p160_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img5.png",
+    "pdf_p160_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img6.png",
+    "pdf_p160_img7.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img7.jpeg",
+    "pdf_p160_img8.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img8.jpeg",
+    "pdf_p160_img9.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img9.jpeg",
+    "pdf_p160_img10.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img10.jpeg",
+    "pdf_p160_img11.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img11.jpeg",
+    "pdf_p160_img12.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img12.jpeg",
+    "pdf_p160_img13.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img13.jpeg",
+    "pdf_p160_img14.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p160_img14.png",
+    "pdf_p161_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p161_img1.jpeg",
+    "pdf_p164_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p164_img1.png",
+    "pdf_p164_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p164_img2.jpeg",
+    "pdf_p164_img3.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p164_img3.jpeg",
+    "pdf_p164_img4.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p164_img4.jpeg",
+    "pdf_p164_img5.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p164_img5.jpeg",
+    "pdf_p164_img6.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p164_img6.jpeg",
+    "pdf_p164_img7.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p164_img7.jpeg",
+    "pdf_p169_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p169_img1.png",
+    "pdf_p169_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p169_img2.png",
+    "pdf_p169_img3.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p169_img3.png",
+    "pdf_p169_img4.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p169_img4.png",
+    "pdf_p169_img5.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p169_img5.png",
+    "pdf_p169_img6.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p169_img6.png",
+    "pdf_p169_img7.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p169_img7.png",
+    "pdf_p169_img8.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p169_img8.png",
+    "pdf_p169_img9.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p169_img9.png",
+    "pdf_p170_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p170_img1.png",
+    "pdf_p170_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p170_img2.jpeg",
+    "pdf_p173_img1.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p173_img1.png",
+    "pdf_p173_img2.png": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p173_img2.png",
+    "pdf_p174_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p174_img1.jpeg",
+    "pdf_p174_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p174_img2.jpeg",
+    "pdf_p174_img3.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p174_img3.jpeg",
+    "pdf_p174_img4.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p174_img4.jpeg",
+    "pdf_p174_img5.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p174_img5.jpeg",
+    "pdf_p174_img6.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p174_img6.jpeg",
+    "pdf_p180_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p180_img1.jpeg",
+    "pdf_p181_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p181_img1.jpeg",
+    "pdf_p182_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p182_img1.jpeg",
+    "pdf_p183_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p183_img1.jpeg",
+    "pdf_p183_img2.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p183_img2.jpeg",
+    "pdf_p187_img1.jpeg": "/api/cortex/documents/doc_8b8aa84067cd/assets/pdf_p187_img1.jpeg"
+  },
+  "questions": [
+    {
+      "id": "1",
+      "num": 1,
+      "category": "Tổng quan",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_1",
+      "stem": "Khi xây dựng một trang web thương mại điện tử cần hiển thị lịch sử mua hàng cá nhân hóa cho từng người dùng, tại sao lập trình viên bắt buộc phải sử dụng kiến trúc hoặc công nghệ lập trình phía máy chủ (server-side)?",
+      "options": [
+        "Vì trình duyệt của người dùng chỉ hỗ trợ hiển thị giao diện HTML tĩnh và không có khả năng kết nối Internet.",
+        "Vì các tác vụ như xử lý thanh toán, tương tác cơ sở dữ liệu và tạo nội dung động theo thời gian thực cần thực thi bảo mật trên máy chủ.",
+        "Vì lập trình phía client (máy khách) hoàn toàn bị cấm sử dụng các ngôn ngữ như JavaScript để tương tác với người dùng.",
+        "Vì các trang web tĩnh luôn có tốc độ tải trang chậm hơn và không thể hiển thị hình ảnh sản phẩm."
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Server-side: Tương tác DB và logic nghiệp vụ",
+      "shortExplain": "Lập trình phía máy chủ là bắt buộc cho các tác vụ như xử lý thanh toán, tương tác database và tạo phản hồi động dựa trên dữ liệu người dùng. Các phương án khác sai vì hiểu sai chức năng cơ bản của client và server.",
+      "defaultMnemonic": "Xử lý dữ liệu nhạy cảm và logic phức tạp luôn cần đặt ở Server."
+    },
+    {
+      "id": "2",
+      "num": 2,
+      "category": "Components and Functions of a Web Server",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_2",
+      "stem": "Khi thiết kế kiến trúc xử lý yêu cầu cho một trang thương mại điện tử lớn với lượng truy cập rất cao và liên tục, kỹ sư nên chọn mô hình nào và tại sao?",
+      "options": [
+        "Single-Process-Event-Driven Approach, vì nó tạo duy nhất một luồng giúp tiết kiệm tài nguyên hệ thống tối đa.",
+        "Concurrent Approach, vì nó tạo một luồng riêng cho mỗi yêu cầu, phù hợp xử lý lưu lượng truy cập lớn.",
+        "Single-Process-Event-Driven Approach, vì cơ chế không đồng bộ (non-blocking) xử lý mọi tải nặng tốt hơn.",
+        "Concurrent Approach, vì mô hình này giới hạn chỉ một luồng duy nhất để tránh nghẽn cổ chai."
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Concurrent vs Single-Process",
+      "shortExplain": "Concurrent approach tạo một luồng cho mỗi yêu cầu và phù hợp với traffic nặng, trong khi Single-process event-driven dùng một luồng duy nhất và chỉ hợp với traffic thấp. Phương án A và D phát biểu sai đặc tính của mô hình.",
+      "defaultMnemonic": "Heavy traffic cần Concurrent (nhiều luồng), Low traffic dùng Single-process."
+    },
+    {
+      "id": "3",
+      "num": 3,
+      "category": "Phân biệt cặp dễ nhầm",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_4",
+      "stem": "Khi phát triển ứng dụng Node.js, bạn muốn chuyển đổi qua lại giữa phiên bản Node.js v16 và v20 trên cùng một máy tính, đồng thời cài đặt các thư viện bên ngoài. Bạn nên sử dụng công cụ nào cho việc chuyển đổi phiên bản?",
+      "options": [
+        "Sử dụng NVM để chuyển đổi phiên bản Node.js và NPM để quản lý thư viện.",
+        "Sử dụng NPM để chuyển đổi phiên bản Node.js và NVM để quản lý thư viện.",
+        "Sử dụng cả NPM để vừa quản lý thư viện vừa chuyển đổi phiên bản.",
+        "Sử dụng cả NVM để quản lý phiên bản và quản lý thư viện."
+      ],
+      "correctIndex": 0,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "NVM quản lý phiên bản, NPM quản lý thư viện",
+      "shortExplain": "NVM (Node Version Manager) dùng để cài đặt và chuyển đổi các phiên bản Node.js, trong khi NPM (Node Package Manager) dùng để quản lý các gói thư viện. Nhầm lẫn giữa hai công cụ này là lỗi cơ bản.",
+      "defaultMnemonic": "NVM = Version Manager (Quản lý phiên bản), NPM = Package Manager (Quản lý gói)"
+    },
+    {
+      "id": "4",
+      "num": 4,
+      "category": "Phân biệt cặp dễ nhầm",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_5",
+      "stem": "Khi bạn đang nhập một biểu thức nhiều dòng hoặc muốn hủy lệnh đang dở dang trong Node.js REPL, thao tác phím tắt nào dưới đây sẽ ngay lập tức thoát hoàn toàn khỏi phiên làm việc của REPL?",
+      "options": [
+        "Nhấn phím Ctrl + c một lần",
+        "Nhấn phím Ctrl + c hai lần liên tiếp hoặc Ctrl + d",
+        "Sử dụng lệnh .break hoặc .clear",
+        "Sử dụng phím mũi tên lên để cuộn lại lệnh trước"
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Ctrl+c twice / Ctrl+d để thoát hẳn REPL",
+      "shortExplain": "Nhấn Ctrl + c một lần chỉ dùng để hủy dòng lệnh hiện tại, trong khi Ctrl + c hai lần hoặc Ctrl + d mới thực hiện thoát khỏi REPL. Các lệnh .break/.clear chỉ giúp hủy biểu thức hiện tại chứ không thoát ứng dụng.",
+      "defaultMnemonic": "Một lần hủy lệnh, hai lần hoặc D là biến mất (Thoát REPL)."
+    },
+    {
+      "id": "5",
+      "num": 5,
+      "category": "Types of Modules in Node.js",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_7",
+      "stem": "Khi xây dựng một ứng dụng Node.js, bạn tự viết một tập hợp các hàm xử lý logic nghiệp vụ riêng nằm trong thư mục của dự án. Loại module này được phân loại như thế nào và có điểm gì khác biệt cốt lõi so với third-party modules?",
+      "options": [
+        "Đây là Local Modules, được tạo cục bộ trong ứng dụng và có thể phân phối qua NPM.",
+        "Đây là Core Modules, được cài đặt sẵn cùng với môi trường Node.js.",
+        "Đây là Third Party Modules, do các bên ngoài tạo ra và tải trực tiếp từ internet.",
+        "Đây là Packages, đóng vai trò là một container chứa toàn bộ các module con."
+      ],
+      "correctIndex": 0,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Local vs Third Party",
+      "shortExplain": "Local modules tự tạo trong ứng dụng và có thể phân phối qua NPM, khác với third-party do bên thứ ba tạo ra.",
+      "defaultMnemonic": "Local tự làm, Third party bên ngoài."
+    },
+    {
+      "id": "6",
+      "num": 6,
+      "category": "Web Frameworks",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_8",
+      "stem": "Khi so sánh giữa mô hình MVC thông thường và Full Stack MVC trong Node.js, phát biểu nào sau đây phản ánh chính xác sự khác biệt cốt lõi và tránh được bẫy hiểu lầm?",
+      "options": [
+        "MVC thông thường chỉ dùng cho front-end, trong khi Full Stack MVC chỉ dùng cho back-end.",
+        "MVC tiêu chuẩn phân chia logic mã nguồn xử lý yêu cầu thành Model, View, Controller, còn Full Stack MVC cung cấp thêm các thư viện và công cụ chuyên biệt để quản lý đồng thời cả ứng dụng front-end và back-end.",
+        "Full Stack MVC loại bỏ hoàn toàn tầng Controller để tăng tốc độ xử lý dữ liệu trực tiếp.",
+        "MVC tiêu chuẩn tự động quản lý kết nối cơ sở dữ liệu còn Full Stack MVC thì không."
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "MVC vs Full Stack MVC",
+      "shortExplain": "MVC chia logic thành Model, View, Controller để xử lý request (như Express.js), còn Full Stack MVC bổ sung các công cụ toàn diện cho cả front-end và back-end. Phương án A sai vì MVC tiêu chuẩn thường xử lý ở back-end và render ra view.",
+      "defaultMnemonic": "MVC chia logic - Full Stack quản trị cả hai đầu."
+    },
+    {
+      "id": "7",
+      "num": 7,
+      "category": "Phân biệt cặp dễ nhầm",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_10",
+      "stem": "Khi xây dựng một ứng dụng web Node.js sử dụng module http, tại sao bạn cần phân biệt rõ ràng giữa http.ClientRequest và http.ServerResponse?",
+      "options": [
+        "ClientRequest dùng để gửi yêu cầu từ client đi, còn ServerResponse dùng để gửi phản hồi từ server về cho client.",
+        "ClientRequest và ServerResponse là hai tên gọi khác nhau của cùng một đối tượng luồng dữ liệu hai chiều.",
+        "ServerResponse dùng để tạo yêu cầu kết nối đến các API bên ngoài, còn ClientRequest dùng để trả về dữ liệu cho trình duyệt.",
+        "Cả hai đều có các phương thức viết dữ liệu y hệt nhau nên có thể dùng thay thế cho nhau trong mọi tình huống."
+      ],
+      "correctIndex": 0,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "ClientRequest: yêu cầu đi - ServerResponse: phản hồi về",
+      "shortExplain": "ClientRequest đại diện cho yêu cầu được tạo từ client, trong khi ServerResponse dùng để gửi phản hồi từ server về cho client. Các phương án khác nhầm lẫn vai trò hoặc cho rằng chúng giống nhau.",
+      "defaultMnemonic": "Client gửi đi request, Server trả về response."
+    },
+    {
+      "id": "8",
+      "num": 8,
+      "category": "Methods of the events Module",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_11",
+      "stem": "Khi xây dựng hệ thống thông báo bằng events module trong Node.js, bạn muốn một sự kiện chào mừng chỉ kích hoạt đúng một lần duy nhất cho mỗi người dùng khi họ đăng nhập, sau đó tự động hủy bộ lắng nghe để tiết kiệm tài nguyên. Phương thức nào của EventEmitter nên được sử dụng?",
+      "options": [
+        "Sử dụng phương thức on() và gọi removeListener() ngay bên trong callback.",
+        "Sử dụng phương thức once() vì nó tự động gỡ bỏ bộ lắng nghe ngay sau lần kích hoạt đầu tiên.",
+        "Sử dụng phương thức emit() kèm theo tham số đếm số lần gọi.",
+        "Sử dụng phương thức setMaxListeners(1) kết hợp với on()."
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "once() vs on()",
+      "shortExplain": "Phương thức once() được thiết kế chuyên biệt để lắng nghe sự kiện đúng một lần rồi tự động gỡ bỏ, trong khi on() sẽ lắng nghe liên tục mãi mãi nếu không tự tay xóa.",
+      "defaultMnemonic": "once la dung mot lan roi thoi"
+    },
+    {
+      "id": "9",
+      "num": 9,
+      "category": "Objectives",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_12",
+      "stem": "Trong module querystring của Node.js, phương thức nào dùng để chuyển đổi một URL query string thành một JavaScript object, và nhầm lẫn phổ biến nào cần tránh?",
+      "options": [
+        "Dùng querystring.stringify để chuyển query string thành object",
+        "Dùng querystring.parse để chuyển query string thành object",
+        "Dùng querystring.parse để chuyển object thành query string",
+        "Dùng querystring.escape để chuyển query string thành object"
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "parse converts query string to object",
+      "shortExplain": "Phuong thuc parse giup bien doi query string thanh object, nguoc lai stringify bien object thanh chuoi URL. Dap an A va C dao nguon dich nen la bay.",
+      "defaultMnemonic": "Parse la phan tich chuoi thanh object"
+    },
+    {
+      "id": "10",
+      "num": 10,
+      "category": "Modules vs Packages",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_9",
+      "stem": "Khi làm việc với Node.js, phát biểu nào sau đây chính xác nhất để phân biệt giữa Modules và Packages?",
+      "options": [
+        "Modules là tập hợp các hàm có thể sử dụng ngay, trong khi Packages là tập hợp một hoặc nhiều module được cài đặt qua NPM.",
+        "Packages là các module tích hợp sẵn đi kèm khi cài đặt Node.js, còn Modules phải được tải về thủ công từ internet.",
+        "Modules và Packages hoàn toàn là một khái niệm, chỉ khác nhau về tên gọi tùy thuộc vào phiên bản Node.js.",
+        "Packages chỉ chứa các hàm tiện ích cho hệ thống tệp, còn Modules chứa mã nguồn ứng dụng web."
+      ],
+      "correctIndex": 0,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Modules (hàm sẵn có) vs Packages (cài qua NPM)",
+      "shortExplain": "Modules là tập hợp các hàm có sẵn để sử dụng ngay, còn Packages gồm một hoặc nhiều module được quản lý và cài đặt thông qua công cụ NPM.",
+      "defaultMnemonic": "Module là đồ có sẵn, Package là gói quà cài qua NPM."
+    },
+    {
+      "id": "11",
+      "num": 11,
+      "category": "Phân biệt cặp dễ nhầm (A vs B)",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_13",
+      "stem": "Trong Node.js, phương thức querystring.decode có bản chất là gì khi so sánh với querystring.encode?",
+      "options": [
+        "querystring.decode là bí danh của parse giúp chuyển đổi chuỗi truy vấn URL thành đối tượng JavaScript, trong khi encode là bí danh của stringify.",
+        "querystring.decode là bí danh của stringify giúp chuyển đổi đối tượng JavaScript thành chuỗi truy vấn URL.",
+        "Cả hai phương thức decode và encode đều dùng để tuần tự hóa đối tượng JavaScript thành chuỗi URL.",
+        "Cả hai phương thức decode và encode đều dùng để phân tích cú pháp chuỗi URL thành mảng giá trị đơn thuần."
+      ],
+      "correctIndex": 0,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "decode la parse, encode la stringify",
+      "shortExplain": "querystring.decode thực chất là một bí danh cho querystring.parse (chuyển chuỗi thành object), ngược lại encode là bí danh của stringify.",
+      "defaultMnemonic": "Decode la Doc chuoi ra Object, Encode la Ep Object thanh chuoi."
+    },
+    {
+      "id": "12",
+      "num": 12,
+      "category": "Summary",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_14",
+      "stem": "Trong module querystring của Node.js, hai phương thức parse và stringify thực hiện chức năng cơ bản nào khi xử lý chuỗi truy vấn trong URL?",
+      "options": [
+        "Chuyển đổi qua lại giữa chuỗi truy vấn URL và đối tượng JavaScript.",
+        "Mã hóa và giải mã các ký tự đặc biệt trong URL để bảo mật.",
+        "Đọc và ghi tệp tin cấu hình trực tiếp từ hệ thống cục bộ.",
+        "Gửi và nhận email thông qua thư viện bên thứ ba như nodemailer."
+      ],
+      "correctIndex": 0,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "parse và stringify trong querystring",
+      "shortExplain": "Phương thức parse chuyển chuỗi truy vấn thành đối tượng, ngược lại stringify chuyển đối tượng thành chuỗi truy vấn, giúp thao tác dữ liệu URL dễ dàng.",
+      "defaultMnemonic": "Parse la tach chuoi thanh object, stringify la gop object thanh chuoi."
+    },
+    {
+      "id": "13",
+      "num": 13,
+      "category": "GET vs. POST Methods",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_16",
+      "stem": "Khi bạn cần gửi một lượng lớn dữ liệu nhạy cảm bao gồm cả định dạng nhị phân (như hình ảnh hoặc file) lên server, phương thức HTTP nào nên được chọn và tại sao?",
+      "options": [
+        "Dùng GET vì nó gửi dữ liệu qua URL giúp dễ dàng kiểm tra và bookmark lại trang.",
+        "Dùng POST vì nó bao bọc dữ liệu trong phần body của request, hỗ trợ mọi kiểu dữ liệu và bảo mật tốt hơn.",
+        "Dùng GET vì nó chỉ cho phép ký tự ASCII giúp truyền tải dữ liệu nhanh chóng và an toàn tuyệt đối.",
+        "Dùng POST vì nó cho phép cache lại request trên trình duyệt để tối ưu hóa tốc độ tải file."
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "POST body request large data security",
+      "shortExplain": "POST đưa dữ liệu vào request body, hỗ trợ mọi kiểu dữ liệu và an toàn hơn, trong khi GET giới hạn ASCII, lộ dữ liệu trên URL và không phù hợp gửi dữ liệu lớn.",
+      "defaultMnemonic": "POST to Body, GET to URL"
+    },
+    {
+      "id": "14",
+      "num": 14,
+      "category": "Summary [1-2]",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_17",
+      "stem": "Khi phát triển ứng dụng web với Express.js, thành phần nào chịu trách nhiệm xử lý logic dữ liệu, tương tác với nguồn dữ liệu cơ sở và hoạt động độc lập hoàn toàn với việc sinh ra mã HTML cho giao diện người dùng?",
+      "options": [
+        "View component",
+        "Controller component",
+        "Model component",
+        "Middleware component"
+      ],
+      "correctIndex": 2,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Model component vs View component",
+      "shortExplain": "Model component quản lý dữ liệu và business logic. View component mới là thành phần tạo ra nội dung HTML gửi về client. Lựa chọn View là bẫy vì nhầm lẫn giữa hiển thị và dữ liệu.",
+      "defaultMnemonic": "Model lo dữ liệu, View lo giao diện."
+    },
+    {
+      "id": "15",
+      "num": 15,
+      "category": "Objectives",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_18",
+      "stem": "Khi xay dung ung dung web voi Node.js, tai sao mo hinh lap trinh bat dong bo (asynchronous) lai duoc khuyen nghi su dung cho cac tac vu I/O hoac thao tac mang thay vi mo hinh dong bo (synchronous)?",
+      "options": [
+        "Vi mo hinh bat dong bo tuan theo kien truc blocking giup xu ly tuan tu chinh xac hon.",
+        "Vi mo hinh bat dong bo tuan theo kien truc non-blocking giup giu cho ung dung luon phu hoi va khong bi dung lai.",
+        "Vi mo hinh dong bo xu ly cac tac vu I/O nhanh hon nhung ton nhieu bo nho hon.",
+        "Vi mo hinh dong bo ho tro thuc thi dong thoi nhieu yeu cau mang va cai thiện trai nghiem nguoi dung."
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Asynchronous = Non-blocking = Responsive",
+      "shortExplain": "Mo hinh bat dong bo su dung kien truc non-blocking, giup ung dung khong bi treo (unresponsive) khi thuc hien cac tac vu mat nhieu thoi gian nhu I/O hoac mang. Cac phuong an khac nham lan giua dac tinh cua dong bo va bat dong bo.",
+      "defaultMnemonic": "Async khong chan, ung dung luon nhanh nhat."
+    },
+    {
+      "id": "16",
+      "num": 16,
+      "category": "Using the callback Function",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_19",
+      "stem": "Khi so sánh giữa từ khóa async và await trong Node.js, phát biểu nào sau đây là chính xác nhất?",
+      "options": [
+        "async dùng để dán nhãn hàm bất đồng bộ và cho phép hàm trả về một Promise, trong khi await tạm dừng việc thực thi bên trong hàm async cho đến khi Promise được giải quyết.",
+        "await có thể được sử dụng ở bất kỳ đâu trong chương trình, kể cả phạm vi toàn cục ngoài hàm async.",
+        "async làm cho hàm chạy tuần tự đồng bộ hoàn toàn và chặn luồng chính.",
+        "await biến một hàm thông thường thành hàm trả về giá trị trực tiếp ngay lập tức mà không cần đợi Promise."
+      ],
+      "correctIndex": 0,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "async và await",
+      "shortExplain": "Async gắn nhãn hàm bất đồng bộ và trả về Promise, còn await chỉ dùng được trong hàm async để tạm dừng chờ Promise hoàn thành. Các phương án khác sai vì await bắt buộc phải nằm trong hàm async và không làm hàm chạy đồng bộ.",
+      "defaultMnemonic": "Async mở cửa Promise, await đứng chờ kết quả."
+    },
+    {
+      "id": "17",
+      "num": 17,
+      "category": "Phân biệt cặp dễ nhầm",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_15",
+      "stem": "Trong Express.js, khi xây dựng ứng dụng web, sự khác biệt chính giữa request object và response object là gì?",
+      "options": [
+        "Request object xử lý dữ liệu và yêu cầu từ phía client gửi lên, trong khi response object tạo và gửi dữ liệu phản hồi về cho client.",
+        "Request object dùng để kết nối cơ sở dữ liệu, trong khi response object dùng để định nghĩa các tuyến đường router.",
+        "Request object quản lý các tập tin tĩnh của ứng dụng, trong khi response object quản lý các middleware.",
+        "Request object chịu trách nhiệm sinh mã HTML hiển thị ra màn hình, trong khi response object nhận dữ liệu từ các API bên ngoài."
+      ],
+      "correctIndex": 0,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Request = nhận từ client, Response = gửi về client",
+      "shortExplain": "Request object đại diện cho yêu cầu từ client chứa dữ liệu đầu vào, ngược lại response object dùng để trả kết quả về cho client.",
+      "defaultMnemonic": "Req là nhận, Res là trả"
+    },
+    {
+      "id": "18",
+      "num": 18,
+      "category": "Overview",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_21",
+      "stem": "Nhận định nào sau đây là SAI khi nói về mối quan hệ giữa HTTP API và RESTful API?",
+      "options": [
+        "Tat ca RESTful API deu la mot tap con cua HTTP API.",
+        "RESTful API tuan theo cac nguyen tac va rang buoc cua kien truc REST, trong khi HTTP API co the khong.",
+        "HTTP API va RESTful API hoan toan doc lap, khong co bat ky dac diem nao chung ve mat giao thuc.",
+        "Ca hai deu co the su dung giao thuc HTTP de trao đổi du lieu."
+      ],
+      "correctIndex": 2,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "RESTful là tập con của HTTP",
+      "shortExplain": "RESTful API thực chất là một tập con của HTTP API và đều dùng giao thức HTTP, do đó phát biểu cho rằng chúng hoàn toàn độc lập là sai.",
+      "defaultMnemonic": "RESTful thuộc HTTP, không độc lập."
+    },
+    {
+      "id": "19",
+      "num": 19,
+      "category": "Event Loop & Programming Models",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_20",
+      "stem": "Phát biểu nào sau đây là CHÍNH XÁC NHẤT về cơ chế hoạt động của mô hình bất đồng bộ trong Node.js dựa trên tài liệu?",
+      "options": [
+        "Mô hình bất đồng bộ bắt buộc các tác vụ phải thực hiện tuần tự từng bước để tránh xung đột dữ liệu.",
+        "Node.js thực thi mô hình bất đồng bộ nhờ sự hỗ trợ của callback function, Promise object và các từ khóa async/await.",
+        "Vòng lặp sự kiện (event loop) trong Node.js chỉ bao gồm hai giai đoạn chính là timer và poll.",
+        "Từ khóa await có thể được sử dụng tự do ở bất kỳ đâu trong chương trình Node.js mà không cần hàm async."
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Node.js bất đồng bộ qua callback, Promise, async/await",
+      "shortExplain": "Đáp án 2 chính xác vì tài liệu nêu rõ Node.js áp dụng mô hình bất đồng bộ thông qua callback function, Promise object và async/await. Các phương án khác sai do mâu thuẫn với tài liệu hoặc điều kiện sử dụng await.",
+      "defaultMnemonic": "Nhớ bộ ba bất đồng bộ: Callback, Promise, Async/Await."
+    },
+    {
+      "id": "20",
+      "num": 20,
+      "category": "Phân biệt HTTP API và RESTful API",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_22",
+      "stem": "Phát biểu nào sau đây chính xác nhất khi so sánh sự khác biệt giữa HTTP API và RESTful API?",
+      "options": [
+        "Mọi HTTP API đều là RESTful API vì chúng cùng sử dụng giao thức HTTP.",
+        "RESTful API là một dạng cụ thể của HTTP API nhưng tuân thủ nghiêm ngặt các ràng buộc và nguyên tắc kiến trúc REST.",
+        "HTTP API bắt buộc phải tuân thủ các quy tắc của REST, trong khi RESTful API thì không.",
+        "Không có sự khác biệt nào về mặt kiến trúc giữa HTTP API và RESTful API."
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "RESTful là tập con tuân thủ chuẩn REST của HTTP API",
+      "shortExplain": "Mọi RESTful API đều dùng giao thức HTTP nhưng không phải HTTP API nào cũng tuân thủ đầy đủ các nguyên tắc kiến trúc REST khắt khe.",
+      "defaultMnemonic": "HTTP API rộng lớn hơn, RESTful là chuẩn mực khắt khe bên trong."
+    },
+    {
+      "id": "21",
+      "num": 21,
+      "category": "Introduction to Database Connectivity",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_23",
+      "stem": "Khi phát triển ứng dụng Node.js kết nối với cơ sở dữ liệu, tại sao nhà phát triển cần sử dụng các driver cụ thể như 'pg' cho PostgreSQL thay vì dùng chung driver 'mongodb'?",
+      "options": [
+        "Vì cơ sở dữ liệu quan hệ và phi quan hệ có mô hình dữ liệu và giao thức giao tiếp bên dưới hoàn toàn khác nhau.",
+        "Vì Node.js bắt buộc phải cài đặt toàn bộ mọi driver cơ sở dữ liệu cùng lúc mới có thể khởi động ứng dụng Express.",
+        "Vì driver 'mongodb' chỉ dùng riêng cho ngôn ngữ Python và không thể biên dịch bên trong môi trường JavaScript.",
+        "Vì các cơ sở dữ liệu quan hệ như PostgreSQL không hỗ trợ các câu lệnh truy vấn liên quan đến mạng."
+      ],
+      "correctIndex": 0,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Relational vs Non-Relational drivers",
+      "shortExplain": "Cơ sở dữ liệu quan hệ và phi quan hệ sử dụng các mô hình và driver chuyên biệt (như pg cho PostgreSQL và mongodb cho MongoDB) để giao tiếp tương ứng. Các phương án khác đưa ra nhận định sai về bản chất của driver.",
+      "defaultMnemonic": "Quan hệ dùng pg, phi quan hệ dùng mongodb."
+    },
+    {
+      "id": "22",
+      "num": 22,
+      "category": "Objectives",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_24",
+      "stem": "Khi phát triển ứng dụng Node.js tích hợp AI, điểm khác biệt cơ bản nhất về cơ chế hoạt động giữa Cloud ML APIs và các thư viện AI tự lưu trữ (self-hosted AI libraries như TensorFlow.js) là gì?",
+      "options": [
+        "Cloud ML APIs chạy trực tiếp trong môi trường ứng dụng Node.js, còn self-hosted AI libraries là dịch vụ ngoài gọi qua mạng.",
+        "Cloud ML APIs là dịch vụ bên ngoài được truy cập thông qua các yêu cầu mạng, trong khi self-hosted AI libraries chạy cục bộ trong môi trường ứng dụng.",
+        "Cả hai đều thực thi toàn bộ mô hình tính toán nặng trực tiếp trên CPU của máy chủ Node.js cục bộ.",
+        "Self-hosted AI libraries yêu cầu kết nối internet liên tục để gọi API từ xa, còn Cloud ML APIs hoạt động hoàn toàn offline."
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Cloud ML APIs vs Self-hosted AI libraries",
+      "shortExplain": "Cloud ML APIs là dịch vụ bên ngoài truy cập qua mạng, còn self-hosted AI libraries chạy cục bộ. Phương án đầu bị đảo ngược khái niệm nên là bẫy.",
+      "defaultMnemonic": "Cloud gọi mạng xa, Local chạy tại nhà."
+    },
+    {
+      "id": "23",
+      "num": 23,
+      "category": "Phân biệt cặp dễ nhầm",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_26",
+      "stem": "Khi cần phát triển một hệ thống gợi ý nâng cao (recommendation system) đòi hỏi việc định nghĩa, huấn luyện và lưu trữ các mô hình học sâu phức tạp trực tiếp trong môi trường Node.js hoặc trình duyệt, thư viện nào là lựa chọn phù hợp nhất theo tài liệu?",
+      "options": [
+        "Brain.js vì chuyên dùng để xây dựng các mạng nơ-ron cơ bản",
+        "TensorFlow.js vì cung cấp các API chuyên biệt cho mô hình học sâu nâng cao",
+        "ML.js vì cung cấp các mô hình học máy truyền thống như K-means",
+        "AJV vì chuyên dùng để kiểm tra cấu trúc JSON schema của AI"
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "TensorFlow.js vs Brain.js",
+      "shortExplain": "TensorFlow.js được thiết kế cho các mô hình học sâu nâng cao, trong khi Brain.js chỉ dành cho mạng nơ-ron cơ bản và ML.js dành cho học máy truyền thống.",
+      "defaultMnemonic": "Tensor = Deep Learning nâng cao; Brain = Mạng nơ-ron cơ bản."
+    },
+    {
+      "id": "24",
+      "num": 24,
+      "category": "Streaming and Real-time AI Responses",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_25",
+      "stem": "Khi lựa chọn phương pháp tích hợp AIaaS trong ứng dụng Node.js, nhận định nào sau đây về REST API Approach và Provider's SDK Approach là HOÀN TOÀN SAI?",
+      "options": [
+        "REST API Approach sử dụng giao thức HTTP và đòi hỏi phải viết mã tùy chỉnh để xử lý tính năng streaming cũng như quản lý lỗi.",
+        "Provider's SDK Approach yêu cầu cài đặt gói thư viện riêng của nhà cung cấp và hỗ trợ native streaming cùng cơ chế tự động quản lý lỗi.",
+        "REST API Approach chỉ hoạt động độc quyền với một nhà cung cấp AI duy nhất và không thể dùng chung cho các provider khác.",
+        "Provider's SDK Approach cung cấp các phương thức tích hợp sẵn để gửi prompt và nhận phản hồi nhưng bị giới hạn trong hệ sinh thái của provider đó."
+      ],
+      "correctIndex": 2,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "REST API vs SDK",
+      "shortExplain": "REST API Approach thực tế có ưu điểm là làm việc được với bất kỳ nhà cung cấp nào thông qua HTTP thuần, do đó nhận định nó chỉ hoạt động độc quyền với một nhà cung cấp là sai.",
+      "defaultMnemonic": "REST linh hoạt mọi nhà; SDK riêng một cõi."
+    },
+    {
+      "id": "25",
+      "num": 25,
+      "category": "Phân biệt cặp dễ nhầm",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_32",
+      "stem": "Khi phát triển ứng dụng Node.js, thư mục Templates và thư mục node_modules đảm nhận vai trò gì để không bị nhầm lẫn về cấu trúc dự án?",
+      "options": [
+        "Templates chứa các gói Node.js được cài đặt tự động, còn node_modules chứa các tệp giao diện HTML và EJS.",
+        "Templates chứa các tệp giao diện HTML và EJS, trong khi node_modules chứa các gói Node.js được cài đặt tự động.",
+        "Cả hai thư mục đều dùng để chứa các gói phụ thuộc bên thứ ba do người dùng tự tạo.",
+        "Templates là nơi lưu trữ tệp siêu dữ liệu package.json, còn node_modules lưu trữ mã nguồn JavaScript chính."
+      ],
+      "correctIndex": 1,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Templates = giao diện HTML/EJS; node_modules = gói Node.js",
+      "shortExplain": "Thư mục Templates lưu trữ các tệp giao diện (HTML, EJS) trong khi node_modules chứa các thư viện/gói Node.js được cài đặt tự động.",
+      "defaultMnemonic": "Templates có Template giao diện, node_modules có module Node."
+    },
+    {
+      "id": "26",
+      "num": 26,
+      "category": "Deployment and Version Control",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_33",
+      "stem": "Trong quy trinh trien khai ung dung Node.js len cloud, phat bieu nao sau đây ve vai tro cua GitHub va Render la chinh xac nhat?",
+      "options": [
+        "GitHub la noi luu tru va quan ly ma nguon mo, con Render la nen tang cloud lay ma nguon tu GitHub de tien hanh trien khai ung dung.",
+        "Render la kho luu tru ma nguon truc tuyen con GitHub la dich vu chay server thuc thi ma nguon.",
+        "Ca GitHub va Render deu dong vai tro la server chay truc tiep ma nguon ung dung 24/7.",
+        "GitHub dam nhiem viec render giao dien HTML con Render chiu trach nhiem luu tru ma nguon."
+      ],
+      "correctIndex": 0,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "GitHub luu tru - Render trien khai",
+      "shortExplain": "GitHub la kho luu tru ma nguon, trong khi Render la nen tang cloud giup deploy ung dung truc tiep tu kho GitHub do.",
+      "defaultMnemonic": "GitHub giu code, Render chay cloud."
+    },
+    {
+      "id": "27",
+      "num": 27,
+      "category": "Accessing the Application in Web Browser",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_34",
+      "stem": "Khi người quản trị muốn thực hiện tính năng Book Seats trên trang dashboard của ứng dụng phim, các bước thao tác chuẩn xác theo quy trình là gì?",
+      "options": [
+        "Click Book seats, chọn một bộ phim cụ thể rồi nhập số lượng ghế cần đặt, sau đó nhấn SUBMIT.",
+        "Click Update seats, nhập thông tin chi tiết vào trang update seats details rồi nhấn SUBMIT.",
+        "Click Add Movie, nhập thông tin chi tiết phim mới và nhấn SUBMIT để hệ thống tự động đặt chỗ.",
+        "Truy cập thẳng vào tệp EJS trong thư mục views, chỉnh sửa số lượng ghế và khởi động lại server."
+      ],
+      "correctIndex": 0,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Book Seats workflow",
+      "shortExplain": "Tính năng Book Seats yêu cầu người dùng click Book seats trên dashboard, chọn phim và nhập số lượng ghế rồi nhấn SUBMIT. Các phương án khác nhầm lẫn với Update seats hoặc thao tác lập trình không đúng quy trình dashboard.",
+      "defaultMnemonic": "Book seats: Chọn phim, nhập số ghế rồi SUBMIT."
+    },
+    {
+      "id": "28",
+      "num": 28,
+      "category": "Templates folder vs Views folder",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_31",
+      "stem": "Trong một ứng dụng Node.js, việc nhầm lẫn giữa thư mục chứa các tệp HTML tĩnh và thư mục chứa các tệp hiển thị động có thể dẫn đến cấu hình sai. Nhận định nào sau đây là SAI về cấu trúc thư mục của ứng dụng?",
+      "options": [
+        "Thư mục Templates chứa các tệp .html dùng cho nội dung tĩnh.",
+        "Thư mục views chứa các tệp .ejs dùng cho việc hiển thị nội dung động.",
+        "Tệp ứng dụng Node.js chính (main application file) được đặt bên trong thư mục views.",
+        "Các tệp .html và .ejs được phân tách vào các thư mục riêng biệt tùy theo mục đích tĩnh hay động."
+      ],
+      "correctIndex": 2,
+      "lockOptionOrder": false,
+      "siblingIds": [],
+      "img": null,
+      "keyCue": "Main file trong root folder, không phải views",
+      "shortExplain": "Tệp ứng dụng Node.js chính phải được đặt ở thư mục gốc (root folder) chứ không nằm trong thư mục views. Các phương án còn lại đều mô tả chính xác vai trò của thư mục templates và views.",
+      "defaultMnemonic": "Main file ở gốc, Views chứa EJS."
+    }
+  ]
+}

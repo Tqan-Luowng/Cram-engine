@@ -23,6 +23,9 @@ export const api = {
   resetDeck: (deckId, level) => req(`/decks/${encodeURIComponent(deckId)}/reset`, { method: 'POST', body: JSON.stringify({ level }) }),
   // CortexPrep API integration
   cortexHealth: () => req('/cortex/health'),
+  cortexListDocuments: () => req('/cortex/documents'),
+  cortexExportBundle: (docId) => req(`/cortex/documents/${encodeURIComponent(docId)}/export-bundle`),
+  cortexDeleteDocument: (docId) => req(`/cortex/documents/${encodeURIComponent(docId)}`, { method: 'DELETE' }),
   cortexIngestFile: async (file) => {
     const form = new FormData();
     form.append('file', file);
@@ -31,6 +34,7 @@ export const api = {
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
     return data;
   },
+  cortexCreateSummaryJob: (payload) => req('/cortex/jobs/summary', { method: 'POST', body: JSON.stringify(payload) }),
   cortexCreatePackJob: (payload) => req('/cortex/jobs/cram-pack', { method: 'POST', body: JSON.stringify(payload) }),
   cortexGetJob: (jobId) => req(`/cortex/jobs/${encodeURIComponent(jobId)}`),
   cortexExplainWrong: (payload) => req('/cortex/explain-wrong', { method: 'POST', body: JSON.stringify(payload) }),
