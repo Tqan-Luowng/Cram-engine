@@ -1,0 +1,37 @@
+const BASE = '/api';
+
+async function req(url, options = {}) {
+  const res = await fetch(`${BASE}${url}`, {
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    ...options,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+export const api = {
+  health: () => req('/health'),
+  listDecks: () => req('/decks'),
+  getDeck: (id) => req(`/decks/${encodeURIComponent(id)}`),
+  previewImport: (raw, title) => req('/decks/preview', { method: 'POST', body: JSON.stringify({ raw, title }) }),
+  importDeck: (raw, title) => req('/decks/import', { method: 'POST', body: JSON.stringify({ raw, title }) }),
+  recordAnswer: (deckId, payload) => req(`/decks/${encodeURIComponent(deckId)}/answer`, { method: 'POST', body: JSON.stringify(payload) }),
+  patchQuestion: (deckId, qid, patch) => req(`/decks/${encodeURIComponent(deckId)}/question/${encodeURIComponent(qid)}`, { method: 'PATCH', body: JSON.stringify(patch) }),
+  bulkBucket: (deckId, qids, bucket) => req(`/decks/${encodeURIComponent(deckId)}/bulk-bucket`, { method: 'POST', body: JSON.stringify({ qids, bucket }) }),
+  patchProgress: (deckId, patch) => req(`/decks/${encodeURIComponent(deckId)}/progress`, { method: 'PATCH', body: JSON.stringify(patch) }),
+  resetDeck: (deckId, level) => req(`/decks/${encodeURIComponent(deckId)}/reset`, { method: 'POST', body: JSON.stringify({ level }) }),
+  // CortexPrep API integration
+  cortexHealth: () => req('/cortex/health'),
+  cortexIngestFile: async (file) => {
+    const form = new FormData();
+    form.append('file', file);
+    const res = await fetch(`${BASE}/cortex/ingest`, { method: 'POST', body: form });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  },
+  cortexCreatePackJob: (payload) => req('/cortex/jobs/cram-pack', { method: 'POST', body: JSON.stringify(payload) }),
+  cortexGetJob: (jobId) => req(`/cortex/jobs/${encodeURIComponent(jobId)}`),
+  cortexExplainWrong: (payload) => req('/cortex/explain-wrong', { method: 'POST', body: JSON.stringify(payload) }),
+};

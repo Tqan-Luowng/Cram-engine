@@ -1,0 +1,5804 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "deckId": "java-2026",
+    "title": "Lập trình Java — Core, OOP, Collection, Swing, JDBC & JAR (231 câu)",
+    "createdAt": "2026-12-24",
+    "learnerProfile": "Sinh viên kỹ thuật đã vững tư duy lập trình & SQL, cần đánh nhanh bẫy Java Core/OOP, Swing GUI, JDBC & JAR",
+    "recommendedMinutes": 60
+  },
+  "strategy": {
+    "summary": "Bộ đề 231 câu chuẩn Java (không có câu sai đề vô lý). Với nền lập trình & SQL sẵn có, ~55 câu cơ bản vòng lặp/toán tử/khái niệm đã đẩy sang Nhóm A để lướt 2 phút rồi bỏ qua. Dồn toàn lực vào 3 vùng ăn điểm lớn nhất: (1) Java Swing GUI (24 câu tên lớp/layout/model); (2) JDBC & Đóng gói JAR (56 câu — chiếm 24% đề, đặc biệt bẫy đánh số từ 1 và rs.getInt() gặp NULL); (3) 18 câu bẫy Java Core (byte overflow, int overflow, String bất biến, remove(int) vs remove(Integer), mất constructor mặc định).",
+    "timeAllocation": [
+      {
+        "phase": "triage",
+        "label": "Rà nhanh Nhóm A (~55 câu cơ bản)",
+        "minutes": 5
+      },
+      {
+        "phase": "compress",
+        "label": "Đọc 8 Cụm nén (Swing, JDBC, JAR, Bẫy)",
+        "minutes": 15
+      },
+      {
+        "phase": "drill",
+        "label": "Làm đề mù B + C + TRAP",
+        "minutes": 25
+      },
+      {
+        "phase": "deathlist",
+        "label": "Xử tử câu sai & Đoán mò",
+        "minutes": 10
+      },
+      {
+        "phase": "lastlook",
+        "label": "Đọc Tờ Chốt Hạ & Nghỉ",
+        "minutes": 5
+      }
+    ],
+    "eliminationRules": [
+      {
+        "id": "R1",
+        "title": "Phân biệt độ dài: .length vs .length() vs .size()",
+        "spot": "Mảng gọi .size()/.length() hoặc String gọi .length không ngoặc",
+        "action": "Mảng = .length | String = .length() | ArrayList/Collection = .size()"
+      },
+      {
+        "id": "R2",
+        "title": "Chỉ số 0-based vs 1-based trong JDBC",
+        "spot": "ps.setString(0, ...) hoặc rs.getString(0)",
+        "action": "Loại ngay — mọi chỉ số ? của PreparedStatement và cột ResultSet đều bắt đầu từ 1"
+      },
+      {
+        "id": "R3",
+        "title": "Tên gói đặc thù của Java",
+        "spot": "java.swing (thiếu x), java.jdbc, Scanner ở java.io",
+        "action": "Swing = javax.swing | JDBC = java.sql | Scanner & Collection = java.util | Mặc định = java.lang"
+      },
+      {
+        "id": "R4",
+        "title": "Bẫy chia nguyên & tràn số int",
+        "spot": "int / int gán vào double, hoặc Integer.MAX_VALUE + 1 gán vào long",
+        "action": "Vế phải tính theo int TRƯỚC rồi mới ép kiểu vế trái (10/3 → 3.0; MAX_VALUE+1 → âm)"
+      },
+      {
+        "id": "R5",
+        "title": "String bất biến & So sánh ==",
+        "spot": "s.concat(...) không gán lại, hoặc s1 == new String(\"...\")",
+        "action": "String không đổi nếu không gán lại; so nội dung bắt buộc .equals()"
+      },
+      {
+        "id": "R6",
+        "title": "Switch fall-through & Labeled loop",
+        "spot": "Case không có break trong switch (đặc biệt câu 62, 78)",
+        "action": "Không có break thì CHẠY TUỐT các nhánh bên dưới cho tới khi gặp break"
+      },
+      {
+        "id": "R7",
+        "title": "Swing tên phương thức hay bị bịa",
+        "spot": "isChecked(), onClick(), getValue(), CheckboxGroup, JButtonGroup",
+        "action": "Chuẩn Swing: isSelected(), addActionListener(), getText(), getSelectedItem(), ButtonGroup"
+      },
+      {
+        "id": "R8",
+        "title": "Lệnh JAR: c (tạo) vs x (giải nén)",
+        "spot": "jar xvfe để tạo file, hoặc thiếu tên package ở Main-Class",
+        "action": "Tạo JAR thực thi có package: jar cvfe app.jar pkg.Main -C bin ."
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "cl_java_swing",
+      "category": "Java Swing GUI",
+      "priority": "high",
+      "title": "1. Java Swing GUI — Layout, Controls, Model & Sự kiện (24 câu)",
+      "mentalModel": "Swing nằm trong javax.swing (có chữ x). JFrame mặc định BorderLayout (NORTH/CENTER/SOUTH...), JPanel mặc định FlowLayout. RadioButton nhóm bằng ButtonGroup (không chữ J), kiểm tra bằng isSelected(); JTable quản lý dòng bằng DefaultTableModel (addRow, removeRow, setRowCount(0), getValueAt(row, col)).",
+      "keywordMap": [
+        {
+          "cue": "Gói chứa Swing",
+          "target": "javax.swing (có chữ x)"
+        },
+        {
+          "cue": "Layout mặc định JPanel / JFrame",
+          "target": "JPanel = FlowLayout | JFrame = BorderLayout"
+        },
+        {
+          "cue": "GridLayout(3, 2)",
+          "target": "3 hàng, 2 cột — mọi ô kích thước BẰNG NHAU"
+        },
+        {
+          "cue": "Hiển thị & đóng hẳn JFrame",
+          "target": "setVisible(true) | setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)"
+        },
+        {
+          "cue": "Sự kiện nhấn JButton / JMenuItem",
+          "target": "addActionListener(e -> ...)"
+        },
+        {
+          "cue": "Nhóm JRadioButton & kiểm tra chọn",
+          "target": "ButtonGroup (không có chữ J) | isSelected()"
+        },
+        {
+          "cue": "Lấy chữ JTextField / mục JComboBox",
+          "target": "getText() | getSelectedItem()"
+        },
+        {
+          "cue": "Hộp thoại thông báo / xác nhận",
+          "target": "showMessageDialog() | showConfirmDialog() == JOptionPane.YES_OPTION"
+        },
+        {
+          "cue": "Mô hình dữ liệu JTable & xóa sạch dòng cũ",
+          "target": "DefaultTableModel | model.setRowCount(0) | getValueAt(row, col)"
+        },
+        {
+          "cue": "Sự kiện click dòng trên JTable",
+          "target": "mouseClicked của MouseListener gắn vào JTable"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "JPanel mặc định",
+          "conceptB": "JFrame mặc định",
+          "distinction": "JPanel = FlowLayout | JFrame = BorderLayout"
+        },
+        {
+          "conceptA": "JCheckBox",
+          "conceptB": "JRadioButton (trong ButtonGroup)",
+          "distinction": "JCheckBox chọn nhiều | JRadioButton chỉ chọn 1; cả hai kiểm tra bằng isSelected()"
+        },
+        {
+          "conceptA": "JTextField",
+          "conceptB": "JTextArea / JPasswordField",
+          "distinction": "JTextField = 1 dòng | JTextArea = nhiều dòng | JPasswordField = che mật khẩu"
+        }
+      ],
+      "questionIds": [
+        "152",
+        "153",
+        "154",
+        "155",
+        "156",
+        "157",
+        "158",
+        "159",
+        "160",
+        "161",
+        "162",
+        "163",
+        "164",
+        "165",
+        "166",
+        "167",
+        "168",
+        "169",
+        "170",
+        "171",
+        "172",
+        "173",
+        "174",
+        "175"
+      ]
+    },
+    {
+      "id": "cl_java_jdbc",
+      "category": "JDBC & Kết nối CSDL",
+      "priority": "high",
+      "title": "2. JDBC — Quy trình 6 bước, PreparedStatement & ResultSet (46 câu)",
+      "mentalModel": "JDBC nằm trong java.sql gồm 3 thành phần: JDBC API, DriverManager, JDBC Driver (.jar). Thứ tự: Nạp driver (tự động từ JDBC 4.0) → getConnection(url, user, pass) → Statement/PreparedStatement → executeQuery (SELECT → ResultSet) hoặc executeUpdate (INSERT/UPDATE/DELETE → int số dòng) → xử lý → close (try-with-resources tự đóng).",
+      "keywordMap": [
+        {
+          "cue": "Port mặc định MySQL / SQL Server",
+          "target": "MySQL = 3306 | SQL Server = 1433"
+        },
+        {
+          "cue": "URL SQL Server cục bộ",
+          "target": "jdbc:sqlserver://localhost:1433;databaseName=QLSV"
+        },
+        {
+          "cue": "executeQuery() vs executeUpdate() vs execute()",
+          "target": "Query → ResultSet | Update → int số dòng | execute() → true nếu là ResultSet"
+        },
+        {
+          "cue": "Chỉ số tham số ? và cột ResultSet",
+          "target": "Bắt đầu từ 1 (KHÔNG phải 0!)"
+        },
+        {
+          "cue": "Vị trí con trỏ ResultSet ngay sau executeQuery()",
+          "target": "TRƯỚC dòng đầu tiên → duyệt bằng while (rs.next())"
+        },
+        {
+          "cue": "rs.getInt() khi cột SQL là NULL",
+          "target": "Trả về 0 (không phải null hay lỗi)"
+        },
+        {
+          "cue": "Tìm LIKE với PreparedStatement",
+          "target": "WHERE HoTen LIKE ? rồi ps.setString(1, \"%\" + tuKhoa + \"%\")"
+        },
+        {
+          "cue": "Thiếu Driver JAR / Sai mật khẩu",
+          "target": "Thiếu Driver → ClassNotFoundException | Sai mật khẩu → SQLException"
+        },
+        {
+          "cue": "Chống SQL Injection (' OR '1'='1)",
+          "target": "Dùng PreparedStatement với tham số ? thay vì nối chuỗi SQL"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "rs.next() (ResultSet)",
+          "conceptB": "hasNext() (Iterator/Scanner)",
+          "distinction": "ResultSet CHỈ dùng rs.next() (không có hasNext)"
+        },
+        {
+          "conceptA": "Chỉ số mảng / JTable (0-based)",
+          "conceptB": "Chỉ số PreparedStatement ? / ResultSet (1-based)",
+          "distinction": "Mảng & JTable đếm từ 0 | JDBC ? và cột ResultSet đếm từ 1"
+        }
+      ],
+      "questionIds": [
+        "176",
+        "177",
+        "178",
+        "179",
+        "180",
+        "181",
+        "182",
+        "183",
+        "184",
+        "185",
+        "186",
+        "187",
+        "188",
+        "189",
+        "190",
+        "191",
+        "192",
+        "193",
+        "194",
+        "195",
+        "196",
+        "197",
+        "198",
+        "199",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "206",
+        "207",
+        "208",
+        "209",
+        "210",
+        "211",
+        "212",
+        "213",
+        "214",
+        "215",
+        "216",
+        "217",
+        "218",
+        "219",
+        "220",
+        "221"
+      ]
+    },
+    {
+      "id": "cl_java_jar",
+      "category": "Đóng gói JAR & Triển khai",
+      "priority": "high",
+      "title": "3. Đóng gói JAR, MANIFEST.MF & Launch4j (10 câu)",
+      "mentalModel": "JAR = Java ARchive. Tạo bằng lệnh `jar cvf` hoặc `jar cvfe <file.jar> <pkg.Main> -C bin .` (c=create, v=verbose, f=file, e=entry Main-Class; x là giải nén). Chạy bằng `java -jar app.jar`. Thiếu Main-Class báo \"no main manifest attribute\"; thư viện phụ thuộc khai báo bằng `Class-Path` trong MANIFEST.MF; đóng gói EXE trên Windows dùng Launch4j.",
+      "keywordMap": [
+        {
+          "cue": "Chạy file JAR thực thi",
+          "target": "java -jar app.jar"
+        },
+        {
+          "cue": "Các cờ lệnh jar: c / x / t / v / f / e",
+          "target": "c=tạo | x=giải nén | t=liệt kê | v=chi tiết | f=tên file | e=Main-Class"
+        },
+        {
+          "cue": "Lỗi \"no main manifest attribute\"",
+          "target": "MANIFEST.MF thiếu thuộc tính Main-Class"
+        },
+        {
+          "cue": "Khai báo JAR thư viện phụ thuộc",
+          "target": "Thuộc tính Class-Path trong MANIFEST.MF"
+        },
+        {
+          "cue": "Đóng gói JAR có package từ thư mục bin",
+          "target": "jar cvfe qlsv.jar com.qlsv.App -C bin ."
+        },
+        {
+          "cue": "Đóng gói JAR thành EXE trên Windows",
+          "target": "Launch4j"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "jar cvfe ...",
+          "conceptB": "jar xvfe ...",
+          "distinction": "c = create (tạo file JAR) | x = extract (giải nén)"
+        },
+        {
+          "conceptA": "Main-Class (MANIFEST.MF)",
+          "conceptB": "Class-Path (MANIFEST.MF)",
+          "distinction": "Main-Class = điểm vào main() | Class-Path = đường dẫn thư viện JAR phụ thuộc"
+        }
+      ],
+      "questionIds": [
+        "222",
+        "223",
+        "224",
+        "225",
+        "226",
+        "227",
+        "228",
+        "229",
+        "230",
+        "231"
+      ]
+    },
+    {
+      "id": "cl_java_col_io",
+      "category": "Collection, Generic & File I/O",
+      "priority": "medium",
+      "title": "4. Collection Framework, Generic & File I/O (24 câu)",
+      "mentalModel": "Collection nằm ở java.util: List giữ thứ tự + cho trùng, HashSet không trùng + không đảm bảo thứ tự, HashMap tra cứu theo key (get không thấy trả null). Generic kiểm tra kiểu lúc biên dịch, không nhận kiểu nguyên thủy; cú pháp hàm generic là `public static <T> void ...`. File I/O: Byte = InputStream/OutputStream, Ký tự Unicode = Reader/Writer; BufferedReader.readLine() cắt bỏ ký tự xuống dòng.",
+      "keywordMap": [
+        {
+          "cue": "Cú pháp phương thức Generic",
+          "target": "public static <T> void inMang(T[] a) (<T> đứng trước kiểu trả về)"
+        },
+        {
+          "cue": "ArrayList<Integer> remove(10) vs remove(Integer.valueOf(10))",
+          "target": "int = xóa theo CHỈ SỐ | Integer = xóa theo GIÁ TRỊ"
+        },
+        {
+          "cue": "HashSet / HashMap cần ghi đè gì khi so sánh đối tượng?",
+          "target": "Cả equals() và hashCode()"
+        },
+        {
+          "cue": "Byte Stream vs Character Stream",
+          "target": "Byte = InputStream/OutputStream | Ký tự Unicode = Reader/Writer"
+        },
+        {
+          "cue": "BufferedReader đọc 1 dòng",
+          "target": "readLine() (KHÔNG gồm ký tự xuống dòng \\n)"
+        },
+        {
+          "cue": "flush() / close() trên BufferedWriter",
+          "target": "Đẩy hết dữ liệu còn trong bộ đệm xuống tệp đĩa"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "list.remove(0)",
+          "conceptB": "list.remove(Integer.valueOf(10))",
+          "distinction": "Tham số int xóa theo VỊ TRÍ (index) | Tham số Object xóa theo GIÁ TRỊ"
+        },
+        {
+          "conceptA": "BufferedReader.readLine()",
+          "conceptB": "Scanner.nextLine()",
+          "distinction": "BufferedReader dùng readLine() | Scanner dùng nextLine()"
+        }
+      ],
+      "questionIds": [
+        "128",
+        "129",
+        "130",
+        "131",
+        "132",
+        "133",
+        "134",
+        "135",
+        "136",
+        "137",
+        "138",
+        "139",
+        "140",
+        "141",
+        "142",
+        "143",
+        "144",
+        "145",
+        "146",
+        "147",
+        "148",
+        "149",
+        "150",
+        "151"
+      ]
+    },
+    {
+      "id": "cl_java_arr_str_ex",
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "priority": "medium",
+      "title": "5. Mảng, Chuỗi (String vs StringBuilder) & Ngoại lệ (28 câu)",
+      "mentalModel": "Mảng dùng .length, String dùng .length(), Collection dùng .size(). String bất biến (s.concat không đổi s nếu không gán lại; so sánh nội dung dùng .equals(), không dùng ==); StringBuilder có thể sửa trực tiếp. Ngoại lệ: gốc là Throwable → Error & Exception; Checked (IOException, SQLException) bắt buộc xử lý; Unchecked kế thừa RuntimeException.",
+      "keywordMap": [
+        {
+          "cue": "Độ dài mảng / chuỗi / ArrayList",
+          "target": "arr.length | s.length() | list.size()"
+        },
+        {
+          "cue": "Sắp xếp mảng",
+          "target": "Arrays.sort(a) (lớp java.util.Arrays có chữ s)"
+        },
+        {
+          "cue": "String == vs .equals()",
+          "target": "== so địa chỉ tham chiếu | .equals() so nội dung chuỗi"
+        },
+        {
+          "cue": "String bất biến (s.concat(\"def\"))",
+          "target": "Không gán lại thì s giữ nguyên giá trị cũ"
+        },
+        {
+          "cue": "Lớp gốc mọi lỗi & ngoại lệ",
+          "target": "Throwable (cha của Error và Exception)"
+        },
+        {
+          "cue": "Checked vs Unchecked Exception",
+          "target": "Checked kế thừa Exception (IOException) | Unchecked kế thừa RuntimeException (NullPointer, Arithmetic, ArrayIndexOutOfBounds)"
+        },
+        {
+          "cue": "throw vs throws",
+          "target": "throw (trong thân hàm) để ném | throws (chữ ký hàm) để khai báo"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "String (Immutable)",
+          "conceptB": "StringBuilder (Mutable)",
+          "distinction": "String tạo đối tượng mới khi sửa | StringBuilder sửa trực tiếp trên cùng đối tượng"
+        },
+        {
+          "conceptA": "Checked Exception",
+          "conceptB": "Unchecked Exception",
+          "distinction": "Checked bắt buộc try-catch hoặc throws (IOException) | Unchecked là RuntimeException"
+        }
+      ],
+      "questionIds": [
+        "79",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "90",
+        "91",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "97",
+        "98",
+        "99",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106"
+      ]
+    },
+    {
+      "id": "cl_java_oop",
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "priority": "medium",
+      "title": "6. OOP Java — Constructor, Override, Abstract & Đa hình (21 câu)",
+      "mentalModel": "Java đơn kế thừa class (extends 1 lớp) nhưng đa hiện thực interface (implements nhiều interface). Đã tự viết constructor có tham số thì trình biên dịch KHÔNG tự sinh constructor mặc định nữa. Overload = cùng tên khác tham số trong 1 lớp; Override = cùng chữ ký ở lớp con với phạm vi truy cập KHÔNG hẹp hơn; protected = cùng gói + lớp con khác gói.",
+      "keywordMap": [
+        {
+          "cue": "Lớp chỉ có constructor có tham số → gọi new Lop()",
+          "target": "Lỗi biên dịch (mất constructor mặc định)"
+        },
+        {
+          "cue": "Phạm vi truy cập protected",
+          "target": "Trong cùng gói + các lớp con ở gói khác"
+        },
+        {
+          "cue": "Điều kiện ghi đè (Override)",
+          "target": "Cùng tên, cùng tham số, phạm vi truy cập KHÔNG hẹp hơn"
+        },
+        {
+          "cue": "Khởi tạo new AbstractClass()",
+          "target": "Lỗi biên dịch (không thể tạo đối tượng trực tiếp từ lớp trừu tượng)"
+        },
+        {
+          "cue": "Nạp chồng in('a') khi có int / long / double",
+          "target": "Gọi bản int (widening gần nhất: char → int → long → float → double)"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "Overloading (Nạp chồng)",
+          "conceptB": "Overriding (Ghi đè)",
+          "distinction": "Overload = khác tham số trong cùng lớp | Override = cùng chữ ký ở lớp con"
+        },
+        {
+          "conceptA": "Abstract Class",
+          "conceptB": "Interface",
+          "distinction": "Một lớp chỉ extends 1 Abstract Class nhưng implements nhiều Interface"
+        }
+      ],
+      "questionIds": [
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "127"
+      ]
+    },
+    {
+      "id": "cl_java_types",
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "priority": "medium",
+      "title": "7. Kiểu dữ liệu, Bẫy Ép kiểu & Trôi lệnh Scanner (28 câu)",
+      "mentalModel": "Kích thước: byte(1), short/char(2), int/float(4), long/double(8). Phép toán trên byte/short/char tự nâng lên int nên `b = b + 5` lỗi (nhưng `b += 5` và `b++` hợp lệ). Chia 2 số int luôn chia nguyên; `Integer.MAX_VALUE + 1` tràn int thành số âm TRƯỚC khi gán vào long. Scanner nằm ở java.util; gọi `nextLine()` sau `nextInt()` sẽ đọc phần còn lại của dòng (hoặc nuốt \\n).",
+      "keywordMap": [
+        {
+          "cue": "byte b = 10; câu nào lỗi?",
+          "target": "b = b + 5; lỗi biên dịch (b += 5 và b++ hợp lệ)"
+        },
+        {
+          "cue": "double c = 10 / 3; vs (double) 10 / 3;",
+          "target": "10 / 3 → 3.0 | (double) 10 / 3 → 3.3333333333333335 (đuôi 5)"
+        },
+        {
+          "cue": "long l = Integer.MAX_VALUE + 1;",
+          "target": "-2147483648 (tràn số int trước khi gán sang long)"
+        },
+        {
+          "cue": "Scanner nextLine() sau nextInt()",
+          "target": "Nuốt ký tự \\n (hoặc đọc phần còn lại BAO GỒM dấu cách đầu)"
+        },
+        {
+          "cue": "1 + 2 + \"3\" vs \"1\" + 2 + 3",
+          "target": "1 + 2 + \"3\" = \"33\" | \"1\" + 2 + 3 = \"123\""
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "b = b + 5 (byte)",
+          "conceptB": "b += 5 / b++ (byte)",
+          "distinction": "b = b + 5 báo lỗi biên dịch vì vế phải là int | b += 5 tự ép kiểu ngầm"
+        },
+        {
+          "conceptA": "a++ (hậu tố)",
+          "conceptB": "++a (tiền tố)",
+          "distinction": "a++ dùng giá trị cũ rồi mới tăng | ++a tăng trước rồi mới dùng"
+        }
+      ],
+      "questionIds": [
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50"
+      ]
+    },
+    {
+      "id": "cl_java_basics",
+      "category": "Nền tảng Java, JVM & Package",
+      "priority": "low",
+      "title": "8. Nền tảng Java, Package, Biên dịch & Vòng lặp (50 câu)",
+      "mentalModel": "javac dịch .java → .class; java chạy tên lớp có package bằng dấu chấm (`javac vd/Hello.java` rồi `java vd.Hello`). Gói tự động import là `java.lang`; `import pkg.*` KHÔNG bao gồm gói con. Trong vòng lặp: chú ý `switch` thiếu `break` (fall-through) và `break outer` vs `continue outer`.",
+      "keywordMap": [
+        {
+          "cue": "Biến môi trường JAVA_HOME",
+          "target": "Trỏ tới thư mục gốc cài đặt JDK"
+        },
+        {
+          "cue": "Gói tự động import mọi chương trình",
+          "target": "java.lang"
+        },
+        {
+          "cue": "import java.util.*;",
+          "target": "Dùng tên ngắn cho lớp trực tiếp trong java.util (KHÔNG gồm gói con)"
+        },
+        {
+          "cue": "Biên dịch & chạy lớp có package vd",
+          "target": "javac vd/Hello.java rồi java vd.Hello"
+        },
+        {
+          "cue": "java Tong 3 5 với args[0] + args[1]",
+          "target": "\"35\" (vì args là mảng String[])"
+        }
+      ],
+      "confusablePairs": [
+        {
+          "conceptA": "break outer",
+          "conceptB": "continue outer",
+          "distinction": "break outer thoát hẳn vòng ngoài | continue outer nhảy sang bước lặp kế của vòng ngoài"
+        }
+      ],
+      "questionIds": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "71",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78"
+      ]
+    }
+  ],
+  "images": {},
+  "questions": [
+    {
+      "id": "1",
+      "num": 1,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Ngôn ngữ lập trình Java ban đầu được phát triển bởi công ty nào?",
+      "options": [
+        "Microsoft Corporation",
+        "Apple Computer",
+        "Sun Microsystems",
+        "IBM Corporation"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Java do Sun Microsystems phát triển (sau này Oracle mua lại).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "2",
+      "num": 2,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Thành phần nào chịu trách nhiệm thực thi mã bytecode của chương trình Java?",
+      "options": [
+        "JVM",
+        "javac",
+        "JDK",
+        "IDE"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JVM (Java Virtual Machine) nạp và thực thi bytecode (.class).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "3",
+      "num": 3,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Theo cấu trúc ứng dụng Java truyền thống, khai báo phương thức nào là điểm bắt đầu thực thi?",
+      "options": [
+        "public void main(String args)",
+        "public static void main(String[] args)",
+        "static int main(String[] args)",
+        "public static void start(String[] a)"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Chuẩn: public static void main(String[] args).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "4",
+      "num": 4,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Câu lệnh nào được dùng để biên dịch tệp Hello.java thành tệp Hello.class?",
+      "options": [
+        "javap Hello.java",
+        "jar Hello.java",
+        "java Hello.java",
+        "javac Hello.java"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "javac = Java Compiler (biên dịch .java → .class).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "5",
+      "num": 5,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Từ khóa nào được dùng để khai báo gói (package) cho một lớp Java?",
+      "options": [
+        "include",
+        "package",
+        "namespace",
+        "import"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Dùng từ khóa package ở dòng đầu tệp Java.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "6",
+      "num": 6,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Đặc điểm \"viết một lần, chạy mọi nơi\" (WORA) của Java có được là nhờ thành phần nào?",
+      "options": [
+        "Hệ điều hành Windows",
+        "Trình soạn thảo IDE",
+        "Thư viện đồ họa Swing",
+        "Máy ảo Java (JVM)"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Bytecode chạy trên JVM của từng hệ điều hành.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "7",
+      "num": 7,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Theo quy ước đặt tên trong Java, tên lớp nên được viết theo kiểu nào?",
+      "options": [
+        "Nối các từ bằng gạch dưới, ví dụ sinh_vien",
+        "Viết thường toàn bộ các từ, ví dụ sinhvien",
+        "Viết hoa chữ cái đầu mỗi từ, ví dụ SinhVien",
+        "Viết hoa toàn bộ các từ, ví dụ SINHVIEN"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Tên lớp dùng PascalCase (VD: SinhVien).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "8",
+      "num": 8,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Biến môi trường JAVA_HOME thường được thiết lập trỏ tới thư mục nào?",
+      "options": [
+        "Thư mục cài đặt JDK",
+        "Thư mục mã nguồn dự án",
+        "Thư mục cài đặt của IDE",
+        "Thư mục hệ thống Windows"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JAVA_HOME trỏ đến thư mục gốc cài đặt JDK (không phải thư mục bin).",
+      "defaultMnemonic": "JAVA_HOME = thư mục gốc JDK"
+    },
+    {
+      "id": "9",
+      "num": 9,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Phát biểu nào đúng về việc phân biệt chữ hoa, chữ thường trong Java?",
+      "options": [
+        "Java chỉ phân biệt chữ hoa, chữ thường ở tên biến",
+        "Java phân biệt chữ hoa và chữ thường ở mọi định danh",
+        "Java không phân biệt chữ hoa và chữ thường",
+        "Java chỉ phân biệt chữ hoa, chữ thường ở tên lớp"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Java là ngôn ngữ case-sensitive trên mọi định danh.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "10",
+      "num": 10,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Tên định danh nào sau đây là hợp lệ trong Java?",
+      "options": [
+        "_tongDiem",
+        "tong-diem",
+        "class",
+        "2tongDiem"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Định danh bắt đầu bằng chữ cái, _ hoặc $; không chứa dấu -, không bắt đầu bằng số, không trùng từ khóa.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "11",
+      "num": 11,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Khi một lớp khai báo package com.qlsv; thì tệp .class của lớp phải nằm trong cấu trúc thư mục nào?",
+      "options": [
+        "qlsv/com",
+        "com_qlsv",
+        "com.qlsv",
+        "com/qlsv"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Mỗi dấu chấm trong tên package tương ứng một cấp thư mục: com/qlsv.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "12",
+      "num": 12,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_basics",
+      "stem": "Câu lệnh import java.util.*; có ý nghĩa gì?",
+      "options": [
+        "Sao chép mã nguồn của gói java.util vào chương trình",
+        "Cho phép dùng các lớp trong mọi gói con của java.util",
+        "Cho phép dùng các lớp trong gói java.util bằng tên ngắn",
+        "Nạp toàn bộ các lớp của java.util vào bộ nhớ ngay"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Câu lệnh import java.util.*; có ý nghĩa gì?",
+      "shortExplain": "import chỉ giúp viết tên ngắn cho các lớp TRỰC TIẾP trong gói đó (không bao gồm gói con, không nạp sẵn vào RAM).",
+      "defaultMnemonic": "import * KHÔNG bao gồm gói con"
+    },
+    {
+      "id": "13",
+      "num": 13,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Gói nào được tự động import vào mọi chương trình Java mà không cần khai báo?",
+      "options": [
+        "java.util",
+        "java.io",
+        "java.awt",
+        "java.lang"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "java.lang (chứa String, System, Math, Object...) luôn được tự động import.",
+      "defaultMnemonic": "Tự động import = java.lang"
+    },
+    {
+      "id": "14",
+      "num": 14,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Theo quy ước, tên hằng số trong Java nên được viết theo kiểu nào?",
+      "options": [
+        "Viết hoa chữ cái đầu mỗi từ, ví dụ MaxSize",
+        "Viết hoa toàn bộ, nối từ bằng gạch dưới, ví dụ MAX_SIZE",
+        "Viết thường toàn bộ, nối từ bằng gạch dưới, ví dụ max_size",
+        "Viết thường từ đầu, hoa chữ đầu từ sau, ví dụ maxSize"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Hằng số dùng UPPER_SNAKE_CASE (VD: MAX_SIZE).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "15",
+      "num": 15,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Vì sao chương trình Java có thể chạy trên nhiều hệ điều hành mà không cần biên dịch lại?",
+      "options": [
+        "Vì mọi hệ điều hành đều tích hợp sẵn mã nguồn Java",
+        "Vì mã nguồn Java được thông dịch trực tiếp từng dòng",
+        "Vì bytecode được JVM trên từng nền tảng thực thi",
+        "Vì javac sinh mã máy riêng cho mọi hệ điều hành"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Bytecode độc lập nền tảng và được JVM trên từng OS thực thi.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "16",
+      "num": 16,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Một tệp mã nguồn chứa lớp public tên SinhVien thì tệp đó phải được đặt tên như thế nào?",
+      "options": [
+        "SinhVien.java",
+        "sinhvien.java",
+        "SinhVien.class",
+        "Main.java"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Tên tệp phải trùng khớp hoàn toàn (cả hoa/thường) với tên lớp public.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "17",
+      "num": 17,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Java hỗ trợ bao nhiêu kiểu chú thích (//, /* */, /** */) trong mã nguồn?",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "3 kiểu: 1 dòng (//), nhiều dòng (/* */), và Javadoc (/** */).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "18",
+      "num": 18,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Phát biểu nào mô tả đúng quá trình biên dịch và thực thi chương trình Java?",
+      "options": [
+        "javac dịch .java thành .class, rồi lệnh java nạp .class cho JVM chạy",
+        "java dịch .java thành .class, rồi lệnh javac nạp .class cho JVM chạy",
+        "javac dịch .java trực tiếp thành tệp .exe để hệ điều hành chạy",
+        "JVM dịch .class ngược thành .java rồi thực thi từng dòng lệnh"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "javac biên dịch (.java → .class), sau đó java chạy trên JVM.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "19",
+      "num": 19,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_basics",
+      "stem": "Lớp Hello khai báo package vd; và được lưu tại vd/Hello.java. Đứng ở thư mục cha của vd, cặp lệnh nào biên dịch và chạy đúng chương trình?",
+      "options": [
+        "java vd/Hello.java rồi javac vd.Hello",
+        "javac vd.Hello rồi java vd/Hello.java",
+        "javac Hello.java rồi java Hello",
+        "javac vd/Hello.java rồi java vd.Hello"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Lớp Hello khai báo package vd; và được lưu tại vd/Hello.java. Đứng ở thư mục cha của vd, cặp lệ",
+      "shortExplain": "Biên dịch dùng đường dẫn tệp (vd/Hello.java), chạy dùng tên đầy đủ có dấu chấm (vd.Hello).",
+      "defaultMnemonic": "javac dùng / (.java) | java dùng . (không .class)"
+    },
+    {
+      "id": "20",
+      "num": 20,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Tệp Test.java chứa khai báo public class Hello { ... }. Kết quả khi biên dịch tệp này bằng javac Test.java là gì?",
+      "options": [
+        "Biên dịch thành công nhưng lỗi khi thực thi",
+        "Lỗi biên dịch vì lớp public phải trùng tên tệp",
+        "Biên dịch thành công và tạo ra tệp Test.class",
+        "Biên dịch thành công và tạo ra tệp Hello.class"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Lớp public bắt buộc phải nằm trong tệp có cùng tên (Hello.java).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "21",
+      "num": 21,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_basics",
+      "stem": "Lớp B thuộc gói qlsv.view cần sử dụng lớp A thuộc gói qlsv.model. Câu lệnh nào cần đặt trong tệp B.java?",
+      "options": [
+        "include qlsv.model.A;",
+        "import qlsv.model;",
+        "import qlsv.model.A;",
+        "package qlsv.model.A;"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Import lớp cụ thể: import qlsv.model.A;",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "22",
+      "num": 22,
+      "category": "Nền tảng Java, JVM & Package",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_basics",
+      "stem": "Cho chương trình sau được chạy bằng lệnh java Tong 3 5. Kết quả in ra màn hình là gì?\npublic class Tong {\n  public static void main(String[] args) {\n    System.out.println(args[0] + args[1]);\n  }\n}",
+      "options": [
+        "3 5",
+        "35",
+        "Lỗi biên dịch",
+        "8"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Cho chương trình sau được chạy bằng lệnh java Tong 3 5. Kết quả in ra màn hình là gì?",
+      "shortExplain": "args là mảng String[] nên \"3\" + \"5\" là phép nối chuỗi → \"35\".",
+      "defaultMnemonic": "args là String[] → cộng thành nối chuỗi!"
+    },
+    {
+      "id": "23",
+      "num": 23,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Kiểu dữ liệu nguyên thủy nào trong Java dùng để lưu giá trị đúng/sai?",
+      "options": [
+        "boolean",
+        "bool",
+        "logic",
+        "bit"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Java dùng boolean (không phải bool như C++/C#).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "24",
+      "num": 24,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Kiểu dữ liệu int trong Java có kích thước bao nhiêu byte?",
+      "options": [
+        "1",
+        "8",
+        "2",
+        "4"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "byte=1, short/char=2, int/float=4, long/double=8.",
+      "defaultMnemonic": "1-2-4-8: byte(1) short/char(2) int/float(4) long/double(8)"
+    },
+    {
+      "id": "25",
+      "num": 25,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Từ khóa nào được dùng để khai báo hằng số trong Java?",
+      "options": [
+        "final",
+        "const",
+        "define",
+        "static"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Java dùng final để khai báo hằng số.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "26",
+      "num": 26,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Kiểu dữ liệu nào sau đây là kiểu tham chiếu trong Java?",
+      "options": [
+        "int",
+        "char",
+        "double",
+        "String"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "String là lớp (kiểu tham chiếu), không phải kiểu nguyên thủy.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "27",
+      "num": 27,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Lớp Scanner thuộc gói (package) nào?",
+      "options": [
+        "java.io",
+        "java.util",
+        "java.awt",
+        "java.lang"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Scanner nằm trong gói java.util.",
+      "defaultMnemonic": "Scanner ở java.util (không phải java.io)"
+    },
+    {
+      "id": "28",
+      "num": 28,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Phương thức nào của lớp Scanner dùng để đọc một số nguyên từ bàn phím?",
+      "options": [
+        "getInt()",
+        "readInt()",
+        "nextInt()",
+        "nextLine()"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Scanner dùng sc.nextInt().",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "29",
+      "num": 29,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Toán tử logic nào biểu diễn phép \"VÀ\" (AND) trong Java?",
+      "options": [
+        "!",
+        "||",
+        "^",
+        "&&"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "&& là AND, || là OR, ! là NOT.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "30",
+      "num": 30,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Sau khi thực hiện câu lệnh int x = 7 / 2; biến x có giá trị bao nhiêu?",
+      "options": [
+        "4",
+        "3.5",
+        "3",
+        "Lỗi biên dịch"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Chia hai số nguyên 7 / 2 lấy phần nguyên bằng 3.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "31",
+      "num": 31,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Kết quả in ra màn hình của câu lệnh sau là gì?\nSystem.out.printf(\"%.2f\", 3.14159);",
+      "options": [
+        "3.14",
+        "3.1416",
+        "3.14159",
+        "3.1"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "%.2f làm tròn 2 chữ số thập phân → 3.14.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "32",
+      "num": 32,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Sau khi thực hiện đoạn lệnh sau, giá trị của a và b là bao nhiêu?\nint a = 5;\nint b = a++;",
+      "options": [
+        "a = 5, b = 5",
+        "a = 6, b = 5",
+        "a = 5, b = 6",
+        "a = 6, b = 6"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "a++ (hậu tố): gán b = 5 trước rồi mới tăng a lên 6.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "33",
+      "num": 33,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Sau khi thực hiện đoạn lệnh sau, giá trị của a và b là bao nhiêu?\nint a = 5;\nint b = ++a;",
+      "options": [
+        "a = 6, b = 5",
+        "a = 5, b = 6",
+        "a = 6, b = 6",
+        "a = 5, b = 5"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "++a (tiền tố): tăng a lên 6 trước rồi gán b = 6.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "34",
+      "num": 34,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Kết quả in ra màn hình của câu lệnh sau là gì?\nSystem.out.println(1 + 2 + \"3\");",
+      "options": [
+        "123",
+        "33",
+        "6",
+        "Lỗi biên dịch"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Tính từ trái sang phải: 1 + 2 = 3, sau đó 3 + \"3\" = \"33\".",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "35",
+      "num": 35,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Kết quả in ra màn hình của câu lệnh sau là gì?\nSystem.out.println(\"1\" + 2 + 3);",
+      "options": [
+        "123",
+        "6",
+        "33",
+        "15"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Gặp chuỗi \"1\" đầu tiên nên tất cả thành nối chuỗi: \"12\" + 3 = \"123\".",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "36",
+      "num": 36,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Câu lệnh khai báo nào sau đây gây lỗi biên dịch?",
+      "options": [
+        "long l = 10;",
+        "double d = 3;",
+        "float f = 2.5f;",
+        "int x = 3.5;"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Không thể tự động ép kiểu thu hẹp double (3.5) sang int mà không ép kiểu tường minh.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "37",
+      "num": 37,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Biểu thức 10 >> 1 cho kết quả bằng bao nhiêu?",
+      "options": [
+        "5",
+        "9",
+        "20",
+        "1"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Dịch phải 1 bit tương đương chia nguyên cho 2: 10 / 2 = 5.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "38",
+      "num": 38,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Sau khi thực hiện đoạn lệnh sau, biến s có giá trị là gì?\nint x = 10;\nString s = (x % 2 == 0) ? \"Chan\" : \"Le\";",
+      "options": [
+        "true",
+        "Lỗi biên dịch",
+        "Le",
+        "Chan"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "10 % 2 == 0 đúng → \"Chan\".",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "39",
+      "num": 39,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_types",
+      "stem": "Nếu người dùng nhập một số nguyên rồi nhấn Enter, hiện tượng nào xảy ra khi gọi sc.nextLine() ngay sau sc.nextInt()?",
+      "options": [
+        "Chương trình bị treo cho đến khi người dùng nhập đủ hai số",
+        "nextLine() ném ra ngoại lệ InputMismatchException ngay lập tức",
+        "nextLine() đọc ký tự xuống dòng còn sót và trả về chuỗi rỗng",
+        "nextInt() đọc luôn cả dòng tiếp theo mà người dùng nhập vào"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Nếu người dùng nhập một số nguyên rồi nhấn Enter, hiện tượng nào xảy ra khi gọi sc.nextLine() n",
+      "shortExplain": "nextInt() không tiêu thụ ký tự \\n, nên nextLine() ngay sau sẽ nuốt \\n và trả về \"\".",
+      "defaultMnemonic": "Trôi lệnh Scanner: nextLine() nuốt \\n còn sót"
+    },
+    {
+      "id": "40",
+      "num": 40,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Biến được khai báo bên trong một khối lệnh { } có phạm vi sử dụng như thế nào?",
+      "options": [
+        "Dùng được trong toàn bộ lớp chứa khối",
+        "Chỉ dùng được bên trong khối lệnh đó",
+        "Dùng được trong toàn bộ chương trình",
+        "Dùng được sau khối trong cùng phương thức"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Biến cục bộ có phạm vi block scope trong cặp { }.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "41",
+      "num": 41,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Điều gì xảy ra khi thực thi câu lệnh Integer.parseInt(\"12a\")?",
+      "options": [
+        "Báo lỗi biên dịch tại dòng lệnh đó",
+        "Trả về giá trị 0 do chuỗi không hợp lệ",
+        "Trả về giá trị 12 và bỏ qua ký tự a",
+        "Ném ra ngoại lệ NumberFormatException"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Chuỗi không phải số hợp lệ → ném NumberFormatException lúc chạy.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "42",
+      "num": 42,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Sau khi thực hiện đoạn lệnh sau, biến n có giá trị bao nhiêu?\nchar c = 'A';\nint n = c + 1;",
+      "options": [
+        "B",
+        "65",
+        "66",
+        "Lỗi biên dịch"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Mã ASCII của 'A' là 65 → 65 + 1 = 66.",
+      "defaultMnemonic": "'A'=65, 'a'=97, '0'=48"
+    },
+    {
+      "id": "43",
+      "num": 43,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_types",
+      "stem": "Với biến b được khai báo byte b = 10; câu lệnh nào sau đây gây lỗi biên dịch?",
+      "options": [
+        "b = 5;",
+        "b = b + 5;",
+        "b++;",
+        "b += 5;"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Với biến b được khai báo byte b = 10; câu lệnh nào sau đây gây lỗi biên dịch?",
+      "shortExplain": "b + 5 tự động nâng kiểu lên int nên không gán ngược lại vào byte được (còn b++ và b += 5 tự ép kiểu ngầm).",
+      "defaultMnemonic": "b = b + 5 LỖI | b += 5 và b++ HỢP LỆ"
+    },
+    {
+      "id": "44",
+      "num": 44,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_types",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint a = 10, b = 3;\ndouble c = a / b;\nSystem.out.println(c);",
+      "options": [
+        "3.0",
+        "3.3333333333333335",
+        "3.33",
+        "3"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Kết quả in ra màn hình của đoạn chương trình sau là gì?",
+      "shortExplain": "a / b chia nguyên ra 3 trước, rồi mới gán vào double thành 3.0.",
+      "defaultMnemonic": "Chia nguyên trước → 3 → gán double ra 3.0"
+    },
+    {
+      "id": "45",
+      "num": 45,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_types",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint a = 10, b = 3;\ndouble c = (double) a / b;\nSystem.out.println(c);",
+      "options": [
+        "3.3333333333333333",
+        "3.3333333333333335",
+        "3.0",
+        "3.33"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Kết quả in ra màn hình của đoạn chương trình sau là gì?",
+      "shortExplain": "Chuẩn IEEE 754 double trong Java: 10.0 / 3 in ra 3.3333333333333335 (đuôi 5).",
+      "defaultMnemonic": "10.0 / 3 theo IEEE 754 có đuôi 5 (...3335)"
+    },
+    {
+      "id": "46",
+      "num": 46,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Biểu thức nào tính đúng diện tích hình tròn có bán kính r (kiểu double)?",
+      "options": [
+        "Math.PI * r * r",
+        "Math.PI * Math.pow(2, r)",
+        "Math.PI * r ^ 2",
+        "Math.PI * Math.sqrt(r)"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Trong Java ^ là XOR bit, không phải lũy thừa; diện tích = Math.PI * r * r.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "47",
+      "num": 47,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Kết quả in ra màn hình của câu lệnh sau là gì?\nSystem.out.println(10 + 20 + \"Java\" + 10 + 20);",
+      "options": [
+        "1020Java1020",
+        "1020Java30",
+        "30Java1020",
+        "30Java30"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Trước chuỗi: 10+20=30; sau chuỗi: nối thành \"30Java1020\".",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "48",
+      "num": 48,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_types",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint x = 7;\nSystem.out.println(x > 5 ? (x % 2 == 0 ? \"Chan\" : \"Le\") : \"Nho\");",
+      "options": [
+        "Lỗi biên dịch",
+        "Chan",
+        "Nho",
+        "Le"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "7 > 5 đúng, 7 % 2 == 0 sai → \"Le\".",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "49",
+      "num": 49,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_types",
+      "stem": "Người dùng nhập vào một dòng \"25 Nguyen Van A\" rồi nhấn Enter. Sau đoạn lệnh sau, biến s có giá trị gì?\nScanner sc = new Scanner(System.in);\nint t = sc.nextInt();\nString s = sc.nextLine();",
+      "options": [
+        "\"Nguyen Van A\" (không có dấu cách)",
+        "\"\" (chuỗi rỗng, không có ký tự)",
+        "\" Nguyen Van A\" (có dấu cách ở đầu)",
+        "\"Nguyen\" (chỉ lấy từ đầu tiên)"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Người dùng nhập vào một dòng \"25 Nguyen Van A\" rồi nhấn Enter. Sau đoạn lệnh sau, biến s có giá",
+      "shortExplain": "nextInt() dừng ngay trước dấu cách sau số 25, nên nextLine() đọc phần còn lại BAO GỒM dấu cách ở đầu.",
+      "defaultMnemonic": "nextLine() đọc từ ngay sau số 25 → CÓ dấu cách đầu"
+    },
+    {
+      "id": "50",
+      "num": 50,
+      "category": "Kiểu dữ liệu, Toán tử & Scanner",
+      "kind": "exercise",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_types",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nlong l = Integer.MAX_VALUE + 1;\nSystem.out.println(l);",
+      "options": [
+        "Lỗi biên dịch",
+        "2147483647",
+        "2147483648",
+        "-2147483648"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Kết quả in ra màn hình của đoạn chương trình sau là gì?",
+      "shortExplain": "Integer.MAX_VALUE + 1 bị tràn số nguyên (int overflow) thành Integer.MIN_VALUE (-2147483648) TRƯỚC khi gán vào long!",
+      "defaultMnemonic": "Cộng 2 số int → tràn thành số âm trước khi ép sang long"
+    },
+    {
+      "id": "51",
+      "num": 51,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Câu lệnh nào dùng để bỏ qua phần còn lại của lần lặp hiện tại và chuyển sang lần lặp kế tiếp?",
+      "options": [
+        "continue",
+        "next",
+        "break",
+        "return"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "continue bỏ qua phần còn lại của vòng hiện tại.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "52",
+      "num": 52,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Vòng lặp nào luôn thực hiện thân vòng lặp ít nhất một lần?",
+      "options": [
+        "for",
+        "do–while",
+        "while",
+        "for-each"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "do–while kiểm tra điều kiện ở cuối vòng lặp.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "53",
+      "num": 53,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Trong câu lệnh switch, từ khóa nào dùng để xử lý trường hợp không khớp với case nào?",
+      "options": [
+        "finally",
+        "else",
+        "default",
+        "otherwise"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "default xử lý nhánh không khớp case nào.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "54",
+      "num": 54,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Cú pháp nào sau đây là đúng của vòng lặp for trong Java?",
+      "options": [
+        "for (int i = 0, i < n, i++)",
+        "for (int i = 0; i < n; i++)",
+        "for int i = 0 to n",
+        "for (i = 0; i < n)"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Ba phần trong for ngăn cách bằng dấu chấm phẩy (;).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "55",
+      "num": 55,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Biểu thức điều kiện trong câu lệnh if của Java phải trả về kiểu dữ liệu nào?",
+      "options": [
+        "String",
+        "int",
+        "char",
+        "boolean"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Java yêu cầu điều kiện if phải là boolean (không nhận int như C).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "56",
+      "num": 56,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Vòng lặp while kiểm tra điều kiện lặp vào thời điểm nào?",
+      "options": [
+        "Trước mỗi lần thực hiện thân vòng lặp",
+        "Chỉ một lần khi bắt đầu vòng lặp",
+        "Chỉ một lần khi kết thúc vòng lặp",
+        "Sau mỗi lần thực hiện thân vòng lặp"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "while kiểm tra điều kiện trước mỗi vòng lặp.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "57",
+      "num": 57,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Trong switch truyền thống dùng nhãn case có dấu hai chấm, điều gì xảy ra nếu một case không có break, return hoặc throw?",
+      "options": [
+        "Chương trình thoát khỏi switch ngay lập tức",
+        "Chương trình quay lại kiểm tra từ case đầu tiên",
+        "Chương trình báo lỗi biên dịch tại case đó",
+        "Chương trình tiếp tục thực hiện các case phía dưới"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Hiện tượng fall-through: chạy tiếp các case bên dưới cho tới khi gặp break.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "58",
+      "num": 58,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả khi biên dịch đoạn chương trình sau là gì?\nint x = 5;\nif (x = 5)\n  System.out.print(\"Dung\");",
+      "options": [
+        "Lỗi khi chạy do có phép gán trong lệnh if",
+        "Không in gì vì phép gán x = 5 trả về false",
+        "Lỗi biên dịch vì điều kiện không phải kiểu boolean",
+        "In ra Dung vì x được gán giá trị bằng 5"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "x = 5 trả về int (5), không phải boolean → lỗi biên dịch.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "59",
+      "num": 59,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nfor (int i = 0; i < 5; i++)\n  System.out.print(i);",
+      "options": [
+        "01234",
+        "12345",
+        "1234",
+        "012345"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "i chạy từ 0 đến 4 → 01234.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "60",
+      "num": 60,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Thân vòng lặp while trong đoạn chương trình sau được thực hiện bao nhiêu lần?\nint i = 10;\nwhile (i < 5) {\n  i++;\n}",
+      "options": [
+        "5",
+        "0",
+        "1",
+        "10"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "10 < 5 sai ngay từ đầu → 0 lần.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "61",
+      "num": 61,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Sau khi thực hiện đoạn chương trình sau, biến i có giá trị bao nhiêu?\nint i = 10;\ndo {\n  i++;\n} while (i < 5);",
+      "options": [
+        "6",
+        "5",
+        "10",
+        "11"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "do–while chạy 1 lần nên i tăng lên 11 rồi mới kiểm tra 11 < 5 (sai).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "62",
+      "num": 62,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint k = 2;\nswitch (k) {\n  case 1: System.out.print(\"A\");\n  case 2: System.out.print(\"B\");\n  case 3: System.out.print(\"C\"); break;\n  default: System.out.print(\"D\");\n}",
+      "options": [
+        "BCD",
+        "BC",
+        "B",
+        "ABC"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Vào case 2 in \"B\", không có break nên rơi xuống case 3 in \"C\" rồi gặp break.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "63",
+      "num": 63,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Sau khi thực hiện đoạn chương trình sau, biến count có giá trị bao nhiêu?\nint count = 0;\nfor (int i = 0; i < 3; i++)\n  for (int j = 0; j < 4; j++)\n    count++;",
+      "options": [
+        "16",
+        "7",
+        "12",
+        "9"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "3 × 4 = 12.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "64",
+      "num": 64,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nfor (int i = 1; i <= 5; i++) {\n  if (i == 3) continue;\n  System.out.print(i);\n}",
+      "options": [
+        "1245",
+        "12",
+        "12345",
+        "123"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Bỏ qua số 3 → 1245.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "65",
+      "num": 65,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nouter:\nfor (int i = 1; i <= 3; i++) {\n  for (int j = 1; j <= 3; j++) {\n    if (j == 2) break outer;\n    System.out.print(i + \"\" + j + \" \");\n  }\n}",
+      "options": [
+        "11 12 13",
+        "11 21 31",
+        "11",
+        "11 21"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "i=1, j=1 in \"11 \", đến j=2 gặp break outer thoát hẳn cả 2 vòng lặp.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "66",
+      "num": 66,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nouter:\nfor (int i = 1; i <= 3; i++) {\n  for (int j = 1; j <= 3; j++) {\n    if (j == 2) continue outer;\n    System.out.print(i + \"\" + j + \" \");\n  }\n}",
+      "options": [
+        "11",
+        "21 31",
+        "11 12 13",
+        "11 21 31"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Mỗi i chỉ in j=1 rồi gặp j=2 nhảy sang i tiếp theo → 11 21 31.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "67",
+      "num": 67,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Đoạn chương trình nào sau đây tạo ra vòng lặp vô hạn?",
+      "options": [
+        "while (true) { }",
+        "do { } while (false);",
+        "int i = 0; while (i < 10) i++;",
+        "for (int i = 0; i < 10; i++) { }"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "while (true) { } không có điều kiện dừng.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "68",
+      "num": 68,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint a = 5, b = 10;\nif (a > b) System.out.print(\"X\");\nelse if (a == 5) System.out.print(\"Y\");\nelse System.out.print(\"Z\");",
+      "options": [
+        "X",
+        "Y",
+        "Z",
+        "YZ"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "a > b sai, a == 5 đúng → in \"Y\".",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "69",
+      "num": 69,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Sau khi thực hiện đoạn chương trình sau, biến s có giá trị bao nhiêu?\nint s = 0, i = 1;\nwhile (i <= 4) {\n  s += i * i;\n  i++;\n}",
+      "options": [
+        "30",
+        "20",
+        "10",
+        "16"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "1 + 4 + 9 + 16 = 30.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "70",
+      "num": 70,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Với chương trình menu có cấu trúc sau, vòng lặp kết thúc khi nào?\nint chon;\ndo {\n  System.out.println(\"1. Them 2. Sua 0. Thoat\");\n  chon = sc.nextInt();\n  switch (chon) { /* xử lý các chức năng */ }\n} while (chon != 0);",
+      "options": [
+        "Khi người dùng nhập số khác 0",
+        "Khi người dùng nhập giá trị 0",
+        "Vòng lặp không bao giờ kết thúc",
+        "Sau khi thực hiện đúng một lần"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Điều kiện lặp chon != 0 sai khi người dùng nhập 0.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "71",
+      "num": 71,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nfor (int i = 5; i > 0; i -= 2)\n  System.out.print(i);",
+      "options": [
+        "54321",
+        "5310",
+        "53",
+        "531"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "i nhận các giá trị 5, 3, 1 → 531.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "72",
+      "num": 72,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint n = 1234, s = 0;\nwhile (n > 0) {\n  s += n % 10;\n  n /= 10;\n}\nSystem.out.println(s);",
+      "options": [
+        "24",
+        "9",
+        "10",
+        "4"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Tổng các chữ số của 1234: 1 + 2 + 3 + 4 = 10.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "73",
+      "num": 73,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint n = 123, r = 0;\nwhile (n > 0) {\n  r = r * 10 + n % 10;\n  n /= 10;\n}\nSystem.out.println(r);",
+      "options": [
+        "32",
+        "321",
+        "123",
+        "6"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Đảo ngược các chữ số của 123 → 321.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "74",
+      "num": 74,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Đoạn chương trình kiểm tra n (n ≥ 2) có phải số nguyên tố. Điều kiện nào điền vào chỗ trống để chương trình đúng và hiệu quả nhất?\nboolean nt = true;\nfor (int i = 2; ________; i++)\n  if (n % i == 0) { nt = false; break; }",
+      "options": [
+        "i <= n",
+        "i >= Math.sqrt(n)",
+        "i <= Math.sqrt(n)",
+        "i < 2"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Chỉ cần kiểm tra ước từ 2 đến căn bậc hai của n (i <= Math.sqrt(n)).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "75",
+      "num": 75,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint a = 24, b = 36;\nwhile (b != 0) {\n  int r = a % b;\n  a = b;\n  b = r;\n}\nSystem.out.println(a);",
+      "options": [
+        "12",
+        "4",
+        "6",
+        "72"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Thuật toán Euclid tìm ƯCLN(24, 36) = 12.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "76",
+      "num": 76,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint dem = 0;\nfor (int i = 1; i <= 20; i++)\n  if (i % 3 == 0 && i % 2 != 0) dem++;\nSystem.out.println(dem);",
+      "options": [
+        "4",
+        "7",
+        "6",
+        "3"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Các số lẻ chia hết cho 3 trong 1..20 là: 3, 9, 15 → 3 số.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "77",
+      "num": 77,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint dem = 0;\nouter:\nfor (int i = 1; i <= 3; i++) {\n  for (int j = 1; j <= 3; j++) {\n    if (j == i) continue outer;\n    dem++;\n  }\n}\nSystem.out.println(dem);",
+      "options": [
+        "6",
+        "3",
+        "9",
+        "0"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "i=1: 0 lần; i=2: j=1 (1 lần); i=3: j=1,2 (2 lần) → Tổng = 3.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "78",
+      "num": 78,
+      "category": "Cấu trúc điều khiển & Vòng lặp",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_flow",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint s = 0;\nfor (int i = 1; i <= 5; i++) {\n  switch (i % 3) {\n    case 0: s += 10; break;\n    case 1: s += 1;\n    default: s += 2;\n  }\n}\nSystem.out.println(s);",
+      "options": [
+        "14",
+        "18",
+        "16",
+        "20"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Kết quả in ra màn hình của đoạn chương trình sau là gì?",
+      "shortExplain": "Chú ý case 1 KHÔNG có break nên rơi xuống default (+1+2=+3)! i=1(+3), i=2(+2), i=3(+10), i=4(+3), i=5(+2) → Tổng = 20.",
+      "defaultMnemonic": "case 1 thiếu break → cộng cả 1 lẫn 2 (+3)!"
+    },
+    {
+      "id": "79",
+      "num": 79,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Thuộc tính nào cho biết số phần tử của mảng arr?",
+      "options": [
+        "arr.size()",
+        "arr.count",
+        "arr.length",
+        "arr.length()"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Mảng dùng thuộc tính .length (không có ngoặc); String dùng .length(); Collection dùng .size().",
+      "defaultMnemonic": "Mảng=.length | String=.length() | List=.size()"
+    },
+    {
+      "id": "80",
+      "num": 80,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Phương thức nào trả về độ dài của chuỗi s?",
+      "options": [
+        "s.length()",
+        "s.size()",
+        "s.count()",
+        "s.length"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Chuỗi String dùng phương thức s.length().",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "81",
+      "num": 81,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Lớp tiện ích nào trong gói java.util cung cấp phương thức sort() để sắp xếp mảng?",
+      "options": [
+        "Sorter",
+        "Array",
+        "Math",
+        "Arrays"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Lớp java.util.Arrays có chữ s ở cuối (Arrays.sort(a)).",
+      "defaultMnemonic": "Arrays (có s) để sort mảng"
+    },
+    {
+      "id": "82",
+      "num": 82,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Trong điều kiện thực thi thông thường, khối lệnh nào được thực hiện khi rời khối try/catch dù có ngoại lệ hay không?",
+      "options": [
+        "finally",
+        "throw",
+        "catch",
+        "throws"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "finally luôn chạy dù try có ném ngoại lệ hay không.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "83",
+      "num": 83,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Lớp nào là lớp gốc của tất cả các lỗi và ngoại lệ trong Java?",
+      "options": [
+        "RuntimeException",
+        "Throwable",
+        "Error",
+        "Exception"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Throwable là cha của cả Error và Exception.",
+      "defaultMnemonic": "Gốc ngoại lệ = Throwable (cha của Error & Exception)"
+    },
+    {
+      "id": "84",
+      "num": 84,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Lớp nào cho phép thay đổi nội dung chuỗi mà không tạo ra đối tượng chuỗi mới?",
+      "options": [
+        "Character",
+        "String",
+        "StringBuilder",
+        "Scanner"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "String bất biến (immutable), còn StringBuilder có thể sửa trực tiếp (mutable).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "85",
+      "num": 85,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Phương thức đệ quy trực tiếp có đặc điểm nào?",
+      "options": [
+        "Không có tham số và giá trị trả về",
+        "Chỉ được gọi duy nhất một lần",
+        "Luôn được khai báo với từ khóa static",
+        "Gọi lại chính nó trong thân hàm"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Đệ quy trực tiếp là hàm tự gọi lại chính nó.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "86",
+      "num": 86,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nstatic void tang(int x) { x++; }\npublic static void main(String[] args) {\n  int a = 5;\n  tang(a);\n  System.out.print(a);\n}",
+      "options": [
+        "5",
+        "Lỗi biên dịch",
+        "6",
+        "0"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Java truyền tham trị (pass-by-value): thay đổi x trong hàm không ảnh hưởng biến a bên ngoài.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "87",
+      "num": 87,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nstatic void doi(int[] arr) { arr[0] = 100; }\npublic static void main(String[] args) {\n  int[] a = {1, 2, 3};\n  doi(a);\n  System.out.print(a[0]);\n}",
+      "options": [
+        "1",
+        "100",
+        "0",
+        "Lỗi biên dịch"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "arr và a cùng trỏ về 1 mảng trên Heap nên sửa arr[0] làm thay đổi a[0] thành 100.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "88",
+      "num": 88,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint[] a = new int[5];\nSystem.out.print(a[2]);",
+      "options": [
+        "Giá trị ngẫu nhiên",
+        "Lỗi biên dịch",
+        "0",
+        "null"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Mảng int cấp phát bằng new tự khởi tạo mọi phần tử bằng 0.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "89",
+      "num": 89,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Điều gì xảy ra khi thực thi đoạn chương trình sau?\nint[] a = {1, 2, 3};\nSystem.out.print(a[3]);",
+      "options": [
+        "In ra giá trị 0 do phần tử chưa được gán",
+        "Ném ra ngoại lệ ArrayIndexOutOfBoundsException",
+        "In ra giá trị 3 là phần tử cuối của mảng",
+        "Báo lỗi biên dịch do chỉ số vượt kích thước"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Mảng có chỉ số 0..2; truy cập a[3] ném ArrayIndexOutOfBoundsException lúc chạy.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "90",
+      "num": 90,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nString s1 = \"Java\";\nString s2 = new String(\"Java\");\nSystem.out.print((s1 == s2) + \" \" + s1.equals(s2));",
+      "options": [
+        "true true",
+        "true false",
+        "false false",
+        "false true"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Kết quả in ra màn hình của đoạn chương trình sau là gì?",
+      "shortExplain": "== so sánh địa chỉ tham chiếu (khác nhau do new String) → false; equals() so nội dung → true.",
+      "defaultMnemonic": "== so địa chỉ | .equals() so nội dung"
+    },
+    {
+      "id": "91",
+      "num": 91,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Biểu thức \"Java\".substring(1, 3) trả về chuỗi nào?",
+      "options": [
+        "Ja",
+        "Jav",
+        "av",
+        "ava"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "substring(begin, end) lấy từ chỉ số 1 đến sát 3 (tức 1 và 2): \"av\".",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "92",
+      "num": 92,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Ngoại lệ nào sau đây thuộc loại checked exception (bắt buộc xử lý hoặc khai báo)?",
+      "options": [
+        "IOException",
+        "ArithmeticException",
+        "ArrayIndexOutOfBoundsException",
+        "NullPointerException"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Ngoại lệ nào sau đây thuộc loại checked exception (bắt buộc xử lý hoặc khai báo)?",
+      "shortExplain": "IOException là checked exception; 3 loại còn lại kế thừa RuntimeException (unchecked).",
+      "defaultMnemonic": "Checked = IOException, SQLException, ClassNotFoundException"
+    },
+    {
+      "id": "93",
+      "num": 93,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Phát biểu nào đúng về từ khóa throws trong Java?",
+      "options": [
+        "Dùng trong thân phương thức để ném một đối tượng ngoại lệ",
+        "Khai báo ở chữ ký phương thức các ngoại lệ có thể ném ra",
+        "Dùng để bắt và xử lý ngoại lệ phát sinh trong khối try",
+        "Dùng để định nghĩa một lớp ngoại lệ mới do người dùng tạo"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "throw (không s) dùng trong thân hàm để ném; throws (có s) đặt ở chữ ký hàm.",
+      "defaultMnemonic": "throw = ném trong thân | throws = khai báo ở đầu hàm"
+    },
+    {
+      "id": "94",
+      "num": 94,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\ntry {\n  int x = 10 / 0;\n  System.out.print(\"A\");\n} catch (ArithmeticException e) {\n  System.out.print(\"B\");\n} finally {\n  System.out.print(\"C\");\n}",
+      "options": [
+        "BC",
+        "ABC",
+        "AC",
+        "B"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "10/0 ném lỗi bỏ qua \"A\" → vào catch in \"B\" → vào finally in \"C\" → BC.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "95",
+      "num": 95,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Để tạo một ngoại lệ tùy chỉnh thuộc loại checked, lớp ngoại lệ nên kế thừa lớp nào?",
+      "options": [
+        "RuntimeException",
+        "Object",
+        "Exception",
+        "Error"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Checked exception kế thừa Exception; Unchecked kế thừa RuntimeException.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "96",
+      "num": 96,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint[] a = {5, 2, 8, 1};\nArrays.sort(a);\nSystem.out.print(Arrays.toString(a));",
+      "options": [
+        "[5, 2, 8, 1]",
+        "[1, 5, 2, 8]",
+        "[8, 5, 2, 1]",
+        "[1, 2, 5, 8]"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Arrays.sort sắp xếp tăng dần → [1, 2, 5, 8].",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "97",
+      "num": 97,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Với khai báo int[][] m = new int[3][4]; giá trị của m.length và m[0].length lần lượt là bao nhiêu?",
+      "options": [
+        "4 và 3",
+        "12 và 4",
+        "3 và 4",
+        "3 và 12"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "m.length là số hàng (3), m[0].length là số cột của hàng 0 (4).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "98",
+      "num": 98,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Một phương thức có kiểu trả về khác void bắt buộc phải có thành phần nào?",
+      "options": [
+        "Ít nhất một tham số được truyền vào hàm",
+        "Câu lệnh return trả về giá trị phù hợp kiểu",
+        "Từ khóa static ở đầu khai báo của hàm",
+        "Khối try–catch bao quanh toàn bộ thân hàm"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Phải có câu lệnh return trả về giá trị tương thích kiểu.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "99",
+      "num": 99,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nString s = \"abc\";\ns.concat(\"def\");\nSystem.out.print(s);",
+      "options": [
+        "def",
+        "null",
+        "abcdef",
+        "abc"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Kết quả in ra màn hình của đoạn chương trình sau là gì?",
+      "shortExplain": "String là bất biến (immutable): s.concat(\"def\") tạo chuỗi mới nhưng không gán lại cho s nên s vẫn là \"abc\".",
+      "defaultMnemonic": "String bất biến: quên gán s = s.concat(...) → s không đổi!"
+    },
+    {
+      "id": "100",
+      "num": 100,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nint[] a = {5, 2, 8, 2, 6};\nint vt = 0;\nfor (int i = 1; i < a.length; i++)\n  if (a[i] <= a[vt]) vt = i;\nSystem.out.println(vt);",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Kết quả in ra màn hình của đoạn chương trình sau là gì?",
+      "shortExplain": "Chú ý dấu <= nên khi gặp giá trị nhỏ nhất (2) lần thứ hai ở chỉ số 3, vt bị cập nhật thành 3!",
+      "defaultMnemonic": "Dấu <= lấy vị trí CUỐI CÙNG (3), không phải đầu tiên (1)"
+    },
+    {
+      "id": "101",
+      "num": 101,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Giá trị trả về của lời gọi f(9875) với hàm đệ quy sau là bao nhiêu?\nstatic int f(int n) {\n  if (n < 10) return n;\n  return n % 10 + f(n / 10);\n}",
+      "options": [
+        "20",
+        "29",
+        "11",
+        "9875"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Tính tổng chữ số: 9 + 8 + 7 + 5 = 29.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "102",
+      "num": 102,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Giá trị trả về của lời gọi f(6) với hàm đệ quy sau là bao nhiêu?\nstatic int f(int n) {\n  if (n == 0) return 0;\n  return n % 2 + 10 * f(n / 2);\n}",
+      "options": [
+        "110",
+        "3",
+        "6",
+        "11"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Đổi số 6 sang hệ nhị phân: 6 = 110₂ → 110.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "103",
+      "num": 103,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nString s = \"Lap Trinh Java\";\nint d = 0;\nfor (char c : s.toLowerCase().toCharArray())\n  if (\"aeiou\".indexOf(c) >= 0) d++;\nSystem.out.println(d);",
+      "options": [
+        "14",
+        "5",
+        "3",
+        "4"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Đếm nguyên âm trong \"lap trinh java\": a, i, a, a → 4.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "104",
+      "num": 104,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nStringBuilder sb = new StringBuilder(\"Java\");\nsb.append(\"Core\").insert(0, \"OK\").delete(2, 4);\nSystem.out.println(sb);",
+      "options": [
+        "JavaCore",
+        "OKJaCore",
+        "OKvaCore",
+        "OKJavaCore"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "\"Java\" → \"JavaCore\" → \"OKJavaCore\" → xóa chỉ số 2..3 (\"Ja\") → \"OKvaCore\".",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "105",
+      "num": 105,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nclass TuoiException extends Exception {\n  TuoiException(String m) { super(m); }\n}\nstatic void kiemTra(int t) throws TuoiException {\n  if (t < 18) throw new TuoiException(\"Chua du tuoi\");\n  System.out.print(\"Hop le \");\n}\n// trong main:\ntry {\n  kiemTra(20); kiemTra(15); kiemTra(30);\n} catch (TuoiException e) {\n  System.out.print(e.getMessage());\n}",
+      "options": [
+        "Hop le Hop le",
+        "Hop le Chua du tuoi",
+        "Chua du tuoi",
+        "Hop le Chua du tuoi Hop le"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "kiemTra(20) in \"Hop le \", kiemTra(15) ném lỗi nhảy sang catch in \"Chua du tuoi\", kiemTra(30) bị bỏ qua.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "106",
+      "num": 106,
+      "category": "Mảng, Chuỗi, Đệ quy & Ngoại lệ",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_arr_str_ex",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nString s = null;\ntry {\n  System.out.print(s.length());\n} catch (NullPointerException e) {\n  System.out.print(\"N\");\n} finally {\n  System.out.print(\"F\");\n}\nSystem.out.print(\"E\");",
+      "options": [
+        "NF",
+        "FE",
+        "N",
+        "NFE"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Ném NullPointerException → in \"N\" → finally in \"F\" → sau try/catch in \"E\" → NFE.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "107",
+      "num": 107,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Từ khóa nào dùng để tạo một đối tượng mới từ một lớp?",
+      "options": [
+        "this",
+        "class",
+        "new",
+        "create"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Dùng toán tử new để cấp phát đối tượng.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "108",
+      "num": 108,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Từ khóa nào dùng để thể hiện quan hệ kế thừa giữa hai lớp?",
+      "options": [
+        "extends",
+        "inherits",
+        "super",
+        "implements"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Lớp kế thừa lớp dùng extends; lớp cài đặt interface dùng implements.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "109",
+      "num": 109,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Từ khóa nào dùng để một lớp hiện thực (cài đặt) một interface?",
+      "options": [
+        "uses",
+        "extends",
+        "implements",
+        "interface"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Cài đặt interface dùng từ khóa implements.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "110",
+      "num": 110,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Từ khóa this trong Java dùng để tham chiếu đến đối tượng nào?",
+      "options": [
+        "Đối tượng hiện tại của lớp",
+        "Lớp chứa phương thức main",
+        "Đối tượng được tạo cuối cùng",
+        "Đối tượng của lớp cha"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "this trỏ tới đối tượng hiện tại đang gọi phương thức.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "111",
+      "num": 111,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Từ khóa super trong Java được dùng để làm gì?",
+      "options": [
+        "Khai báo một lớp không thể được kế thừa",
+        "Truy cập thành viên hoặc constructor của lớp cha",
+        "Khai báo một phương thức không thể ghi đè",
+        "Truy cập thành viên hoặc constructor của lớp con"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "super truy cập thuộc tính, phương thức hoặc constructor của lớp cha.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "112",
+      "num": 112,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Từ khóa nào dùng để khai báo một lớp trừu tượng?",
+      "options": [
+        "interface",
+        "final",
+        "static",
+        "abstract"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "abstract class khai báo lớp trừu tượng.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "113",
+      "num": 113,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Phương thức nào của ArrayList trả về số phần tử hiện có trong danh sách?",
+      "options": [
+        "length()",
+        "size()",
+        "length",
+        "count()"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "ArrayList và mọi Collection dùng .size().",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "114",
+      "num": 114,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_oop",
+      "stem": "Lớp chỉ định nghĩa constructor có tham số; điều gì xảy ra khi tạo đối tượng bằng new Lop()?",
+      "options": [
+        "Trình biên dịch tự sinh constructor mặc định để dùng",
+        "Biên dịch được nhưng phát sinh lỗi khi chạy chương trình",
+        "Đối tượng được tạo với mọi thuộc tính mang giá trị null",
+        "Lỗi biên dịch vì không có constructor không tham số"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Lớp chỉ định nghĩa constructor có tham số; điều gì xảy ra khi tạo đối tượng bằng new Lop()?",
+      "shortExplain": "Một khi đã tự khai báo bất kỳ constructor nào, trình biên dịch SẼ KHÔNG tự sinh constructor mặc định không tham số nữa.",
+      "defaultMnemonic": "Đã tự viết constructor → mất constructor mặc định!"
+    },
+    {
+      "id": "115",
+      "num": 115,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Nạp chồng phương thức (overloading) được hiểu như thế nào?",
+      "options": [
+        "Lớp con định nghĩa lại phương thức cùng chữ ký của lớp cha",
+        "Các phương thức khác tên nhưng có cùng danh sách tham số",
+        "Các phương thức cùng tên, khác danh sách tham số trong một lớp",
+        "Một phương thức gọi lại chính nó với tham số nhỏ dần"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Overloading = cùng tên, khác danh sách tham số (số lượng/kiểu/thứ tự).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "116",
+      "num": 116,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Khi ghi đè (override) phương thức của lớp cha, điều kiện nào sau đây là đúng?",
+      "options": [
+        "Cùng tên, cùng tham số, phạm vi truy cập không hẹp hơn",
+        "Cùng tên, khác tham số, phạm vi truy cập phải hẹp hơn",
+        "Cùng tên, khác kiểu trả về, bắt buộc khai báo static",
+        "Khác tên, cùng tham số, kiểu trả về bắt buộc phải khác"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Override yêu cầu cùng chữ ký và access modifier ở lớp con phải bằng hoặc rộng hơn lớp cha.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "117",
+      "num": 117,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Vì sao nên khai báo thuộc tính là private và cung cấp các phương thức getter/setter?",
+      "options": [
+        "Để chương trình chạy nhanh hơn khi truy cập thuộc tính",
+        "Để kiểm soát truy cập và kiểm tra tính hợp lệ của dữ liệu",
+        "Để giảm số lượng đối tượng được tạo ra trong bộ nhớ",
+        "Để lớp con có thể truy cập trực tiếp vào các thuộc tính"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Tính đóng gói (Encapsulation): bảo vệ và kiểm tra tính hợp lệ dữ liệu.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "118",
+      "num": 118,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nclass DongVat { void keu() { System.out.print(\"...\"); } }\nclass Meo extends DongVat { void keu() { System.out.print(\"Meo\"); } }\n// trong main:\nDongVat d = new Meo();\nd.keu();",
+      "options": [
+        "Meo",
+        "...",
+        "Không in gì",
+        "Lỗi biên dịch"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Đa hình động (runtime polymorphism): gọi phiên bản keu() của đối tượng thực tế Meo.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "119",
+      "num": 119,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Thành viên được khai báo protected có thể được truy cập từ đâu?",
+      "options": [
+        "Chỉ từ các lớp nằm trong cùng một gói",
+        "Chỉ bên trong chính lớp khai báo thành viên",
+        "Từ mọi lớp ở mọi gói mà không có giới hạn",
+        "Trong cùng gói và từ các lớp con ở gói khác"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "protected = cùng package + các lớp con (subclass) ở package khác.",
+      "defaultMnemonic": "protected = cùng gói + lớp con khác gói"
+    },
+    {
+      "id": "120",
+      "num": 120,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Phát biểu nào đúng về kế thừa lớp trong Java?",
+      "options": [
+        "Một lớp kế thừa được nhiều lớp cha cùng lúc",
+        "Một lớp không thể làm lớp cha của lớp khác",
+        "Một lớp chỉ kế thừa trực tiếp được một lớp cha",
+        "Một lớp kế thừa được tối đa hai lớp cha"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Java chỉ hỗ trợ đơn kế thừa cho class (extends tối đa 1 lớp).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "121",
+      "num": 121,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Điểm khác biệt nào giữa lớp trừu tượng (abstract class) và interface là đúng?",
+      "options": [
+        "Interface có thể khai báo constructor để khởi tạo giá trị cho các thuộc tính",
+        "Lớp trừu tượng không được chứa bất kỳ phương thức nào đã có thân cài đặt",
+        "Một lớp kế thừa được nhiều lớp trừu tượng nhưng chỉ hiện thực một interface",
+        "Một lớp hiện thực được nhiều interface nhưng chỉ kế thừa một lớp trừu tượng"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Một lớp có thể implements nhiều interface nhưng chỉ extends 1 abstract class.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "122",
+      "num": 122,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Điều gì xảy ra khi biên dịch câu lệnh Hinh h = new Hinh(); với Hinh là lớp trừu tượng?",
+      "options": [
+        "Biên dịch thành công nhưng phát sinh lỗi khi thực thi",
+        "Lỗi biên dịch vì không thể tạo đối tượng từ lớp trừu tượng",
+        "Tạo được đối tượng với mọi phương thức trả về null",
+        "Tạo được đối tượng Hinh bình thường như các lớp khác"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Không thể khởi tạo trực tiếp (new) một abstract class.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "123",
+      "num": 123,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Sau câu lệnh SinhVien[] ds = new SinhVien[3]; phần tử ds[0] có giá trị gì?",
+      "options": [
+        "Lỗi biên dịch",
+        "0",
+        "null",
+        "Một đối tượng SinhVien rỗng"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Mảng kiểu tham chiếu tự khởi tạo mọi phần tử là null.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "124",
+      "num": 124,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nArrayList<String> ds = new ArrayList<>();\nds.add(\"A\"); ds.add(\"B\"); ds.add(\"C\");\nds.remove(1);\nSystem.out.print(ds);",
+      "options": [
+        "[A, C]",
+        "[A, B]",
+        "[B, C]",
+        "[A, B, C]"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "remove(1) xóa phần tử ở chỉ số 1 (\"B\") → [A, C].",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "125",
+      "num": 125,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nabstract class Hinh { abstract double dienTich(); }\nclass Vuong extends Hinh {\n  double a;\n  Vuong(double a) { this.a = a; }\n  double dienTich() { return a * a; }\n}\nclass CN extends Hinh {\n  double d, r;\n  CN(double d, double r) { this.d = d; this.r = r; }\n  double dienTich() { return d * r; }\n}\n// trong main:\nHinh[] ds = { new Vuong(2), new CN(2, 3) };\ndouble t = 0;\nfor (Hinh h : ds) t += h.dienTich();\nSystem.out.println(t);",
+      "options": [
+        "6.0",
+        "Lỗi biên dịch",
+        "10",
+        "10.0"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "2*2 + 2*3 = 10.0 (kiểu double nên in ra 10.0).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "126",
+      "num": 126,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_oop",
+      "stem": "Kết quả in ra màn hình khi thực hiện câu lệnh new B(); là gì?\nclass A {\n  A(int x) { System.out.print(\"A\" + x); }\n}\nclass B extends A {\n  B() { super(5); System.out.print(\"B\"); }\n}",
+      "options": [
+        "B",
+        "BA5",
+        "A5B",
+        "Lỗi biên dịch"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "super(5) chạy constructor lớp cha trước in \"A5\", sau đó in \"B\" → A5B.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "127",
+      "num": 127,
+      "category": "Lập trình Hướng đối tượng (OOP)",
+      "kind": "exercise",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_oop",
+      "stem": "Kết quả in ra màn hình khi gọi in('a'); với các phương thức nạp chồng sau là gì?\nstatic void in(int x) { System.out.print(\"int\"); }\nstatic void in(long x) { System.out.print(\"long\"); }\nstatic void in(double x) { System.out.print(\"double\"); }",
+      "options": [
+        "int",
+        "long",
+        "Lỗi biên dịch",
+        "double"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Kết quả in ra màn hình khi gọi in('a'); với các phương thức nạp chồng sau là gì?",
+      "shortExplain": "Kiểu char tự động nâng rộng (widening) sang kiểu số gần nhất là int.",
+      "defaultMnemonic": "Thứ tự widening: char → int → long → float → double"
+    },
+    {
+      "id": "128",
+      "num": 128,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Lớp nào sau đây không cho phép lưu các phần tử trùng lặp?",
+      "options": [
+        "ArrayList",
+        "HashSet",
+        "LinkedList",
+        "Vector"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Set (HashSet) không cho phép phần tử trùng lặp.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "129",
+      "num": 129,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Phương thức nào dùng để lấy giá trị tương ứng với một khóa trong HashMap?",
+      "options": [
+        "find(key)",
+        "getValue(key)",
+        "get(key)",
+        "search(key)"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "HashMap dùng map.get(key).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "130",
+      "num": 130,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Lợi ích chính của Generic trong Java là gì?",
+      "options": [
+        "Tăng tốc độ thực thi của chương trình",
+        "Kiểm tra kiểu dữ liệu ngay lúc biên dịch",
+        "Giảm dung lượng bộ nhớ của chương trình",
+        "Tự động tạo giao diện cho chương trình"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Generic giúp an toàn kiểu (type-safety) ngay ở thời điểm biên dịch.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "131",
+      "num": 131,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Lớp nào là lớp cơ sở trừu tượng của các luồng nhập dữ liệu theo byte?",
+      "options": [
+        "Reader",
+        "Writer",
+        "OutputStream",
+        "InputStream"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Byte Stream: InputStream / OutputStream; Character Stream: Reader / Writer.",
+      "defaultMnemonic": "Byte=Stream | Ký tự=Reader/Writer"
+    },
+    {
+      "id": "132",
+      "num": 132,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Phương thức nào của lớp BufferedReader dùng để đọc một dòng văn bản?",
+      "options": [
+        "readLine()",
+        "readString()",
+        "getLine()",
+        "nextLine()"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "BufferedReader dùng readLine() (còn Scanner mới dùng nextLine()).",
+      "defaultMnemonic": "BufferedReader.readLine() vs Scanner.nextLine()"
+    },
+    {
+      "id": "133",
+      "num": 133,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Các lớp và interface của Collection Framework nằm chủ yếu trong gói nào?",
+      "options": [
+        "java.lang",
+        "java.io",
+        "java.sql",
+        "java.util"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Collection Framework nằm trong gói java.util.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "134",
+      "num": 134,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Trong khai báo ArrayList<String>, String được gọi là gì?",
+      "options": [
+        "Đối số kiểu (type argument)",
+        "Tên gói chứa lớp",
+        "Kiểu trả về của lớp",
+        "Tham số của constructor"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "String là đối số kiểu (type argument) truyền cho tham số kiểu T.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "135",
+      "num": 135,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Trong trường hợp nào nên dùng HashMap thay cho ArrayList?",
+      "options": [
+        "Khi cần truy xuất phần tử theo chỉ số từ 0 đến n−1",
+        "Khi cần lưu nhiều phần tử giống nhau trong danh sách",
+        "Khi cần tra cứu nhanh phần tử theo một khóa duy nhất",
+        "Khi cần lưu các phần tử theo đúng thứ tự thêm vào"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "HashMap tra cứu O(1) theo khóa duy nhất.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "136",
+      "num": 136,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Vì sao khi ghi đè phương thức equals() thì cũng cần ghi đè hashCode()?",
+      "options": [
+        "Để đối tượng được sắp xếp tự động khi thêm vào trong ArrayList",
+        "Để đối tượng bằng nhau có cùng mã băm, HashSet/HashMap hoạt động đúng",
+        "Để giảm dung lượng bộ nhớ mà đối tượng chiếm dụng trong Collection",
+        "Để trình biên dịch cho phép so sánh hai đối tượng bằng toán tử =="
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Hợp đồng equals/hashCode: 2 đối tượng equals() == true bắt buộc phải có cùng hashCode().",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "137",
+      "num": 137,
+      "category": "Collection, Generic & File I/O",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Khai báo nào sau đây là hợp lệ trong Java?",
+      "options": [
+        "ArrayList<double> ds = new ArrayList<>();",
+        "ArrayList<> ds = new ArrayList<Integer>();",
+        "ArrayList<Integer> ds = new ArrayList<>();",
+        "ArrayList<int> ds = new ArrayList<>();"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Generic không nhận kiểu nguyên thủy (int/double) mà phải dùng Wrapper Class (Integer/Double); toán tử <> chỉ đặt ở vế phải.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "138",
+      "num": 138,
+      "category": "Collection, Generic & File I/O",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nHashMap<String, Integer> m = new HashMap<>();\nm.put(\"a\", 1);\nSystem.out.print(m.get(\"b\"));",
+      "options": [
+        "null",
+        "0",
+        "1",
+        "Lỗi biên dịch"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "HashMap.get() trả về null khi không tìm thấy khóa.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "139",
+      "num": 139,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_col_io",
+      "stem": "Khai báo phương thức generic nào sau đây là đúng cú pháp?",
+      "options": [
+        "public <T> static void inMang(T a[])",
+        "public static <T> void inMang(T[] a)",
+        "public static void <T> inMang(T[] a)",
+        "public static T void inMang(<T>[] a)"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Khai báo phương thức generic nào sau đây là đúng cú pháp?",
+      "shortExplain": "Tham số kiểu <T> phải đặt SAU các modifier (public static) và TRƯỚC kiểu trả về (void).",
+      "defaultMnemonic": "public static <T> void tenHam(...)"
+    },
+    {
+      "id": "140",
+      "num": 140,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Điểm khác biệt chính giữa Byte Stream và Character Stream là gì?",
+      "options": [
+        "Byte Stream chỉ dùng để đọc, Character Stream chỉ dùng để ghi",
+        "Byte Stream nhanh hơn nên luôn được ưu tiên cho mọi loại tệp",
+        "Byte Stream dùng cho tệp văn bản, Character Stream cho tệp nhị phân",
+        "Byte Stream xử lý từng byte, Character Stream xử lý ký tự Unicode"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Byte Stream đọc/ghi theo byte (nhị phân); Character Stream xử lý ký tự Unicode (văn bản).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "141",
+      "num": 141,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Vì sao BufferedReader giúp cải thiện hiệu năng khi đọc tệp?",
+      "options": [
+        "Đọc trước một khối dữ liệu vào bộ đệm, giảm số lần truy cập tệp",
+        "Chuyển dữ liệu tệp sang dạng nhị phân để xử lý nhanh hơn",
+        "Nén dữ liệu tệp trước khi đọc nên kích thước dữ liệu nhỏ hơn",
+        "Đọc song song tệp bằng nhiều luồng thực thi khác nhau"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Đọc cả khối vào buffer trong RAM để giảm số lần gọi I/O đĩa.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "142",
+      "num": 142,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Vì sao cần gọi flush() hoặc close() sau khi ghi dữ liệu bằng BufferedWriter?",
+      "options": [
+        "Để xóa toàn bộ nội dung cũ của tệp trước khi ghi",
+        "Để dữ liệu còn trong bộ đệm được ghi hết xuống tệp",
+        "Để chuyển nội dung của tệp sang định dạng nhị phân",
+        "Để mở lại tệp ở chế độ chỉ đọc sau khi ghi xong"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "flush()/close() đẩy toàn bộ dữ liệu đang nằm trong buffer xuống tệp đĩa.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "143",
+      "num": 143,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Thứ tự các phần tử khi duyệt một HashSet được đảm bảo như thế nào?",
+      "options": [
+        "Luôn theo đúng thứ tự thêm vào",
+        "Luôn được sắp xếp theo thứ tự tăng dần",
+        "Không đảm bảo theo thứ tự thêm vào",
+        "Luôn được sắp xếp theo thứ tự giảm dần"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "HashSet không bảo đảm thứ tự (LinkedHashSet giữ thứ tự thêm, TreeSet sắp xếp tăng dần).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "144",
+      "num": 144,
+      "category": "Collection, Generic & File I/O",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Ngoại lệ FileNotFoundException phát sinh trong trường hợp nào?",
+      "options": [
+        "Khi đọc đến cuối tệp mà không còn dữ liệu",
+        "Khi ghi dữ liệu sai kiểu dữ liệu vào tệp",
+        "Khi tệp có kích thước vượt quá bộ nhớ",
+        "Khi mở tệp để đọc mà tệp không tồn tại"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Phát sinh khi mở tệp để đọc nhưng đường dẫn/tệp không tồn tại.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "145",
+      "num": 145,
+      "category": "Collection, Generic & File I/O",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nString[] ds = {\"a\", \"b\", \"a\", \"c\", \"a\", \"b\"};\nHashMap<String, Integer> m = new HashMap<>();\nfor (String s : ds)\n  m.put(s, m.getOrDefault(s, 0) + 1);\nSystem.out.println(m.get(\"a\") + m.get(\"b\"));",
+      "options": [
+        "5",
+        "32",
+        "3",
+        "6"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "\"a\" xuất hiện 3 lần, \"b\" xuất hiện 2 lần → 3 + 2 = 5.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "146",
+      "num": 146,
+      "category": "Collection, Generic & File I/O",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nclass SV {\n  String ma;\n  SV(String ma) { this.ma = ma; }\n  public boolean equals(Object o) {\n    return o instanceof SV && ((SV) o).ma.equals(ma);\n  }\n  public int hashCode() { return ma.hashCode(); }\n}\n// trong main:\nHashSet<SV> set = new HashSet<>();\nset.add(new SV(\"01\")); set.add(new SV(\"01\")); set.add(new SV(\"02\"));\nSystem.out.println(set.size());",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Vì đã override cả equals() và hashCode(), 2 đối tượng SV(\"01\") được coi là trùng nhau → size = 2.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "147",
+      "num": 147,
+      "category": "Collection, Generic & File I/O",
+      "kind": "exercise",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_col_io",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(30);\nlist.remove(Integer.valueOf(10));\nlist.remove(0);\nSystem.out.println(list);",
+      "options": [
+        "[20, 30]",
+        "[20]",
+        "[10, 30]",
+        "[30]"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Kết quả in ra màn hình của đoạn chương trình sau là gì?",
+      "shortExplain": "remove(Integer.valueOf(10)) xóa GIÁ TRỊ 10 → còn [20, 30]; remove(0) xóa CHỈ SỐ 0 (số 20) → còn [30].",
+      "defaultMnemonic": "remove(Object) xóa giá trị | remove(int) xóa vị trí"
+    },
+    {
+      "id": "148",
+      "num": 148,
+      "category": "Collection, Generic & File I/O",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nstatic <T> T phanTuCuoi(ArrayList<T> ds) {\n  return ds.get(ds.size() - 1);\n}\n// trong main:\nArrayList<String> ds = new ArrayList<>(List.of(\"X\", \"Y\", \"Z\"));\nSystem.out.println(phanTuCuoi(ds).toLowerCase());",
+      "options": [
+        "x",
+        "z",
+        "Z",
+        "Lỗi biên dịch"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Phần tử cuối là \"Z\", gọi toLowerCase() ra \"z\".",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "149",
+      "num": 149,
+      "category": "Collection, Generic & File I/O",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Với phương thức generic sau, lời gọi nào gây lỗi biên dịch?\nstatic <T extends Number> double tong(ArrayList<T> ds) {\n  double s = 0;\n  for (T x : ds) s += x.doubleValue();\n  return s;\n}",
+      "options": [
+        "tong(new ArrayList<Long>())",
+        "tong(new ArrayList<Integer>())",
+        "tong(new ArrayList<Double>())",
+        "tong(new ArrayList<String>())"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "String không kế thừa Number nên vi phạm ràng buộc <T extends Number>.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "150",
+      "num": 150,
+      "category": "Collection, Generic & File I/O",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_col_io",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\ntry (PrintWriter pw = new PrintWriter(new FileWriter(\"a.txt\"))) {\n  pw.println(\"Java\");\n  pw.println(\"Swing\");\n}\ntry (BufferedReader br = new BufferedReader(new FileReader(\"a.txt\"))) {\n  String line; int d = 0;\n  while ((line = br.readLine()) != null) d += line.length();\n  System.out.println(d);\n}",
+      "options": [
+        "11",
+        "9",
+        "0",
+        "2"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Kết quả in ra màn hình của đoạn chương trình sau là gì?",
+      "shortExplain": "br.readLine() KHÔNG bao gồm ký tự xuống dòng: \"Java\" (4) + \"Swing\" (5) = 9.",
+      "defaultMnemonic": "readLine() cắt bỏ ký tự xuống dòng → 4 + 5 = 9"
+    },
+    {
+      "id": "151",
+      "num": 151,
+      "category": "Collection, Generic & File I/O",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_col_io",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nHashMap<String, Integer> m = new HashMap<>();\nm.put(\"An\", 8); m.put(\"Binh\", 6); m.put(\"Chi\", 9);\nString best = null;\nfor (String k : m.keySet())\n  if (best == null || m.get(k) > m.get(best)) best = k;\nSystem.out.println(best);",
+      "options": [
+        "Binh",
+        "An",
+        "Chi",
+        "null"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Tìm khóa có giá trị lớn nhất: \"Chi\" (9).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "152",
+      "num": 152,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Lớp nào trong Swing được dùng để tạo cửa sổ chính của ứng dụng?",
+      "options": [
+        "JFrame",
+        "JLabel",
+        "JPanel",
+        "JButton"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JFrame là cửa sổ chính trong Swing.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "153",
+      "num": 153,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Các lớp thành phần giao diện Swing nằm trong gói nào?",
+      "options": [
+        "javax.awt",
+        "javax.swing",
+        "java.awt.swing",
+        "java.swing"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Swing nằm trong javax.swing (có chữ x).",
+      "defaultMnemonic": "javax.swing (có chữ x!)"
+    },
+    {
+      "id": "154",
+      "num": 154,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_swing",
+      "stem": "Bộ quản lý bố cục mặc định của JPanel là gì?",
+      "options": [
+        "FlowLayout",
+        "BorderLayout",
+        "GridLayout",
+        "BoxLayout"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Bộ quản lý bố cục mặc định của JPanel là gì?",
+      "shortExplain": "Mặc định: JPanel dùng FlowLayout, còn JFrame dùng BorderLayout.",
+      "defaultMnemonic": "JPanel = FlowLayout | JFrame = BorderLayout"
+    },
+    {
+      "id": "155",
+      "num": 155,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Thành phần Swing nào cho phép người dùng nhập một dòng văn bản?",
+      "options": [
+        "JLabel",
+        "JTextArea",
+        "JTextField",
+        "JButton"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JTextField nhập 1 dòng; JTextArea nhập nhiều dòng.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "156",
+      "num": 156,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Thành phần Swing nào dùng để nhập mật khẩu và che các ký tự đã nhập?",
+      "options": [
+        "JLabel",
+        "JTextField",
+        "JTextArea",
+        "JPasswordField"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JPasswordField che ký tự mật khẩu.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "157",
+      "num": 157,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Câu lệnh nào dùng để hiển thị cửa sổ JFrame có tên frame lên màn hình?",
+      "options": [
+        "frame.display(true);",
+        "frame.open(true);",
+        "frame.setVisible(true);",
+        "frame.setShow(true);"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Hiển thị JFrame bằng frame.setVisible(true).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "158",
+      "num": 158,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Lớp nào dùng để tạo hộp thoại tùy chỉnh trong Swing?",
+      "options": [
+        "JLabel",
+        "JMenuBar",
+        "JTextField",
+        "JDialog"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JDialog tạo hộp thoại tùy chỉnh.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "159",
+      "num": 159,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Khi bố trí đúng 6 thành phần, đặc điểm nào đúng với GridLayout(3, 2)?",
+      "options": [
+        "Chia thành 3 hàng, 2 cột với các ô có kích thước bằng nhau",
+        "Chia thành 2 hàng, 3 cột với các ô có kích thước bằng nhau",
+        "Sắp xếp các thành phần thành một hàng từ trái sang phải",
+        "Chia thành 3 hàng, 2 cột với kích thước ô theo nội dung"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "GridLayout(rows, cols) chia đều kích thước mọi ô (3 hàng, 2 cột).",
+      "defaultMnemonic": "GridLayout(hàng, cột) — các ô BẰNG NHAU"
+    },
+    {
+      "id": "160",
+      "num": 160,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Câu lệnh frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); có tác dụng gì?",
+      "options": [
+        "Thu nhỏ cửa sổ xuống thanh tác vụ khi nhấn đóng",
+        "Kết thúc chương trình khi người dùng đóng cửa sổ",
+        "Không cho phép người dùng đóng cửa sổ chương trình",
+        "Ẩn cửa sổ nhưng chương trình vẫn tiếp tục chạy"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "EXIT_ON_CLOSE thoát hẳn JVM khi đóng cửa sổ (mặc định là HIDE_ON_CLOSE).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "161",
+      "num": 161,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Câu lệnh nào dùng để đăng ký bộ lắng nghe sự kiện nhấn cho nút btn?",
+      "options": [
+        "btn.onClick(listener);",
+        "btn.addListener(listener);",
+        "btn.setActionListener(listener);",
+        "btn.addActionListener(listener);"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Đăng ký sự kiện nút trong Swing dùng addActionListener().",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "162",
+      "num": 162,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Đối tượng nào dùng để nhóm các JRadioButton sao cho chỉ chọn được một nút tại một thời điểm?",
+      "options": [
+        "JComboBox",
+        "ButtonGroup",
+        "CheckboxGroup",
+        "JPanel"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "ButtonGroup (không có chữ J ở đầu!) nhóm các JRadioButton.",
+      "defaultMnemonic": "ButtonGroup (KHÔNG có chữ J)"
+    },
+    {
+      "id": "163",
+      "num": 163,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Điểm khác biệt giữa JCheckBox và JRadioButton (đặt trong ButtonGroup) là gì?",
+      "options": [
+        "JCheckBox chỉ để hiển thị, không cho người dùng chọn",
+        "JCheckBox chỉ chọn một mục, JRadioButton cho chọn nhiều mục",
+        "JCheckBox cho chọn nhiều mục, JRadioButton chỉ chọn một mục",
+        "Cả hai thành phần chỉ cho phép chọn duy nhất một mục"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "CheckBox chọn nhiều, RadioButton (trong ButtonGroup) chọn 1.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "164",
+      "num": 164,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Câu lệnh nào dùng để lấy chuỗi người dùng đã nhập trong ô văn bản txtTen (JTextField)?",
+      "options": [
+        "txtTen.getText()",
+        "txtTen.getValue()",
+        "txtTen.readText()",
+        "txtTen.getString()"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Lấy nội dung JTextField bằng getText().",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "165",
+      "num": 165,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Lớp nào thường được dùng làm mô hình dữ liệu để thêm, xóa dòng trong JTable?",
+      "options": [
+        "DefaultListModel",
+        "TableLayout",
+        "ResultSetModel",
+        "DefaultTableModel"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "DefaultTableModel quản lý dòng/cột của JTable.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "166",
+      "num": 166,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Phương thức JOptionPane.showMessageDialog() được dùng để làm gì?",
+      "options": [
+        "Hiển thị hộp thoại thông báo cho người dùng",
+        "Hiển thị danh sách lựa chọn dạng thả xuống",
+        "Tạo một cửa sổ chính mới cho ứng dụng",
+        "Hiển thị hộp thoại để người dùng chọn tệp"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "showMessageDialog hiển thị thông báo; showConfirmDialog xác nhận; showInputDialog nhập liệu.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "167",
+      "num": 167,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Phương thức nào của JComboBox trả về mục đang được người dùng chọn?",
+      "options": [
+        "getItem()",
+        "getSelectedItem()",
+        "getValue()",
+        "getSelectedText()"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JComboBox dùng getSelectedItem().",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "168",
+      "num": 168,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Vì sao khi thiết kế form thường lồng nhiều JPanel với các bố cục khác nhau?",
+      "options": [
+        "Để mỗi thành phần có thể xử lý được nhiều sự kiện hơn",
+        "Để tăng tốc độ hiển thị giao diện của chương trình trên màn hình",
+        "Để bố trí giao diện phức tạp mà một layout không đáp ứng được",
+        "Để giảm số lượng thành phần cần tạo trên giao diện"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Kết hợp nhiều JPanel lồng nhau để xây dựng bố cục phức tạp.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "169",
+      "num": 169,
+      "category": "Java Swing GUI",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Để khi nhấn nút btnHienThi thì nội dung ô txtTen được hiển thị lên nhãn lblKetQua, câu lệnh nào đúng?",
+      "options": [
+        "btnHienThi.addActionListener(e -> lblKetQua.setText(txtTen.getText()));",
+        "lblKetQua.addActionListener(e -> lblKetQua.setText(txtTen.getText()));",
+        "btnHienThi.addActionListener(e -> lblKetQua.getText(txtTen.setText()));",
+        "btnHienThi.addActionListener(e -> txtTen.setText(lblKetQua.getText()));"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Gắn addActionListener vào nút, dùng lblKetQua.setText(txtTen.getText()).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "170",
+      "num": 170,
+      "category": "Java Swing GUI",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Câu lệnh nào tính đúng tổng hai số nguyên người dùng nhập vào hai ô txtA và txtB?",
+      "options": [
+        "int tong = Integer.parseInt(txtA.getText() + txtB.getText());",
+        "int tong = (int) txtA.getText() + (int) txtB.getText();",
+        "int tong = Integer.parseInt(txtA.getText()) + Integer.parseInt(txtB.getText());",
+        "int tong = Integer.valueOf(txtA) + Integer.valueOf(txtB);"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Phải parseInt từng chuỗi getText() rồi mới cộng.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "171",
+      "num": 171,
+      "category": "Java Swing GUI",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Form cần tiêu đề ở trên cùng, vùng nhập liệu ở giữa và hàng nút chức năng ở dưới cùng. Cách bố trí nào phù hợp nhất?",
+      "options": [
+        "Dùng GridLayout(1, 3): mỗi ô lần lượt chứa một vùng của giao diện",
+        "Dùng BorderLayout: NORTH đặt tiêu đề, CENTER nhập liệu, SOUTH các nút",
+        "Dùng BoxLayout theo trục X: đặt ba vùng nằm ngang cạnh nhau",
+        "Dùng FlowLayout: đặt lần lượt tiêu đề, vùng nhập liệu rồi đến các nút"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "BorderLayout chia 5 vùng NORTH, SOUTH, EAST, WEST, CENTER.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "172",
+      "num": 172,
+      "category": "Java Swing GUI",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Kết quả in ra màn hình của đoạn chương trình sau là gì?\nDefaultTableModel model =\n  new DefaultTableModel(new String[]{\"Ma\", \"Ten\"}, 0);\nmodel.addRow(new Object[]{\"SV01\", \"An\"});\nmodel.addRow(new Object[]{\"SV02\", \"Binh\"});\nmodel.removeRow(0);\nSystem.out.println(model.getRowCount() + \" \" + model.getValueAt(0, 1));",
+      "options": [
+        "0 null",
+        "2 Binh",
+        "1 An",
+        "1 Binh"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Xóa dòng 0 (\"SV01\", \"An\") còn 1 dòng (\"SV02\", \"Binh\") ở chỉ số 0 → cột 1 là \"Binh\" → 1 Binh.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "173",
+      "num": 173,
+      "category": "Java Swing GUI",
+      "kind": "exercise",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Hai nút rdoNam, rdoNu cùng một ButtonGroup và đúng một nút được chọn. Câu lệnh nào lấy đúng giới tính?",
+      "options": [
+        "String gt = rdoNam.isChecked() ? \"Nam\" : \"Nu\";",
+        "String gt = rdoNam.isSelected() ? \"Nam\" : \"Nu\";",
+        "String gt = rdoNam.getSelected() ? \"Nam\" : \"Nu\";",
+        "String gt = rdoNam.getText() == true ? \"Nam\" : \"Nu\";"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JRadioButton và JCheckBox kiểm tra trạng thái bằng isSelected().",
+      "defaultMnemonic": "isSelected() (không phải isChecked)"
+    },
+    {
+      "id": "174",
+      "num": 174,
+      "category": "Java Swing GUI",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Câu lệnh nào giúp mục menu mnuThoat (JMenuItem) kết thúc chương trình khi được chọn?",
+      "options": [
+        "mnuThoat.addMouseListener(e -> System.exit(0));",
+        "mnuThoat.addActionListener(e -> frame.setVisible(true));",
+        "mnuThoat.setAction(System.exit(0));",
+        "mnuThoat.addActionListener(e -> System.exit(0));"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JMenuItem dùng addActionListener và gọi System.exit(0).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "175",
+      "num": 175,
+      "category": "Java Swing GUI",
+      "kind": "exercise",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_swing",
+      "stem": "Câu lệnh nào dùng đúng hộp thoại xác nhận trước khi xóa dữ liệu?",
+      "options": [
+        "if (JOptionPane.showMessageDialog(this, \"Xoa?\") == JOptionPane.YES_OPTION) { ... }",
+        "if (JOptionPane.showConfirmDialog(this, \"Xoa?\") == true) { ... }",
+        "if (JOptionPane.showConfirmDialog(this, \"Xoa?\") == JOptionPane.YES_OPTION) { ... }",
+        "if (JOptionPane.showInputDialog(this, \"Xoa?\") == true) { ... }"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "showConfirmDialog trả về int, so sánh với JOptionPane.YES_OPTION.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "176",
+      "num": 176,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "JDBC là viết tắt của cụm từ nào?",
+      "options": [
+        "Java Database Connectivity",
+        "Java Driver Base Connection",
+        "Java Data Base Control",
+        "Java Database Configuration"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JDBC = Java Database Connectivity.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "177",
+      "num": 177,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Đối tượng nào chứa dữ liệu trả về sau khi thực thi câu lệnh SELECT?",
+      "options": [
+        "DriverManager",
+        "ResultSet",
+        "Connection",
+        "Statement"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "ResultSet chứa tập kết quả của câu lệnh SELECT.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "178",
+      "num": 178,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Phương thức nào của Statement dùng để thực thi câu lệnh SELECT?",
+      "options": [
+        "executeUpdate()",
+        "runQuery()",
+        "executeSelect()",
+        "executeQuery()"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "SELECT dùng executeQuery() trả về ResultSet.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "179",
+      "num": 179,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Phương thức nào dùng để thực thi các câu lệnh INSERT, UPDATE, DELETE?",
+      "options": [
+        "executeQuery()",
+        "updateQuery()",
+        "executeUpdate()",
+        "executeInsert()"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "INSERT/UPDATE/DELETE dùng executeUpdate() trả về int (số dòng ảnh hưởng).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "180",
+      "num": 180,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Interface nào hỗ trợ câu lệnh SQL có tham số được đánh dấu bằng dấu chấm hỏi (?)?",
+      "options": [
+        "PreparedStatement",
+        "ResultSetMetaData",
+        "Statement",
+        "DatabaseMetaData"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "PreparedStatement dùng tham số ? giúp chống SQL Injection và tái sử dụng.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "181",
+      "num": 181,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Phương thức nào của ResultSet di chuyển con trỏ sang dòng dữ liệu kế tiếp?",
+      "options": [
+        "hasNext()",
+        "moveNext()",
+        "next()",
+        "forward()"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "ResultSet dùng rs.next() (không phải hasNext() như Iterator/Scanner!).",
+      "defaultMnemonic": "ResultSet dùng next(), KHÔNG phải hasNext()"
+    },
+    {
+      "id": "182",
+      "num": 182,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "CRUD là viết tắt của nhóm thao tác dữ liệu nào?",
+      "options": [
+        "Create, Read, Update, Delete",
+        "Copy, Run, Update, Drop",
+        "Connect, Read, Upload, Drop",
+        "Create, Run, Undo, Delete"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "CRUD = Create, Read, Update, Delete.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "183",
+      "num": 183,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Các lớp và interface chính của JDBC nằm trong gói nào?",
+      "options": [
+        "java.db",
+        "java.sql",
+        "java.jdbc",
+        "javax.data"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JDBC nằm trong gói java.sql.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "184",
+      "num": 184,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Phương thức Class.forName() trong JDBC thường được dùng để làm gì?",
+      "options": [
+        "Đóng kết nối tới cơ sở dữ liệu",
+        "Tạo kết nối tới cơ sở dữ liệu",
+        "Thực thi một câu truy vấn SQL",
+        "Nạp lớp JDBC Driver vào bộ nhớ"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Class.forName() nạp lớp Driver vào JVM.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "185",
+      "num": 185,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Phương thức nào của ResultSet dùng để lấy giá trị của một cột kiểu chuỗi?",
+      "options": [
+        "getVarchar()",
+        "getString()",
+        "getText()",
+        "readString()"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "rs.getString(...) lấy cột kiểu chuỗi.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "186",
+      "num": 186,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Phương thức nào dùng để gán giá trị số nguyên cho tham số (?) trong PreparedStatement?",
+      "options": [
+        "setInt()",
+        "getInt()",
+        "putInt()",
+        "addInt()"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "ps.setInt(index, value).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "187",
+      "num": 187,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Phương thức nào dùng để giải phóng đối tượng Connection khi không còn sử dụng?",
+      "options": [
+        "release()",
+        "exit()",
+        "stop()",
+        "close()"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "conn.close() đóng kết nối.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "188",
+      "num": 188,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Phương thức nào của ResultSet dùng để lấy giá trị của một cột kiểu số nguyên?",
+      "options": [
+        "getInteger()",
+        "getNumber()",
+        "getInt()",
+        "readInt()"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "rs.getInt(...) lấy cột số nguyên.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "189",
+      "num": 189,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Phương thức nào của ResultSet dùng để lấy giá trị của một cột kiểu số thực double?",
+      "options": [
+        "readDouble()",
+        "getDouble()",
+        "toDouble()",
+        "getReal()"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "rs.getDouble(...) lấy cột số thực double.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "190",
+      "num": 190,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Cổng (port) mặc định của hệ quản trị cơ sở dữ liệu MySQL là bao nhiêu?",
+      "options": [
+        "5432",
+        "8080",
+        "3306",
+        "1433"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "MySQL = 3306 | SQL Server = 1433 | PostgreSQL = 5432 | Oracle = 1521.",
+      "defaultMnemonic": "MySQL=3306 | SQL Server=1433"
+    },
+    {
+      "id": "191",
+      "num": 191,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Cổng (port) mặc định của hệ quản trị cơ sở dữ liệu SQL Server là bao nhiêu?",
+      "options": [
+        "3306",
+        "1521",
+        "8080",
+        "1433"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "SQL Server mặc định dùng port 1433.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "192",
+      "num": 192,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Thư viện JDBC Driver (ví dụ mysql-connector-j) thường được phân phối dưới dạng tệp nào?",
+      "options": [
+        "Tệp .jar",
+        "Tệp .sql",
+        "Tệp .dll",
+        "Tệp .exe"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Thư viện Java luôn đóng gói thành tệp .jar.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "193",
+      "num": 193,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Thứ tự các bước làm việc với JDBC nào sau đây là đúng?",
+      "options": [
+        "Kết nối → nạp driver → thực thi → tạo Statement → đóng → xử lý kết quả",
+        "Nạp driver → kết nối → tạo Statement → thực thi → xử lý kết quả → đóng",
+        "Thực thi → kết nối → nạp driver → tạo Statement → xử lý kết quả → đóng",
+        "Tạo Statement → nạp driver → kết nối → xử lý kết quả → thực thi → đóng"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Đúng trình tự: Nạp driver → Kết nối → Tạo Statement → Thực thi → Xử lý kết quả → Đóng.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "194",
+      "num": 194,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Phương thức executeUpdate() trả về giá trị gì?",
+      "options": [
+        "Giá trị boolean true hoặc false",
+        "Một đối tượng kiểu ResultSet",
+        "Số dòng bị ảnh hưởng (kiểu int)",
+        "Câu lệnh SQL vừa được thực thi"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "executeUpdate() trả về int = số dòng bị ảnh hưởng.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "195",
+      "num": 195,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Chuỗi URL nào sau đây đúng để kết nối tới CSDL QLSV trên SQL Server tại máy cục bộ?",
+      "options": [
+        "jdbc:sqlserver://localhost:1433;databaseName=QLSV",
+        "jdbc:sqlserver:/localhost/1433/databaseName/QLSV",
+        "http://localhost:1433/sqlserver;databaseName=QLSV",
+        "sqlserver:jdbc://localhost:1433;databaseName=QLSV"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Chuẩn SQL Server JDBC URL dùng dấu chấm phẩy: jdbc:sqlserver://localhost:1433;databaseName=QLSV.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "196",
+      "num": 196,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Ngay sau khi gọi executeQuery(), con trỏ của ResultSet nằm ở vị trí nào?",
+      "options": [
+        "Tại dòng cuối cùng",
+        "Tại dòng đầu tiên",
+        "Sau dòng cuối cùng",
+        "Trước dòng đầu tiên"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Ngay sau khi gọi executeQuery(), con trỏ của ResultSet nằm ở vị trí nào?",
+      "shortExplain": "Con trỏ nằm TRƯỚC dòng đầu tiên (beforeFirst), nên phải gọi rs.next() lần đầu mới tới dòng 1.",
+      "defaultMnemonic": "ResultSet khởi đầu ở TRƯỚC dòng 1"
+    },
+    {
+      "id": "197",
+      "num": 197,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Cấu trúc nào thường được dùng để duyệt toàn bộ các dòng của ResultSet rs?",
+      "options": [
+        "while (rs.hasNext()) { ... }",
+        "while (rs.next()) { ... }",
+        "for (rs.first(); ; rs.last()) { ... }",
+        "do { ... } while (rs.previous());"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Dùng while (rs.next()) { ... }.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "198",
+      "num": 198,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Chỉ số của tham số (?) đầu tiên trong PreparedStatement bắt đầu từ giá trị nào?",
+      "options": [
+        "Tùy hệ quản trị CSDL",
+        "-1",
+        "1",
+        "0"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Chỉ số của tham số (?) đầu tiên trong PreparedStatement bắt đầu từ giá trị nào?",
+      "shortExplain": "Cả PreparedStatement (?) và ResultSet cột đều đánh chỉ số từ 1 (KHÔNG phải 0!).",
+      "defaultMnemonic": "JDBC đánh số từ 1 (cả ? lẫn cột ResultSet)"
+    },
+    {
+      "id": "199",
+      "num": 199,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Ngoại lệ nào phát sinh khi gọi Class.forName(\"com.mysql.cj.jdbc.Driver\") mà thư viện driver chưa có trong classpath?",
+      "options": [
+        "ClassNotFoundException",
+        "SQLException",
+        "FileNotFoundException",
+        "NullPointerException"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Không tìm thấy lớp Driver trong classpath → ClassNotFoundException.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "200",
+      "num": 200,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Cách nào đúng để hiển thị dữ liệu từ ResultSet lên JTable?",
+      "options": [
+        "Gán trực tiếp ResultSet vào JTable bằng phương thức setText()",
+        "Gọi phương thức rs.showTable() để JTable tự động hiển thị dữ liệu",
+        "Chuyển ResultSet thành một chuỗi rồi gán chuỗi đó cho JTable",
+        "Duyệt ResultSet, thêm từng dòng vào DefaultTableModel bằng addRow()"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Duyệt while(rs.next()) rồi model.addRow(new Object[]{...}).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "201",
+      "num": 201,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Từ JDBC 4.0 trở đi, việc gọi Class.forName() để nạp driver được quy định như thế nào?",
+      "options": [
+        "Bị cấm vì sẽ gây ra lỗi khi biên dịch",
+        "Không bắt buộc vì driver được nạp tự động",
+        "Bắt buộc với mọi hệ quản trị cơ sở dữ liệu",
+        "Chỉ dùng được với hệ quản trị CSDL Oracle"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JDBC 4.0 hỗ trợ SPI tự động phát hiện và nạp driver trong classpath.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "202",
+      "num": 202,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Phương thức execute() của Statement trả về giá trị true khi nào?",
+      "options": [
+        "Khi kết nối tới CSDL vẫn còn đang được mở",
+        "Khi câu lệnh làm thay đổi ít nhất một dòng",
+        "Khi kết quả của câu lệnh là một ResultSet",
+        "Khi câu lệnh SQL thực thi không phát sinh lỗi"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Phương thức execute() của Statement trả về giá trị true khi nào?",
+      "shortExplain": "execute() trả về true nếu kết quả đầu tiên là ResultSet (VD: SELECT), false nếu là update count.",
+      "defaultMnemonic": "execute() == true ⇔ có ResultSet"
+    },
+    {
+      "id": "203",
+      "num": 203,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Khi gọi DriverManager.getConnection() với mật khẩu sai, chương trình nhận được kết quả gì?",
+      "options": [
+        "Một đối tượng Connection rỗng",
+        "Lỗi biên dịch tại dòng lệnh đó",
+        "Giá trị null cho biến kết nối",
+        "Ngoại lệ SQLException được ném ra"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Lỗi kết nối / xác thực CSDL ném SQLException.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "204",
+      "num": 204,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Trước khi nạp lại dữ liệu vào JTable, câu lệnh model.setRowCount(0) có tác dụng gì?",
+      "options": [
+        "Xóa hết các dòng cũ trong bảng",
+        "Sắp xếp các dòng theo cột đầu",
+        "Đặt số cột của bảng về bằng 0",
+        "Thêm một dòng trống vào bảng"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "model.setRowCount(0) xóa sạch dữ liệu cũ trên bảng trước khi nạp mới.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "205",
+      "num": 205,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "exercise",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Câu lệnh SQL nào phù hợp để dùng với PreparedStatement khi xóa sinh viên theo mã?",
+      "options": [
+        "REMOVE FROM SinhVien WHERE MaSV = ?",
+        "DELETE * FROM SinhVien WHERE MaSV = ?",
+        "DELETE SinhVien SET MaSV = ? WHERE 1=1",
+        "DELETE FROM SinhVien WHERE MaSV = ?"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Cú pháp chuẩn SQL: DELETE FROM SinhVien WHERE MaSV = ?.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "206",
+      "num": 206,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Ba thành phần chính trong kiến trúc JDBC là gì?",
+      "options": [
+        "Connection, JFrame và bảng hiển thị JTable",
+        "JDBC API, DriverManager, JDBC Driver",
+        "Swing, AWT và thư viện đồ họa JavaFX",
+        "JVM, JRE và bộ công cụ phát triển JDK"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "3 thành phần kiến trúc JDBC: JDBC API, DriverManager, JDBC Driver.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "207",
+      "num": 207,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Ưu điểm của try-with-resources với Connection là gì?",
+      "options": [
+        "Tự động đóng tài nguyên khi rời khối try",
+        "Tự động xác thực mật khẩu kết nối CSDL",
+        "Tự động tạo bảng dữ liệu khi chưa có",
+        "Tự động sửa lỗi cú pháp trong câu SQL"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "try-with-resources tự động gọi close() trên các đối tượng AutoCloseable.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "208",
+      "num": 208,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Trong lời gọi DriverManager.getConnection(url, user, pass), ba tham số lần lượt có ý nghĩa gì?",
+      "options": [
+        "Chuỗi kết nối, tên bảng, tên cột",
+        "Tên driver, cổng kết nối, mật khẩu",
+        "Chuỗi kết nối, tên đăng nhập, mật khẩu",
+        "Tên CSDL, tên bảng dữ liệu, mật khẩu"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "url = chuỗi kết nối, user = tên đăng nhập, pass = mật khẩu.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "209",
+      "num": 209,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Cách nào đúng để đưa thư viện JDBC Driver vào dự án Java trong NetBeans?",
+      "options": [
+        "Cài đặt driver như một phần mềm thông thường trên Windows",
+        "Thêm tệp JAR của driver vào mục Libraries của dự án",
+        "Đổi tên tệp JAR của driver thành tên của dự án đang dùng",
+        "Khai báo import driver ở đầu mỗi lớp có trong dự án"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Thêm tệp JAR vào mục Libraries của dự án.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "210",
+      "num": 210,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Khi thực thi cùng một câu lệnh SQL nhiều lần với giá trị khác nhau, vì sao PreparedStatement hiệu quả hơn Statement?",
+      "options": [
+        "Tự động lưu toàn bộ kết quả truy vấn vào bộ nhớ đệm",
+        "Thực thi song song câu lệnh trên nhiều luồng khác nhau",
+        "Không cần mở kết nối tới CSDL trong lúc thực thi câu lệnh",
+        "Câu lệnh được biên dịch trước, chỉ thay đổi giá trị tham số"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "PreparedStatement được biên dịch trước (precompiled) kế hoạch thực thi.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "211",
+      "num": 211,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "A",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Vì sao nên tách phần tạo kết nối CSDL thành một lớp riêng (ví dụ DBConnection)?",
+      "options": [
+        "Để tăng tốc độ thực thi của các câu truy vấn SQL",
+        "Để chương trình không cần xử lý ngoại lệ SQLException nữa",
+        "Để tái sử dụng mã kết nối và dễ thay đổi thông tin kết nối",
+        "Vì JDBC API bắt buộc phải có một lớp tên là DBConnection"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Giúp tái sử dụng mã và tập trung cấu hình kết nối tại 1 nơi.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "212",
+      "num": 212,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Khi một cột kiểu INT có giá trị NULL, phương thức rs.getInt() trả về giá trị nào?",
+      "options": [
+        "0",
+        "-1",
+        "null",
+        "Ném ra SQLException"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Khi một cột kiểu INT có giá trị NULL, phương thức rs.getInt() trả về giá trị nào?",
+      "shortExplain": "Kiểu int nguyên thủy không chứa được null nên JDBC quy ước trả về 0 (muốn kiểm tra NULL dùng rs.wasNull()).",
+      "defaultMnemonic": "rs.getInt() gặp SQL NULL → trả về 0!"
+    },
+    {
+      "id": "213",
+      "num": 213,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Với ResultSet mặc định (TYPE_FORWARD_ONLY), con trỏ dữ liệu di chuyển như thế nào?",
+      "options": [
+        "Chỉ di chuyển lùi từ dòng cuối lên dòng đầu",
+        "Chỉ di chuyển tiến từ dòng đầu đến dòng cuối",
+        "Di chuyển tiến và lùi tùy ý giữa các dòng",
+        "Nhảy trực tiếp tới dòng bất kỳ theo chỉ số"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "TYPE_FORWARD_ONLY chỉ đi tiến bằng next().",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "214",
+      "num": 214,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Sự kiện nào thường được dùng để hiển thị dữ liệu của dòng được chọn trên JTable lên các JTextField?",
+      "options": [
+        "mouseClicked của MouseListener gắn vào JTable",
+        "actionPerformed của ActionListener gắn vào JTable",
+        "windowOpened của WindowListener gắn vào JFrame",
+        "focusLost của FocusListener gắn vào JTextField"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JTable không có ActionListener; thường dùng mouseClicked (MouseListener) hoặc ListSelectionListener.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "215",
+      "num": 215,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Câu lệnh model.getValueAt(r, 0) với model là DefaultTableModel trả về giá trị nào?",
+      "options": [
+        "Toàn bộ dữ liệu của dòng thứ r",
+        "Tên của cột đầu tiên trong bảng",
+        "Giá trị của ô ở cột r, dòng đầu tiên",
+        "Giá trị của ô ở dòng r, cột đầu tiên"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "getValueAt(row, column) → dòng r, cột 0 (cột đầu tiên).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "216",
+      "num": 216,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Câu lệnh nào điền vào chỗ trống để nạp đúng dữ liệu sinh viên lên JTable?\nmodel.setRowCount(0);\nResultSet rs = st.executeQuery(\"SELECT MaSV, HoTen FROM SinhVien\");\nwhile (rs.next()) {\n  ________\n}",
+      "options": [
+        "table.setValueAt(rs, 0, 0);",
+        "model.addRow(rs);",
+        "model.addRow(new Object[]{rs.getString(\"MaSV\"), rs.getString(\"HoTen\")});",
+        "model.addRow(new Object[]{rs.getString(0), rs.getString(1)});"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Cột trong ResultSet đánh số từ 1 (nên D sai vì có getString(0)); đúng là C.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "217",
+      "num": 217,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Bảng SinhVien không có dòng nào có MaSV = 'SV99'. Kết quả khi thực thi đoạn chương trình sau là gì?\nPreparedStatement ps = conn.prepareStatement(\n  \"UPDATE SinhVien SET Diem = ? WHERE MaSV = ?\");\nps.setDouble(1, 9.0);\nps.setString(2, \"SV99\");\nint n = ps.executeUpdate();\nSystem.out.println(n == 0 ? \"Khong tim thay\" : \"Da cap nhat\");",
+      "options": [
+        "executeUpdate() trả về 0 và in ra Khong tim thay",
+        "executeUpdate() trả về null và in ra Khong tim thay",
+        "executeUpdate() trả về -1 và in ra Da cap nhat",
+        "executeUpdate() ném ra SQLException vì không có dòng"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Không có dòng nào cập nhật → executeUpdate() trả về 0 (không ném lỗi).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "218",
+      "num": 218,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": true,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Đoạn lệnh nào tìm đúng các sinh viên có họ tên chứa chuỗi tuKhoa bằng PreparedStatement?",
+      "options": [
+        "prepareStatement(\"SELECT * FROM SinhVien WHERE HoTen LIKE %?%\"); ps.setString(1, tuKhoa);",
+        "prepareStatement(\"SELECT * FROM SinhVien WHERE HoTen LIKE ?\"); ps.setString(0, \"%\" + tuKhoa + \"%\");",
+        "prepareStatement(\"SELECT * FROM SinhVien WHERE HoTen LIKE ?\"); ps.setString(1, \"%\" + tuKhoa + \"%\");",
+        "prepareStatement(\"SELECT * FROM SinhVien WHERE HoTen LIKE '%?%'\"); ps.setString(1, tuKhoa);"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Đoạn lệnh nào tìm đúng các sinh viên có họ tên chứa chuỗi tuKhoa bằng PreparedStatement?",
+      "shortExplain": "Dấu % phải nối vào tham số Java (\"%\" + tuKhoa + \"%\"), KHÔNG đặt trong chuỗi SQL quanh dấu ?, và chỉ số bắt đầu từ 1.",
+      "defaultMnemonic": "LIKE ? rồi setString(1, \"%\" + tuKhoa + \"%\")"
+    },
+    {
+      "id": "219",
+      "num": 219,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Câu lệnh nào điền vào chỗ trống để xóa đúng sinh viên đang được chọn trên JTable?\nint r = table.getSelectedRow();\nif (r >= 0) {\n  String ma = model.getValueAt(r, 0).toString();\n  PreparedStatement ps = conn.prepareStatement(\n    \"DELETE FROM SinhVien WHERE MaSV = ?\");\n  ________\n}",
+      "options": [
+        "ps.setString(1, r); ps.executeUpdate();",
+        "ps.setString(1, ma); ps.executeUpdate();",
+        "ps.setString(1, ma); ps.executeQuery();",
+        "ps.setString(0, ma); ps.executeUpdate();"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Gán tham số 1 bằng ma (String) và gọi executeUpdate() cho DELETE.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "220",
+      "num": 220,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Với đoạn chương trình sau, nếu người dùng nhập vào ô txtMa chuỗi ' OR '1'='1 thì câu truy vấn trả về kết quả gì?\nString ma = txtMa.getText();\nString sql = \"SELECT * FROM SinhVien WHERE MaSV = '\" + ma + \"'\";\nResultSet rs = st.executeQuery(sql);",
+      "options": [
+        "Báo lỗi biên dịch tại câu lệnh SQL",
+        "Không có dòng nào vì không có mã đó",
+        "Chỉ dòng có mã sinh viên bằng 1",
+        "Toàn bộ các dòng của bảng SinhVien"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Lỗ hổng SQL Injection: WHERE MaSV = '' OR '1'='1' luôn đúng → trả về toàn bộ bảng.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "221",
+      "num": 221,
+      "category": "JDBC & Kết nối CSDL",
+      "kind": "exercise",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jdbc",
+      "stem": "Bảng SinhVien có 3 dòng với cột Diem lần lượt là 6.0, 8.0, 7.0. Kết quả in ra màn hình của đoạn chương trình sau là gì?\nResultSet rs = st.executeQuery(\"SELECT Diem FROM SinhVien\");\ndouble tong = 0; int n = 0;\nwhile (rs.next()) {\n  tong += rs.getDouble(\"Diem\");\n  n++;\n}\nSystem.out.println(tong / n);",
+      "options": [
+        "7",
+        "21.0",
+        "7.0",
+        "3.0"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "tong (double) = 21.0, n = 3 → 21.0 / 3 = 7.0.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "222",
+      "num": 222,
+      "category": "Đóng gói JAR & Triển khai",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jar",
+      "stem": "JAR là viết tắt của cụm từ nào?",
+      "options": [
+        "Java Application Runtime",
+        "Java Applet Runner",
+        "Java Advanced Resource",
+        "Java ARchive"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JAR = Java ARchive.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "223",
+      "num": 223,
+      "category": "Đóng gói JAR & Triển khai",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jar",
+      "stem": "Công cụ dòng lệnh nào trong JDK dùng để tạo file JAR?",
+      "options": [
+        "javadoc",
+        "jar",
+        "javac",
+        "javap"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Công cụ jar dùng để đóng gói tệp .jar.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "224",
+      "num": 224,
+      "category": "Đóng gói JAR & Triển khai",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jar",
+      "stem": "Câu lệnh nào dùng để chạy một file JAR thực thi có tên app.jar?",
+      "options": [
+        "java -jar app.jar",
+        "javac -jar app.jar",
+        "run app.jar",
+        "jar -run app.jar"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Chạy file JAR bằng java -jar app.jar.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "225",
+      "num": 225,
+      "category": "Đóng gói JAR & Triển khai",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jar",
+      "stem": "Công cụ nào sau đây hỗ trợ đóng gói file JAR thành file EXE chạy trên Windows?",
+      "options": [
+        "javac",
+        "javadoc",
+        "jdb",
+        "Launch4j"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Launch4j bọc file JAR thành file thực thi .exe trên Windows.",
+      "defaultMnemonic": "JAR → EXE = Launch4j"
+    },
+    {
+      "id": "226",
+      "num": 226,
+      "category": "Đóng gói JAR & Triển khai",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jar",
+      "stem": "Câu lệnh jar cvf app.jar *.class thực hiện công việc gì?",
+      "options": [
+        "Tạo tệp app.jar chứa các tệp .class và hiển thị chi tiết",
+        "Giải nén tệp app.jar ra các tệp .class ở thư mục hiện hành",
+        "Chạy lớp chính có trong tệp app.jar trên máy ảo JVM",
+        "Liệt kê danh sách các tệp .class có trong tệp app.jar"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "c=create (tạo), v=verbose (chi tiết), f=file; (x=extract giải nén, t=list liệt kê).",
+      "defaultMnemonic": "c=tạo | x=giải nén | t=liệt kê | e=Main-Class"
+    },
+    {
+      "id": "227",
+      "num": 227,
+      "category": "Đóng gói JAR & Triển khai",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jar",
+      "stem": "Thông báo lỗi \"no main manifest attribute, in app.jar\" khi chạy java -jar app.jar cho biết điều gì?",
+      "options": [
+        "Tệp app.jar bị hỏng và không thể giải nén",
+        "Tệp MANIFEST.MF thiếu thuộc tính Main-Class",
+        "Máy tính chưa cài đặt trình biên dịch javac",
+        "Lớp chính không có constructor mặc định"
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "JAR thực thi cần dòng Main-Class trong META-INF/MANIFEST.MF.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "228",
+      "num": 228,
+      "category": "Đóng gói JAR & Triển khai",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jar",
+      "stem": "Trong câu lệnh jar cvfe app.jar Main *.class, tùy chọn e có tác dụng gì?",
+      "options": [
+        "Xuất tệp JAR thành tệp thực thi dạng .exe",
+        "Loại bỏ lớp Main ra khỏi tệp JAR được tạo",
+        "Chỉ định Main là lớp chính (điểm vào) của JAR",
+        "Mã hóa toàn bộ các tệp .class trong tệp JAR"
+      ],
+      "correctIndex": 2,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "e = entry point (chỉ định Main-Class).",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "229",
+      "num": 229,
+      "category": "Đóng gói JAR & Triển khai",
+      "kind": "theory",
+      "defaultBucket": "B",
+      "isTrap": false,
+      "clusterId": "cl_java_jar",
+      "stem": "Ứng dụng JDBC sau khi đóng gói JAR báo lỗi ClassNotFoundException với lớp driver; nguyên nhân là gì?",
+      "options": [
+        "Thư viện JDBC Driver chưa được đưa vào classpath",
+        "Câu lệnh SQL trong chương trình bị sai cú pháp",
+        "Cơ sở dữ liệu chưa có bảng cần được truy vấn",
+        "Mật khẩu kết nối tới cơ sở dữ liệu bị sai"
+      ],
+      "correctIndex": 0,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Chưa khai báo/đưa file JAR của JDBC Driver vào Class-Path.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "230",
+      "num": 230,
+      "category": "Đóng gói JAR & Triển khai",
+      "kind": "theory",
+      "defaultBucket": "C",
+      "isTrap": false,
+      "clusterId": "cl_java_jar",
+      "stem": "Thuộc tính Class-Path trong tệp MANIFEST.MF được dùng để làm gì?",
+      "options": [
+        "Khai báo tên lớp chứa phương thức main của ứng dụng",
+        "Khai báo phiên bản JDK đã dùng để biên dịch mã",
+        "Khai báo thư mục chứa mã nguồn .java của dự án",
+        "Khai báo đường dẫn tới các thư viện JAR phụ thuộc"
+      ],
+      "correctIndex": 3,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "",
+      "shortExplain": "Class-Path trong MANIFEST.MF khai báo đường dẫn các JAR thư viện phụ thuộc.",
+      "defaultMnemonic": ""
+    },
+    {
+      "id": "231",
+      "num": 231,
+      "category": "Đóng gói JAR & Triển khai",
+      "kind": "exercise",
+      "defaultBucket": "C",
+      "isTrap": true,
+      "clusterId": "cl_java_jar",
+      "stem": "Các tệp .class nằm trong thư mục bin (lớp chính là bin/com/qlsv/App.class). Đứng tại thư mục dự án, lệnh nào tạo đúng file JAR thực thi qlsv.jar?",
+      "options": [
+        "jar cvfe qlsv.jar App bin/*.class",
+        "jar cvfe qlsv.jar com.qlsv.App -C bin .",
+        "jar cvf qlsv.jar -main App bin",
+        "jar xvfe qlsv.jar com.qlsv.App -C bin ."
+      ],
+      "correctIndex": 1,
+      "img": null,
+      "siblingIds": [],
+      "keyCue": "Các tệp .class nằm trong thư mục bin (lớp chính là bin/com/qlsv/App.class). Đứng tại thư mục dự",
+      "shortExplain": "c=tạo (x là giải nén!), e=com.qlsv.App (tên đầy đủ có package), -C bin . chuyển vào bin để đóng gói đúng cấu trúc package.",
+      "defaultMnemonic": "jar cvfe <file.jar> <pkg.Main> -C bin ."
+    }
+  ]
+}
