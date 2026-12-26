@@ -1,100 +1,58 @@
-# 📋 ScoreUp AI Learning Advisor (MVP)
+# CramEngine
 
-> **Dự án**: ScoreUp — Nền tảng thi trắc nghiệm có AI phân tích điểm yếu và gợi ý lộ trình học.
-> **Quy mô**: Mini-project sinh viên (Phiên bản Tối giản - MVP)
-> **Tech stack**: React (Frontend) · Node.js + Express (Backend) · MongoDB · Gemini API (AI)
+**Local-First Exam Prep & Deep Learning Studio — powered by CortexPrep API.**
 
----
-
-## 🎯 Mục tiêu cốt lõi (MVP)
-Phiên bản này tập trung giải quyết đúng 1 bài toán: **Người dùng làm bài thi ➡️ Hệ thống tổng hợp lỗi sai theo chủ đề ➡️ AI đưa ra lời khuyên cá nhân hóa.**
-
-Các tính năng rườm rà (Quản lý CRUD câu hỏi, tự động phân tích độ khó...) tạm thời được cắt bỏ để tập trung vào luồng chính.
+> Nền tảng ôn thi & học hiểu tài liệu 5 pha chạy cục bộ/LAN: nạp trực tiếp `.cram.json` hoặc tài liệu PDF/DOCX qua CortexPrep AI, rà nhanh nhóm A/B/C, đọc Cụm nén & Bẫy, làm đề mù có bộ đếm nhịp, xử tử Danh sách tử thần và chẩn đoán lỗ hổng gốc bằng AI.
 
 ---
 
-## 👥 Vai trò & Tính năng
+## Tính năng chính
 
-### 1. Admin (Người quản trị dữ liệu)
-- **Không yêu cầu giao diện (No UI needed)**: Admin tương tác trực tiếp với Database/File cấu hình.
-- **Data Tagging (Gắn thẻ tri thức)**: Chuẩn bị ngân hàng câu hỏi. Trách nhiệm của Admin là đảm bảo mỗi câu hỏi đều được gán đúng `topic` (chủ đề kiến thức) và `difficulty` (độ khó). 
-  *(Ví dụ: Câu 1 - Topic: "Vòng lặp For", Câu 2 - Topic: "Biến trong JS").*
+### Luồng luyện tập 5 pha
+1. **Chiến lược (`StrategyView`):** Phân bổ thời gian, tóm tắt trọng tâm và quy tắc loại trừ nhanh (`eliminationRules`).
+2. **Phân loại nhanh (`TriageView`):** Lọc câu hỏi vào 3 nhóm **A** (nắm vững), **B** (hiểu bản chất), **C** (cần nhớ) và gắn cờ **TRAP**.
+3. **Cụm nén & Bẫy (`CheatSheetView`):** Mô hình tư duy (`mentalModel`), cặp khái niệm dễ nhầm (`confusablePairs`), bảng phản xạ có chế độ che đáp án (`Tab`).
+4. **Đấu trường trắc nghiệm (`QuizArena`):** Đảo đáp án thông minh, soi khác biệt phương án (Diff), ghi chú mẹo nhớ riêng, và **Danh sách tử thần (Death List)** bắt trả lời đúng liên tiếp mới được thoát.
+5. **Tờ Chốt Hạ (`LastLookView`):** Tổng hợp từ khóa neo & mẹo nhớ cá nhân cho 5 phút cuối trước giờ thi (hỗ trợ mở qua LAN bằng mã QR).
 
-### 2. User (Người học)
-- **Làm bài thi**: Chọn môn học và trả lời các câu hỏi trắc nghiệm.
-- **Nhận kết quả & AI Phân tích**: Sau khi bấm nộp bài, User sẽ thấy:
-  - Tổng điểm và chi tiết câu Đúng/Sai.
-  - **Nhận xét từ AI**: Chỉ ra chính xác User đang hổng kiến thức ở "Topic" nào (dựa trên Data Tagging của Admin).
-  - **Lộ trình học tập**: AI gợi ý các bước ôn tập tiếp theo.
+### Tích hợp CortexPrep API (AI Backend)
+- **Nạp PDF / DOCX trực tiếp** trong `ImportModal` → tự chuyển Markdown (0 token AI), giữ dấu đáp án tô màu/highlight/bold & trích ảnh nhúng.
+- **Kho tài liệu đã nạp:** Chọn lại tài liệu cũ, tải **Export Bundle** cho Agent soạn `.cram.json` (không tốn quota API), hoặc xóa tài liệu.
+- **Tóm tắt toàn tài liệu (Map-Reduce):** Xem tiến độ thời gian thực, hiển thị có cấu trúc (Tổng quan, Từng phần, Kiến thức cốt lõi, Mục tiêu học tập) + nút Copy Markdown.
+- **Sinh gói `.cram.json` v1.0** với 2 chế độ: *Slide / Giáo trình (hiểu sâu)* và *Ngân hàng đề (giữ nguyên câu gốc)*.
+- **Giải thích sâu & Chẩn đoán cả Death List:** Giải thích cặn kẽ từng câu sai/đoán bừa (kèm trích dẫn mục tài liệu gốc) và gom nhóm lỗ hổng kiến thức gốc ngay trong `QuizArena`.
 
 ---
 
-## ⚙️ Luồng hoạt động hệ thống
+## Kiến trúc & Cổng mặc định
 
-```mermaid
-sequenceDiagram
-    participant Frontend
-    participant Backend
-    participant MongoDB
-    participant GeminiAPI
+| Thành phần | Công nghệ | Cổng |
+| --- | --- | --- |
+| **CramEngine UI** | React + Vite + Tailwind CSS | `5173` |
+| **CramEngine Backend** | Node.js + Express (JSON packs & progress store + proxy CortexPrep) | `3001` |
+| **CortexPrep API** | Python FastAPI + SQLite + PyMuPDF + `google-genai` | `8000` |
 
-    Frontend->>Backend: 1. Nộp bài (Danh sách đáp án)
-    Backend->>MongoDB: 2. Đối chiếu đáp án & Chấm điểm
-    Backend->>Backend: 3. Tổng hợp lỗi sai theo Topic
-    Backend->>GeminiAPI: 4. Gửi Prompt (Điểm + Các topic sai...)
-    GeminiAPI-->>Backend: 5. Trả về nhận xét & Lộ trình (JSON)
-    Backend-->>Frontend: 6. Trả kết quả cuối cùng cho User
+---
+
+## Chạy nhanh (1-click)
+
+### Cách 1: Double-click file `.bat` (Windows)
+Chạy **`start-all.bat`** ở thư mục gốc — tự khởi động đồng thời cả 3 service (`:8000`, `:3001`, `:5173`) và mở trình duyệt tại `http://localhost:5173/`.
+
+### Cách 2: Terminal
+```powershell
+npm run dev
 ```
 
----
+*(Script `dev.mjs` sẽ tự tìm `../smart_ai_tutor/api/.venv/Scripts/python.exe` để khởi động CortexPrep API nếu có; nếu không tìm thấy sẽ chạy riêng CramEngine.)*
 
-## 🛠 Phân chia Đầu việc (4 Thành viên)
+## Chuẩn dữ liệu `.cram.json`
 
-### 👤 TV1 — Frontend (Giao diện)
-- Xây dựng giao diện thi trắc nghiệm (chọn đáp án).
-- Đóng gói dữ liệu bài thi (ID câu hỏi, đáp án đã chọn) gửi lên API `POST /api/submit`.
-- Xây dựng UI hiển thị điểm số và render kết quả Lời khuyên/Lộ trình do AI trả về.
+Xem đặc tả đầy đủ tại [CRAM_PACK_SPEC.md](./CRAM_PACK_SPEC.md). Các gói đề được lưu ở `backend/data/packs/` và tiến độ học ở `backend/data/userdata/`.
 
-### 👤 TV2 — Backend Core (Kiến trúc MCS)
-- Dựng server Node.js theo kiến trúc Modular (Auth, Users, Questions, AI).
-- Viết API `GET /api/questions` để gửi danh sách câu hỏi cho Frontend.
-- Viết API `POST /api/submit`: Nhận bài làm, đối chiếu đáp án, tính điểm, lưu lịch sử bài làm vào MongoDB.
-- Phối hợp với TV3 để gọi module AI sau khi chấm điểm xong.
+## Build production
 
-### 👤 TV3 — AI Integration (Tích hợp AI)
-- Viết module kết nối với Google Gemini API.
-- **Prompt Engineering**: Thiết kế Prompt động để nhét dữ liệu bài làm (Ví dụ: *"User này thi được 4/10 điểm, sai nhiều nhất ở topic 'Vòng lặp'..."*).
-- Ép AI trả về đúng format (JSON) để Frontend dễ dàng vẽ UI.
-
-### 👤 TV4 — Data & Testing (Dữ liệu)
-- **Data Tagging**: Soạn thảo bộ câu hỏi mẫu (file JSON hoặc DB init). Gắn tag (Topic) chuẩn xác cho từng câu hỏi.
-- Thiết lập MongoDB Atlas (Cloud) và chia sẻ URI cho cả nhóm.
-- Đóng vai trò QA/Tester: Chạy thử luồng từ lúc thi đến lúc AI trả kết quả để đảm bảo không gãy luồng.
-
----
-
-## 📂 Cấu trúc Backend hiện tại
-Dự án sử dụng kiến trúc MCS (Module - Controller - Service):
-```text
-src/
- ├── core/          # Cấu hình Database, Utilities
- ├── modules/       # Chứa logic nghiệp vụ chia theo tính năng
- │    ├── auth/
- │    ├── users/
- │    ├── questions/
- │    └── ai/       # Nơi TV3 làm việc
- └── routes/        # Nơi đăng ký đường dẫn API
-```
-
----
-
-## 🖼 Cấu trúc Frontend (React)
-
-```text
-frontend/src/
- ├── components/    # Các UI Component dùng chung (Button, Modal, Loading...)
- ├── pages/         # Các màn hình chính (Home, QuizView, ResultView)
- ├── services/      # Các hàm fetch/axios để gọi API tới Backend
- ├── utils/         # Các hàm tiện ích (Format ngày giờ, tính toán thời gian...)
- └── App.jsx        # Nơi khai báo các Route (Đường dẫn trang)
+```powershell
+npm run build
+npm run start
 ```
