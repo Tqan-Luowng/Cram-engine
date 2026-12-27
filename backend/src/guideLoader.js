@@ -49,6 +49,31 @@ function normalizeGuide(raw, fallbackId = 'subject-guide') {
             : [],
         }));
 
+      const practiceProblems = (Array.isArray(b.practiceProblems) ? b.practiceProblems : [])
+        .filter((p) => p && typeof p === 'object' && String(p.title || '').trim() && String(p.url || '').trim())
+        .map((p, pIdx) => {
+          const platform = p.platform === 'codeforces' ? 'codeforces' : 'leetcode';
+          const sg = p.stuckGuide && typeof p.stuckGuide === 'object' ? p.stuckGuide : null;
+          return {
+            id: slugify(p.id || `${branchId}-prob-${pIdx + 1}`),
+            platform,
+            code: String(p.code || '').trim(),
+            title: String(p.title || '').trim(),
+            url: String(p.url || '').trim(),
+            difficulty: String(p.difficulty || '').trim(),
+            focus: String(p.focus || '').trim(),
+            relatedTopic: String(p.relatedTopic || '').trim(),
+            stuckGuide: sg
+              ? {
+                  hint: String(sg.hint || '').trim(),
+                  whyThisApproach: String(sg.whyThisApproach || '').trim(),
+                  knowledgeApplied: String(sg.knowledgeApplied || '').trim(),
+                  codeHint: String(sg.codeHint || ''),
+                }
+              : null,
+          };
+        });
+
       return {
         id: branchId,
         order: Number(b.order ?? bIdx + 1),
@@ -56,6 +81,7 @@ function normalizeGuide(raw, fallbackId = 'subject-guide') {
         importance,
         summary: String(b.summary || '').trim(),
         topics,
+        practiceProblems,
       };
     })
     .sort((a, b) => a.order - b.order);
@@ -132,22 +158,41 @@ function getGuideProgress(guideId) {
   return all[guideId] && typeof all[guideId] === 'object' ? all[guideId] : {};
 }
 
-function updateGuideTopicStatus(guideId, topicId, status) {
-  const allowed = ['unread', 'understood', 'deep_dive'];
-  if (!allowed.includes(status)) {
-    throw new Error('Trạng thái không hợp lệ (chỉ nhận unread | understood | deep_dive).');
-  }
+function updateGuideItemStatus(guideId, itemId, status, kind = 'topic') {
   const all = loadAllGuideProgress();
   if (!all[guideId] || typeof all[guideId] !== 'object') all[guideId] = {};
-  if (status === 'unread') {
-    delete all[guideId][topicId];
+
+  if (kind === 'problem') {
+    const allowed = ['todo', 'solved', 'stuck'];
+    if (!allowed.includes(status)) {
+      throw new Error('Trạng thái bài tập không hợp lệ (chỉ nhận todo | solved | stuck).');
+    }
+    const key = `prob:${itemId}`;
+    if (status === 'todo') {
+      delete all[guideId][key];
+    } else {
+      all[guideId][key] = status;
+    }
   } else {
-    all[guideId][topicId] = status;
+    const allowed = ['unread', 'understood', 'deep_dive'];
+    if (!allowed.includes(status)) {
+      throw new Error('Trạng thái không hợp lệ (chỉ nhận unread | understood | deep_dive).');
+    }
+    if (status === 'unread') {
+      delete all[guideId][itemId];
+    } else {
+      all[guideId][itemId] = status;
+    }
   }
+
   const tmpPath = `${GUIDE_PROGRESS_PATH}.${Date.now()}.tmp`;
   fs.writeFileSync(tmpPath, JSON.stringify(all, null, 2), 'utf-8');
   fs.renameSync(tmpPath, GUIDE_PROGRESS_PATH);
   return all[guideId];
+}
+
+function updateGuideTopicStatus(guideId, topicId, status) {
+  return updateGuideItemStatus(guideId, topicId, status, 'topic');
 }
 
 module.exports = {
@@ -158,4 +203,5 @@ module.exports = {
   saveGuide,
   getGuideProgress,
   updateGuideTopicStatus,
+  updateGuideItemStatus,
 };

@@ -25,10 +25,10 @@ export const api = {
   listGuides: () => req('/guides'),
   getGuide: (id) => req(`/guides/${encodeURIComponent(id)}`),
   importGuide: (raw) => req('/guides/import', { method: 'POST', body: JSON.stringify({ raw }) }),
-  patchGuideProgress: (guideId, topicId, status) =>
+  patchGuideProgress: (guideId, topicId, status, kind = 'topic') =>
     req(`/guides/${encodeURIComponent(guideId)}/progress`, {
       method: 'PATCH',
-      body: JSON.stringify({ topicId, status }),
+      body: JSON.stringify(kind === 'problem' ? { problemId: topicId, status, kind: 'problem' } : { topicId, status, kind: 'topic' }),
     }),
   // CortexPrep API integration
   cortexHealth: () => req('/cortex/health'),

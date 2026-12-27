@@ -62,7 +62,8 @@
             "Java naming conventions official"
           ]
         }
-      ]
+      ],
+      "practiceProblems": []
     },
     {
       "id": "types-operators",
@@ -132,6 +133,40 @@
             "Java printf format specifiers"
           ]
         }
+      ],
+      "practiceProblems": [
+        {
+          "id": "cf-4a",
+          "platform": "codeforces",
+          "code": "CF 4A",
+          "title": "Watermelon",
+          "url": "https://codeforces.com/problemset/problem/4/A",
+          "difficulty": "800",
+          "focus": "Luyện toán tử chia lấy dư (%) và điều kiện logic kết hợp (&&)",
+          "relatedTopic": "Toán tử, Logic Short-Circuit & Bẫy Ép kiểu",
+          "stuckGuide": {
+            "hint": "Một số nguyên w chia được thành 2 phần chẵn dương khi nào? Đừng quên thử trường hợp biên w = 2!",
+            "whyThisApproach": "Tổng 2 số chẵn luôn chẵn nên w phải chẵn (w % 2 == 0). Nhưng mỗi phần phải dương (>= 2) nên w phải > 2.",
+            "knowledgeApplied": "Áp dụng Scanner đọc số nguyên, toán tử modulo (%) và logic ngắn mạch && từ nhánh Toán tử & Nhập xuất.",
+            "codeHint": "int w = sc.nextInt();\nif (w > 2 && w % 2 == 0) System.out.println(\"YES\");\nelse System.out.println(\"NO\");"
+          }
+        },
+        {
+          "id": "lc-9",
+          "platform": "leetcode",
+          "code": "LC 9",
+          "title": "Palindrome Number",
+          "url": "https://leetcode.com/problems/palindrome-number/",
+          "difficulty": "Easy",
+          "focus": "Thao tác số nguyên với chia nguyên (/), chia dư (%) và tránh chuyển String",
+          "relatedTopic": "8 Kiểu nguyên thủy & Toán tử",
+          "stuckGuide": {
+            "hint": "Số âm không bao giờ đối xứng. Thử tách chữ số cuối bằng x % 10 rồi xây ngược số half-reversed.",
+            "whyThisApproach": "Chỉ đảo một nửa số chữ số vừa tiết kiệm bộ nhớ (không tạo String) vừa tránh tràn số int khi đảo cả số lớn.",
+            "knowledgeApplied": "Vận dụng chia nguyên (/) và chia dư (%) cùng vòng lặp while của Java.",
+            "codeHint": "if (x < 0 || (x % 10 == 0 && x != 0)) return false;\nint rev = 0;\nwhile (x > rev) {\n  rev = rev * 10 + x % 10;\n  x /= 10;\n}\nreturn x == rev || x == rev / 10;"
+          }
+        }
       ]
     },
     {
@@ -194,6 +229,40 @@
             "Is Java pass by value or pass by reference",
             "Java varargs rules and examples"
           ]
+        }
+      ],
+      "practiceProblems": [
+        {
+          "id": "lc-412",
+          "platform": "leetcode",
+          "code": "LC 412",
+          "title": "Fizz Buzz",
+          "url": "https://leetcode.com/problems/fizz-buzz/",
+          "difficulty": "Easy",
+          "focus": "Thứ tự nhánh if/else if và vòng lặp for",
+          "relatedTopic": "Rẽ nhánh if/else & Vòng lặp",
+          "stuckGuide": {
+            "hint": "Kiểm tra điều kiện chia hết cho cả 3 và 5 (tức 15) trước khi kiểm tra riêng lẻ 3 hoặc 5.",
+            "whyThisApproach": "Nếu kiểm tra i % 3 == 0 trước, số 15 sẽ rơi vào nhánh Fizz và bỏ qua mất nhánh FizzBuzz.",
+            "knowledgeApplied": "Rẽ nhánh if / else if / else, toán tử % và String.valueOf() trong vòng lặp for.",
+            "codeHint": "List<String> res = new ArrayList<>();\nfor (int i = 1; i <= n; i++) {\n  if (i % 15 == 0) res.add(\"FizzBuzz\");\n  else if (i % 3 == 0) res.add(\"Fizz\");\n  else if (i % 5 == 0) res.add(\"Buzz\");\n  else res.add(String.valueOf(i));\n}\nreturn res;"
+          }
+        },
+        {
+          "id": "lc-509",
+          "platform": "leetcode",
+          "code": "LC 509",
+          "title": "Fibonacci Number",
+          "url": "https://leetcode.com/problems/fibonacci-number/",
+          "difficulty": "Easy",
+          "focus": "So sánh vòng lặp đơn giản với phương thức đệ quy",
+          "relatedTopic": "Phương thức, Pass-by-Value & Varargs",
+          "stuckGuide": {
+            "hint": "Bạn chỉ cần giữ 2 giá trị Fibonacci liền trước (a, b) rồi trượt dần lên tới n.",
+            "whyThisApproach": "Đệ quy ngây thơ tính lặp lại rất nhiều tốn O(2^n); dùng vòng lặp chỉ tốn O(n) thời gian và O(1) bộ nhớ.",
+            "knowledgeApplied": "Viết method trả về giá trị, điều kiện dừng cơ bản (n <= 1) và cập nhật biến trong vòng lặp for.",
+            "codeHint": "if (n <= 1) return n;\nint a = 0, b = 1;\nfor (int i = 2; i <= n; i++) {\n  int next = a + b;\n  a = b;\n  b = next;\n}\nreturn b;"
+          }
         }
       ]
     },
@@ -260,6 +329,56 @@
             "Java String vs StringBuilder vs StringBuffer",
             "Java StringBuilder performance and internal capacity"
           ]
+        }
+      ],
+      "practiceProblems": [
+        {
+          "id": "lc-125",
+          "platform": "leetcode",
+          "code": "LC 125",
+          "title": "Valid Palindrome",
+          "url": "https://leetcode.com/problems/valid-palindrome/",
+          "difficulty": "Easy",
+          "focus": "Dùng StringBuilder hoặc 2 con trỏ để lọc ký tự và kiểm tra chuỗi đối xứng",
+          "relatedTopic": "StringBuilder & StringBuffer",
+          "stuckGuide": {
+            "hint": "Lọc giữ lại ký tự chữ/số (Character.isLetterOrDigit) và đưa về chữ thường bằng Character.toLowerCase().",
+            "whyThisApproach": "Dùng StringBuilder để gom ký tự sạch rồi so với bản đảo ngược reverse() tránh nối String bằng + tốn O(n^2).",
+            "knowledgeApplied": "Thực hành StringBuilder (append, reverse, toString), .equals() và Character utility class.",
+            "codeHint": "StringBuilder sb = new StringBuilder();\nfor (char c : s.toCharArray()) {\n  if (Character.isLetterOrDigit(c)) sb.append(Character.toLowerCase(c));\n}\nreturn sb.toString().equals(sb.reverse().toString());"
+          }
+        },
+        {
+          "id": "lc-1768",
+          "platform": "leetcode",
+          "code": "LC 1768",
+          "title": "Merge Strings Alternately",
+          "url": "https://leetcode.com/problems/merge-strings-alternately/",
+          "difficulty": "Easy",
+          "focus": "Nối chuỗi hiệu năng cao bằng StringBuilder trong vòng lặp",
+          "relatedTopic": "StringBuilder & StringBuffer",
+          "stuckGuide": {
+            "hint": "Chạy 1 chỉ số i từ 0 đến max(len1, len2); nếu i còn trong giới hạn word nào thì append ký tự word đó.",
+            "whyThisApproach": "Thay vì tạo chuỗi mới liên tục bằng +, StringBuilder sửa trực tiếp trên bộ đệm trong O(n + m).",
+            "knowledgeApplied": "Áp dụng String.length(), charAt(i) và StringBuilder.append().",
+            "codeHint": "StringBuilder sb = new StringBuilder();\nint n = Math.max(word1.length(), word2.length());\nfor (int i = 0; i < n; i++) {\n  if (i < word1.length()) sb.append(word1.charAt(i));\n  if (i < word2.length()) sb.append(word2.charAt(i));\n}\nreturn sb.toString();"
+          }
+        },
+        {
+          "id": "lc-344",
+          "platform": "leetcode",
+          "code": "LC 344",
+          "title": "Reverse String",
+          "url": "https://leetcode.com/problems/reverse-string/",
+          "difficulty": "Easy",
+          "focus": "Đảo mảng char[] tại chỗ (in-place) bằng 2 con trỏ",
+          "relatedTopic": "Mảng 1 chiều, Đa chiều & Lớp Arrays",
+          "stuckGuide": {
+            "hint": "Đặt left ở đầu mảng (0) và right ở cuối mảng (s.length - 1), hoán đổi rồi tiến vào giữa.",
+            "whyThisApproach": "Đảo trực tiếp trên mảng s dùng O(1) bộ nhớ phụ, không cần cấp phát mảng mới.",
+            "knowledgeApplied": "Hiểu cơ chế tham chiếu mảng char[] (sửa phần tử bên trong hàm làm đổi mảng gốc) và thuộc tính .length.",
+            "codeHint": "int l = 0, r = s.length - 1;\nwhile (l < r) {\n  char tmp = s[l];\n  s[l++] = s[r];\n  s[r--] = tmp;\n}"
+          }
         }
       ]
     },
@@ -387,6 +506,40 @@
             "Java Object toString equals hashCode tutorial"
           ]
         }
+      ],
+      "practiceProblems": [
+        {
+          "id": "lc-1603",
+          "platform": "leetcode",
+          "code": "LC 1603",
+          "title": "Design Parking System",
+          "url": "https://leetcode.com/problems/design-parking-system/",
+          "difficulty": "Easy",
+          "focus": "Thiết kế class với constructor, thuộc tính private và method addCar()",
+          "relatedTopic": "Đóng gói (Encapsulation) & Constructor",
+          "stuckGuide": {
+            "hint": "Lưu số chỗ trống còn lại của 3 loại xe trong 1 mảng private int[] slots có 4 phần tử (bỏ index 0).",
+            "whyThisApproach": "Đánh index khớp thẳng carType (1, 2, 3) giúp code ngắn gọn, tránh viết chuỗi if-else dài dòng.",
+            "knowledgeApplied": "Thực hành thiết kế Class, đóng gói thuộc tính private, constructor khởi tạo và method thay đổi trạng thái an toàn.",
+            "codeHint": "class ParkingSystem {\n  private final int[] slots;\n  public ParkingSystem(int big, int medium, int small) {\n    this.slots = new int[]{0, big, medium, small};\n  }\n  public boolean addCar(int carType) {\n    if (slots[carType] == 0) return false;\n    slots[carType]--;\n    return true;\n  }\n}"
+          }
+        },
+        {
+          "id": "lc-705",
+          "platform": "leetcode",
+          "code": "LC 705",
+          "title": "Design HashSet",
+          "url": "https://leetcode.com/problems/design-hashset/",
+          "difficulty": "Easy",
+          "focus": "Hiện thực cấu trúc dữ liệu OOP và hiểu cơ chế hash bucket đằng sau HashSet",
+          "relatedTopic": "Lớp gốc Object: toString(), equals() & hashCode()",
+          "stuckGuide": {
+            "hint": "Đề bài giới hạn key từ 0..10^6: cách đơn giản nhất là mảng boolean[], cách chuẩn OOP hơn là mảng bucket LinkedList<Integer>.",
+            "whyThisApproach": "Tự viết bucket hashing giúp bạn thấm sâu vì sao equals() và hashCode() phải luôn đồng bộ trong Java.",
+            "knowledgeApplied": "Áp dụng đóng gói class, constructor, mảng và khái niệm hashCode bucket.",
+            "codeHint": "private final boolean[] present = new boolean[1_000_001];\npublic void add(int key) { present[key] = true; }\npublic void remove(int key) { present[key] = false; }\npublic boolean contains(int key) { return present[key]; }"
+          }
+        }
       ]
     },
     {
@@ -417,7 +570,8 @@
             "Java throw vs throws difference"
           ]
         }
-      ]
+      ],
+      "practiceProblems": []
     },
     {
       "id": "collections-generics",
@@ -446,6 +600,56 @@
             "Java Comparable vs Comparator",
             "Java ArrayList remove int vs Integer"
           ]
+        }
+      ],
+      "practiceProblems": [
+        {
+          "id": "lc-1",
+          "platform": "leetcode",
+          "code": "LC 1",
+          "title": "Two Sum",
+          "url": "https://leetcode.com/problems/two-sum/",
+          "difficulty": "Easy",
+          "focus": "Áp dụng HashMap để tra cứu phần bù trong O(1)",
+          "relatedTopic": "List, Set, Map, Generics & Comparable vs Comparator",
+          "stuckGuide": {
+            "hint": "Khi đang duyệt tới nums[i], kiểm tra xem (target - nums[i]) đã từng được lưu trong Map trước đó chưa.",
+            "whyThisApproach": "Dùng HashMap giảm độ phức tạp từ O(n^2) (2 vòng lặp) xuống O(n) chỉ với 1 lần duyệt.",
+            "knowledgeApplied": "Vận dụng Map<Integer, Integer> / HashMap (containsKey, get, put) và Generics.",
+            "codeHint": "Map<Integer, Integer> seen = new HashMap<>();\nfor (int i = 0; i < nums.length; i++) {\n  int need = target - nums[i];\n  if (seen.containsKey(need)) return new int[]{seen.get(need), i};\n  seen.put(nums[i], i);\n}\nreturn new int[]{};"
+          }
+        },
+        {
+          "id": "lc-217",
+          "platform": "leetcode",
+          "code": "LC 217",
+          "title": "Contains Duplicate",
+          "url": "https://leetcode.com/problems/contains-duplicate/",
+          "difficulty": "Easy",
+          "focus": "Dùng HashSet kiểm tra phần tử trùng lặp trong O(n)",
+          "relatedTopic": "List, Set, Map, Generics & Comparable vs Comparator",
+          "stuckGuide": {
+            "hint": "Tận dụng đặc tính không chứa phần tử trùng của Set: hàm set.add(x) trả về false nếu x đã có sẵn.",
+            "whyThisApproach": "Dùng HashSet kiểm tra tức thì O(1) mỗi phần tử thay vì phải sắp xếp mảng O(n log n).",
+            "knowledgeApplied": "Thực hành Set<Integer> / HashSet và enhanced for-each.",
+            "codeHint": "Set<Integer> seen = new HashSet<>();\nfor (int x : nums) {\n  if (!seen.add(x)) return true;\n}\nreturn false;"
+          }
+        },
+        {
+          "id": "lc-242",
+          "platform": "leetcode",
+          "code": "LC 242",
+          "title": "Valid Anagram",
+          "url": "https://leetcode.com/problems/valid-anagram/",
+          "difficulty": "Easy",
+          "focus": "Đếm tần suất ký tự bằng HashMap hoặc mảng đếm 26 phần tử",
+          "relatedTopic": "List, Set, Map, Generics & Comparable vs Comparator",
+          "stuckGuide": {
+            "hint": "Hai chuỗi có cùng độ dài và cùng số lần xuất hiện của từng ký tự thì là anagram.",
+            "whyThisApproach": "Dùng getOrDefault giúp đếm gọn với mọi ký tự; nếu chỉ chữ thường a-z thì mảng int[26] nhanh hơn.",
+            "knowledgeApplied": "Kết hợp HashMap.getOrDefault(), String.toCharArray() và so sánh Map bằng .equals().",
+            "codeHint": "if (s.length() != t.length()) return false;\nint[] freq = new int[26];\nfor (int i = 0; i < s.length(); i++) {\n  freq[s.charAt(i) - 'a']++;\n  freq[t.charAt(i) - 'a']--;\n}\nfor (int c : freq) if (c != 0) return false;\nreturn true;"
+          }
         }
       ]
     },
@@ -492,7 +696,8 @@
             "Java Lambda and Stream API filter map collect"
           ]
         }
-      ]
+      ],
+      "practiceProblems": []
     },
     {
       "id": "swing-jdbc-jar",
@@ -540,7 +745,8 @@
             "Java jar command MANIFEST.MF Main-Class"
           ]
         }
-      ]
+      ],
+      "practiceProblems": []
     }
   ]
 }

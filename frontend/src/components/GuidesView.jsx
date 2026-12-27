@@ -13,6 +13,10 @@ import {
   Circle,
   Zap,
   ChevronsUpDown,
+  Code2,
+  Lightbulb,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { api } from '../api';
 
@@ -37,6 +41,9 @@ export default function GuidesView({
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL'); // ALL | unread | understood | deep_dive
   const [collapsed, setCollapsed] = useState({});
+  const [openPractice, setOpenPractice] = useState({});
+  const [openStuck, setOpenStuck] = useState({});
+  const [openCodeHint, setOpenCodeHint] = useState({});
   const [copiedKey, setCopiedKey] = useState('');
 
   // Auto-select guide matching activeDeckId if available, else first guide
@@ -72,18 +79,24 @@ export default function GuidesView({
   }, [selectedGuideId]);
 
   const stats = useMemo(() => {
-    if (!guide) return { total: 0, understood: 0, deepDive: 0 };
+    if (!guide) return { total: 0, understood: 0, deepDive: 0, totalProblems: 0, solvedProblems: 0 };
     let total = 0;
     let understood = 0;
     let deepDive = 0;
+    let totalProblems = 0;
+    let solvedProblems = 0;
     for (const br of guide.branches || []) {
       for (const t of br.topics || []) {
         total += 1;
         if (progress[t.id] === 'understood') understood += 1;
         if (progress[t.id] === 'deep_dive') deepDive += 1;
       }
+      for (const p of br.practiceProblems || []) {
+        totalProblems += 1;
+        if (progress[`prob:${p.id}`] === 'solved') solvedProblems += 1;
+      }
     }
-    return { total, understood, deepDive };
+    return { total, understood, deepDive, totalProblems, solvedProblems };
   }, [guide, progress]);
 
   const filteredBranches = useMemo(() => {
@@ -122,7 +135,20 @@ export default function GuidesView({
     const current = progress[topicId] || 'unread';
     const finalStatus = current === nextStatus ? 'unread' : nextStatus;
     try {
-      const res = await api.patchGuideProgress(guide.meta.guideId, topicId, finalStatus);
+      const res = await api.patchGuideProgress(guide.meta.guideId, topicId, finalStatus, 'topic');
+      setProgress(res.progress || {});
+      onRefreshGuides?.();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const handleSetProblemStatus = async (problemId, nextStatus) => {
+    if (!guide) return;
+    const current = progress[`prob:${problemId}`] || 'todo';
+    const finalStatus = current === nextStatus ? 'todo' : nextStatus;
+    try {
+      const res = await api.patchGuideProgress(guide.meta.guideId, problemId, finalStatus, 'problem');
       setProgress(res.progress || {});
       onRefreshGuides?.();
     } catch (err) {
@@ -245,6 +271,11 @@ export default function GuidesView({
                 <span className="text-amber-700 dark:text-amber-400">
                   Cần đào sâu: {stats.deepDive}
                 </span>
+                {stats.totalProblems > 0 && (
+                  <span className="text-indigo-700 dark:text-indigo-300">
+                    Bài code: {stats.solvedProblems}/{stats.totalProblems} đã xong
+                  </span>
+                )}
                 <span style={{ color: 'var(--ink-muted)' }}>
                   {guide.branches.length} nhánh lớn
                 </span>
@@ -501,6 +532,196 @@ export default function GuidesView({
                         );
                       })}
                     </div>
+
+                    {/* Collapsible LeetCode / Codeforces Practice Section */}
+                    {br.practiceProblems?.length > 0 && (() => {
+                      const probs = br.practiceProblems;
+                      const isProbOpen = Boolean(openPractice[br.id]);
+                      const solvedCount = probs.filter((p) => progress[`prob:${p.id}`] === 'solved').length;
+
+                      return (
+                        <div
+                          className="rounded-xl border overflow-hidden"
+                          style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-subtle)' }}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setOpenPractice((prev) => ({ ...prev, [br.id]: !prev[br.id] }))}
+                            className="w-full px-4 py-2.5 flex items-center justify-between gap-2 text-left text-xs font-bold cursor-pointer hover:opacity-90 transition"
+                          >
+                            <span className="inline-flex items-center gap-2 text-indigo-700 dark:text-indigo-300">
+                              <Code2 className="w-4 h-4 shrink-0" />
+                              Luyện LeetCode / Codeforces
+                            </span>
+                            <span className="inline-flex items-center gap-2">
+                              <span className="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 tabular-nums">
+                                {solvedCount}/{probs.length} đã xong
+                              </span>
+                              {isProbOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                            </span>
+                          </button>
+
+                          {isProbOpen && (
+                            <div className="p-3.5 pt-1 space-y-2.5 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+                              {probs.map((p) => {
+                                const pSt = progress[`prob:${p.id}`] || 'todo';
+                                const isCF = p.platform === 'codeforces';
+                                const stuckVisible = Boolean(openStuck[p.id]);
+                                const codeVisible = Boolean(openCodeHint[p.id]);
+
+                                return (
+                                  <div
+                                    key={p.id}
+                                    className="p-3 rounded-xl border space-y-2 text-xs"
+                                    style={{
+                                      backgroundColor: 'var(--bg-surface)',
+                                      borderColor:
+                                        pSt === 'solved'
+                                          ? 'rgba(16, 185, 129, 0.45)'
+                                          : pSt === 'stuck'
+                                          ? 'rgba(245, 158, 11, 0.55)'
+                                          : 'var(--border-hairline)',
+                                    }}
+                                  >
+                                    <div className="flex flex-wrap items-start justify-between gap-2">
+                                      <div className="space-y-1 min-w-0 flex-1">
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                          <span
+                                            className={`px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${
+                                              isCF
+                                                ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
+                                                : 'bg-orange-500/15 text-orange-700 dark:text-orange-300'
+                                            }`}
+                                          >
+                                            {p.code || (isCF ? 'CF' : 'LC')}
+                                          </span>
+                                          {p.difficulty && (
+                                            <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-black/5 dark:bg-white/10">
+                                              {p.difficulty}
+                                            </span>
+                                          )}
+                                          <a
+                                            href={p.url}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="font-bold text-[13px] hover:underline inline-flex items-center gap-1"
+                                            style={{ color: 'var(--accent)' }}
+                                          >
+                                            {p.title}
+                                            <ExternalLink className="w-3 h-3 opacity-75" />
+                                          </a>
+                                        </div>
+                                        {p.focus && (
+                                          <div className="leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                                            {p.focus}
+                                          </div>
+                                        )}
+                                        {p.relatedTopic && (
+                                          <div className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                                            Mục liên quan: {p.relatedTopic}
+                                          </div>
+                                        )}
+                                      </div>
+
+                                      <div className="flex items-center gap-1 shrink-0 text-[11px] font-semibold">
+                                        <button
+                                          type="button"
+                                          onClick={() => handleSetProblemStatus(p.id, 'solved')}
+                                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border cursor-pointer transition ${
+                                            pSt === 'solved'
+                                              ? 'bg-emerald-600 text-white border-emerald-600'
+                                              : 'hover:bg-emerald-500/10'
+                                          }`}
+                                          style={pSt === 'solved' ? undefined : { borderColor: 'var(--border-hairline)', color: 'var(--ink-secondary)' }}
+                                        >
+                                          <CheckCircle2 className="w-3 h-3" />
+                                          Đã xong
+                                        </button>
+                                        <button
+                                          type="button"
+                                          onClick={() => handleSetProblemStatus(p.id, 'stuck')}
+                                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border cursor-pointer transition ${
+                                            pSt === 'stuck'
+                                              ? 'bg-amber-500 text-white border-amber-500'
+                                              : 'hover:bg-amber-500/10'
+                                          }`}
+                                          style={pSt === 'stuck' ? undefined : { borderColor: 'var(--border-hairline)', color: 'var(--ink-secondary)' }}
+                                        >
+                                          <AlertTriangle className="w-3 h-3" />
+                                          Đang kẹt
+                                        </button>
+                                      </div>
+                                    </div>
+
+                                    {/* 2-Tier Anti-Spoiler Stuck Guide */}
+                                    {p.stuckGuide && (
+                                      <div className="pt-1 space-y-2">
+                                        <button
+                                          type="button"
+                                          onClick={() => setOpenStuck((prev) => ({ ...prev, [p.id]: !prev[p.id] }))}
+                                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 cursor-pointer"
+                                        >
+                                          <Lightbulb className="w-3 h-3" />
+                                          {stuckVisible ? 'Ẩn gợi ý' : 'Bị kẹt? Xem gợi ý & giải thích'}
+                                        </button>
+
+                                        {stuckVisible && (
+                                          <div className="p-3 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/70 space-y-2 leading-relaxed">
+                                            {p.stuckGuide.hint && (
+                                              <div>
+                                                <strong className="text-amber-900 dark:text-amber-200">Hướng nghĩ: </strong>
+                                                <span>{p.stuckGuide.hint}</span>
+                                              </div>
+                                            )}
+                                            {p.stuckGuide.whyThisApproach && (
+                                              <div>
+                                                <strong className="text-amber-900 dark:text-amber-200">Tại sao lại code như này: </strong>
+                                                <span>{p.stuckGuide.whyThisApproach}</span>
+                                              </div>
+                                            )}
+                                            {p.stuckGuide.knowledgeApplied && (
+                                              <div>
+                                                <strong className="text-amber-900 dark:text-amber-200">Áp dụng kiến thức vừa học: </strong>
+                                                <span>{p.stuckGuide.knowledgeApplied}</span>
+                                              </div>
+                                            )}
+
+                                            {p.stuckGuide.codeHint && (
+                                              <div className="pt-1 space-y-1.5">
+                                                <button
+                                                  type="button"
+                                                  onClick={() => setOpenCodeHint((prev) => ({ ...prev, [p.id]: !prev[p.id] }))}
+                                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-indigo-300 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 cursor-pointer"
+                                                >
+                                                  {codeVisible ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                                                  {codeVisible ? 'Ẩn gợi ý code' : 'Hiện gợi ý code'}
+                                                </button>
+                                                {codeVisible && (
+                                                  <pre
+                                                    className="p-3 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed border"
+                                                    style={{
+                                                      backgroundColor: 'var(--bg-surface)',
+                                                      borderColor: 'var(--border-hairline)',
+                                                      color: 'var(--ink-primary)',
+                                                    }}
+                                                  >
+                                                    <code>{p.stuckGuide.codeHint}</code>
+                                                  </pre>
+                                                )}
+                                              </div>
+                                            )}
+                                          </div>
+                                        )}
+                                      </div>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
                   </div>
                 )}
               </section>

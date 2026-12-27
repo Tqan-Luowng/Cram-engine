@@ -24,7 +24,7 @@ const {
   loadGuideById,
   saveGuide,
   getGuideProgress,
-  updateGuideTopicStatus,
+  updateGuideItemStatus,
 } = require('./src/guideLoader');
 
 const app = express();
@@ -184,17 +184,23 @@ app.get('/api/guides', (req, res) => {
     let totalTopics = 0;
     let understood = 0;
     let deepDive = 0;
+    let totalProblems = 0;
+    let solvedProblems = 0;
     for (const br of g.branches) {
       for (const t of br.topics) {
         totalTopics += 1;
         if (progress[t.id] === 'understood') understood += 1;
         if (progress[t.id] === 'deep_dive') deepDive += 1;
       }
+      for (const p of br.practiceProblems || []) {
+        totalProblems += 1;
+        if (progress[`prob:${p.id}`] === 'solved') solvedProblems += 1;
+      }
     }
     return {
       meta: g.meta,
       branchCount: g.branches.length,
-      counts: { totalTopics, understood, deepDive },
+      counts: { totalTopics, understood, deepDive, totalProblems, solvedProblems },
     };
   });
   res.json({ guides: summaries });
@@ -221,10 +227,17 @@ app.post('/api/guides/import', (req, res) => {
 app.patch('/api/guides/:id/progress', (req, res) => {
   const guide = loadGuideById(req.params.id);
   if (!guide) return res.status(404).json({ error: 'Không tìm thấy tài liệu.' });
-  const { topicId, status } = req.body;
-  if (!topicId) return res.status(400).json({ error: 'Thiếu topicId.' });
+  const { topicId, problemId, status, kind } = req.body;
+  const itemKind = kind === 'problem' || problemId ? 'problem' : 'topic';
+  const itemId = itemKind === 'problem' ? problemId || topicId : topicId;
+  if (!itemId) return res.status(400).json({ error: 'Thiếu topicId hoặc problemId.' });
   try {
-    const progress = updateGuideTopicStatus(guide.meta.guideId, String(topicId), status || 'unread');
+    const progress = updateGuideItemStatus(
+      guide.meta.guideId,
+      String(itemId),
+      status || (itemKind === 'problem' ? 'todo' : 'unread'),
+      itemKind
+    );
     res.json({ ok: true, progress });
   } catch (err) {
     res.status(400).json({ ok: false, error: err.message });

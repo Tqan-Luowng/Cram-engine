@@ -74,11 +74,36 @@ Output **valid JSON** matching this exact contract and save to:
             "Java immutable class design"
           ]
         }
+      ],
+      "practiceProblems": [
+        {
+          "id": "lc-1",
+          "platform": "leetcode",
+          "code": "LC 1",
+          "title": "Two Sum",
+          "url": "https://leetcode.com/problems/two-sum/",
+          "difficulty": "Easy",
+          "focus": "Áp dụng HashMap để tìm cặp phần tử trong O(n)",
+          "relatedTopic": "List, Set, Map & Generics",
+          "stuckGuide": {
+            "hint": "Kiểm tra phần bù (target - nums[i]) đã xuất hiện trước đó chưa.",
+            "whyThisApproach": "Dùng HashMap tra cứu O(1) giúp giảm độ phức tạp từ O(n^2) xuống O(n).",
+            "knowledgeApplied": "Áp dụng trực tiếp HashMap (containsKey, get, put) và vòng lặp for.",
+            "codeHint": "Map<Integer, Integer> seen = new HashMap<>();\nfor (int i = 0; i < nums.length; i++) {\n  int need = target - nums[i];\n  if (seen.containsKey(need)) return new int[]{seen.get(need), i};\n  seen.put(nums[i], i);\n}"
+          }
+        }
       ]
     }
   ]
 }
 ```
+
+## Practice Problems Rules (LeetCode / Codeforces)
+
+- Attach `practiceProblems` at the **branch level** (`branch.practiceProblems[]`) ONLY for branches that genuinely benefit from coding/SQL practice (e.g., syntax/logic, operators, strings, arrays, recursion, collections, SQL, JavaScript async/closures).
+- Leave `practiceProblems` empty (`[]`) for non-applicable branches (e.g., Swing GUI, deployment, pure conceptual ethics).
+- Include **2–5 FREE problems** per applicable branch (never LeetCode Premium), ordered easy to medium, with verified standard URLs (`https://leetcode.com/problems/<slug>/` or `https://codeforces.com/problemset/problem/<contest>/<index>`).
+- Every problem MUST include a complete `stuckGuide` (`hint`, `whyThisApproach`, `knowledgeApplied`, `codeHint`) so learners can unstick themselves without spending API tokens.
 
 ## Required Field Contract (Every Topic Slot)
 

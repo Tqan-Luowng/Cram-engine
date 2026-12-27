@@ -58,7 +58,8 @@
             "Node.js runtime vs framework"
           ]
         }
-      ]
+      ],
+      "practiceProblems": []
     },
     {
       "id": "nodejs-architecture-async",
@@ -121,6 +122,56 @@
             "Node.js REPL commands cheat sheet",
             "NPM vs NVM difference"
           ]
+        }
+      ],
+      "practiceProblems": [
+        {
+          "id": "lc-2723",
+          "platform": "leetcode",
+          "code": "LC 2723",
+          "title": "Add Two Promises",
+          "url": "https://leetcode.com/problems/add-two-promises/",
+          "difficulty": "Easy",
+          "focus": "Luyện async/await và chạy song song nhiều Promise bằng Promise.all",
+          "relatedTopic": "Callback, Promise & async/await",
+          "stuckGuide": {
+            "hint": "Dùng Promise.all([promise1, promise2]) để đợi cả 2 hoàn thành rồi cộng kết quả lại.",
+            "whyThisApproach": "Chờ song song bằng Promise.all() nhanh hơn chờ tuần tự từng await khi hai Promise độc lập nhau.",
+            "knowledgeApplied": "Áp dụng trực tiếp từ khóa async/await và Promise (trạng thái Fulfilled/Rejected) trong Session 7.",
+            "codeHint": "var addTwoPromises = async function(promise1, promise2) {\n  const [a, b] = await Promise.all([promise1, promise2]);\n  return a + b;\n};"
+          }
+        },
+        {
+          "id": "lc-2621",
+          "platform": "leetcode",
+          "code": "LC 2621",
+          "title": "Sleep",
+          "url": "https://leetcode.com/problems/sleep/",
+          "difficulty": "Easy",
+          "focus": "Bọc setTimeout (callback) thành Promise để hiểu sâu Event Loop & Timer phase",
+          "relatedTopic": "Event Queue, Thread Pool & 6 Pha của Event Loop",
+          "stuckGuide": {
+            "hint": "Trả về new Promise(resolve => setTimeout(resolve, millis)).",
+            "whyThisApproach": "setTimeout chạy theo callback trong pha Timer của Event Loop; bọc nó vào Promise giúp dùng được với async/await.",
+            "knowledgeApplied": "Kết nối giữa cơ chế Timer non-blocking của Event Loop và Promise ở Session 2 & 7.",
+            "codeHint": "async function sleep(millis) {\n  return new Promise((resolve) => setTimeout(resolve, millis));\n}"
+          }
+        },
+        {
+          "id": "lc-2637",
+          "platform": "leetcode",
+          "code": "LC 2637",
+          "title": "Promise Time Limit",
+          "url": "https://leetcode.com/problems/promise-time-limit/",
+          "difficulty": "Medium",
+          "focus": "Triển khai timeout cho lời gọi async (cực kỳ thực tế khi gọi AI API bên Session 10)",
+          "relatedTopic": "Callback, Promise & async/await",
+          "stuckGuide": {
+            "hint": "Dùng Promise.race() giữa kết quả gọi fn(...args) và một Promise tự reject sau t mili-giây.",
+            "whyThisApproach": "Promise nào settle trước sẽ quyết định kết quả — đúng kỹ thuật đặt timeout khi server gọi API bên ngoài.",
+            "knowledgeApplied": "Áp dụng Promise.race, reject trạng thái Rejected và timer trong Node.js.",
+            "codeHint": "var timeLimit = function(fn, t) {\n  return async function(...args) {\n    const timeout = new Promise((_, reject) =>\n      setTimeout(() => reject(\"Time Limit Exceeded\"), t)\n    );\n    return Promise.race([fn(...args), timeout]);\n  };\n};"
+          }
         }
       ]
     },
@@ -187,7 +238,8 @@
             "Node.js formidable vs multer file upload"
           ]
         }
-      ]
+      ],
+      "practiceProblems": []
     },
     {
       "id": "express-rest-mongodb",
@@ -236,7 +288,8 @@
             "Node.js Express MongoDB CRUD tutorial"
           ]
         }
-      ]
+      ],
+      "practiceProblems": []
     },
     {
       "id": "ai-integration-deploy",
@@ -285,7 +338,8 @@
             "Deploy Node.js MongoDB Atlas app on Render"
           ]
         }
-      ]
+      ],
+      "practiceProblems": []
     }
   ]
 }
