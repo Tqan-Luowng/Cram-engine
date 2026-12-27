@@ -2,832 +2,451 @@
   "schemaVersion": "1.0",
   "meta": {
     "deckId": "modern-server-side-development-with-nodejs-and-ai-trainer-cl",
-    "title": "Modern-Server-Side-Development-with-Nodejs-and-AI-Trainer-Classroom-Presentation",
+    "title": "Node.js & AI Server-Side (13 Sessions — Tóm tắt đầy đủ)",
     "createdAt": "2026-12-26",
-    "learnerProfile": "Người học muốn hiểu sâu bản chất tài liệu.",
+    "learnerProfile": "Tổng hợp đầy đủ 188 trang slide (Session 1–13) thành 10 cụm kiến thức sạch, kèm sửa lỗi slide gốc & mẹo tránh bẫy.",
     "recommendedMinutes": 60
   },
   "strategy": {
-    "summary": "Bộ đề Modern-Server-Side-Development-with-Nodejs-and-AI-Trainer-Classroom-Presentation tập trung sâu vào kiến trúc Node.js, lập trình bất đồng bộ, các module cốt lõi, Express.js và tích hợp dịch vụ AI. Với tỷ lệ câu hỏi bẫy cao (19/28), người học cần đặc biệt chú ý phân biệt các phương thức HTTP, cơ chế xử lý luồng sự kiện và các phương thức thao tác URL hoặc querystring.",
+    "summary": "Tài liệu 188 trang (Session 1–13) đã được nén gọn thành 10 cụm xoay quanh 5 xương sống: (1) Vòng đời Request/DNS, (2) Event Loop & Non-blocking, (3) Hệ thống Module, (4) Express MVC + REST/MongoDB, (5) AI Orchestration (AIaaS, AJV, Streaming). Đọc phần Cụm nén (Pha 3) trước để nắm toàn cảnh rồi mới vào Làm đề mù.",
     "timeAllocation": [
       {
         "phase": "triage",
-        "label": "Quét nhanh tổng quan đề",
+        "label": "Rà nhanh nhóm A",
         "minutes": 5
       },
       {
         "phase": "compress",
-        "label": "Ôn tập cốt lõi Module và Express",
-        "minutes": 15
+        "label": "Đọc 10 Cụm tóm tắt (S1–S13)",
+        "minutes": 20
       },
       {
         "phase": "drill",
-        "label": "Luyện tập xử lý câu hỏi bẫy Async và AI",
+        "label": "Làm đề mù B + C + TRAP",
         "minutes": 20
       },
       {
         "phase": "deathlist",
-        "label": "Xử lý vùng kiến trúc HTTP và Database",
-        "minutes": 12
+        "label": "Xử tử câu sai",
+        "minutes": 10
       },
       {
         "phase": "lastlook",
-        "label": "Rà soát lại các điểm mù",
-        "minutes": 8
+        "label": "Chốt hạ 5 phút cuối",
+        "minutes": 5
       }
     ],
     "eliminationRules": [
       {
         "id": "R1",
-        "title": "Loại trừ phương thức GET sai mục đích",
-        "spot": "Câu hỏi về GET vs. POST",
-        "action": "Loại ngay các đáp án nói GET dùng để truyền dữ liệu nhạy cảm hoặc ghi dữ liệu lớn vào body."
+        "title": "Phân biệt NPM vs NVM",
+        "spot": "Nhầm công cụ cài package với công cụ đổi phiên bản Node",
+        "action": "NPM = quản lý package JS | NVM = quản lý nhiều phiên bản Node.js"
       },
       {
         "id": "R2",
-        "title": "Nhận diện sai về Event Loop",
-        "spot": "Câu hỏi về Event Loop và bất đồng bộ",
-        "action": "Loại các đáp án cho rằng Node.js thực thi các tác vụ nặng theo cách đồng bộ chặn luồng chính."
+        "title": "Bẫy slide gốc lỗi đánh máy",
+        "spot": "npm install init hoặc Reddit (với ioredis)",
+        "action": "Thực tế: npm init và Redis (driver ioredis)"
       },
       {
         "id": "R3",
-        "title": "Nhầm lẫn giữa các module built-in",
-        "spot": "Câu hỏi về querystring và url",
-        "action": "Loại các đáp án gán sai phương thức parse/decode hoặc dùng sai cú pháp trích xuất thành phần URL."
+        "title": "GET vs POST & bảo mật",
+        "spot": "Câu hỏi khẳng định POST tự động bảo mật tuyệt đối",
+        "action": "GET gửi trên URL (cache được), POST gửi trong body; thực tế cả hai đều cần HTTPS"
       },
       {
         "id": "R4",
-        "title": "Sai lầm về kết nối AIaaS",
-        "spot": "Câu hỏi tích hợp AI trong Node.js",
-        "action": "Loại các phương án bỏ qua bước xác thực API Key hoặc không dùng biến môi trường .env để bảo mật."
+        "title": "Thứ tự Express & 6 pha Event Loop",
+        "spot": "Đảo vị trí Middleware/Router hoặc các pha Event Loop",
+        "action": "Express: Server → Router → Middleware → Handler → View | Loop: Timer → Pending → Idle → Poll → Check → Close"
+      },
+      {
+        "id": "R5",
+        "title": "An toàn output AI (Session 10)",
+        "spot": "Dùng thẳng JSON từ LLM không qua kiểm tra",
+        "action": "Luôn bọc try-catch + validate schema bằng AJV + sanitize input + rate limit"
       }
     ]
   },
   "clusters": [
     {
-      "id": "cl_1",
-      "category": "Tổng quan",
-      "priority": "medium",
-      "title": "Tổng quan",
-      "mentalModel": "Tai lieu gioi thieu tong quan ve phat trien phia may chu (server-side) su dung Node.js va cac ky thuat AI. Noi dung bao gom kien truc client-server, vai tro va tam quan trong cua lap trinh server-side, kien truc web server, cung nhu cac dac diem va qua trinh cai dat cua Node.js.",
-      "keywordMap": [
-        {
-          "cue": "Server-side programming",
-          "target": "Programs running on the server to handle user instructions from the client"
-        },
-        {
-          "cue": "Node.js",
-          "target": "A modern server-side technology/programming language used for development"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "Static Websites",
-          "conceptB": "Dynamic Websites",
-          "distinction": "Static websites serve fixed content directly to users, whereas dynamic websites generate content in real-time based on user inputs, database interactions, and business logic."
-        }
-      ],
-      "questionIds": [
-        "1"
-      ]
-    },
-    {
-      "id": "cl_2",
-      "category": "Components and Functions of a Web Server",
+      "id": "s1_client_server",
+      "category": "Session 1 — Server-side & Web Server",
       "priority": "high",
-      "title": "Components and Functions of a Web Server",
-      "mentalModel": "A Web server processes client requests received via browsers and returns the requested pages by utilizing its hardware and software components. Its primary functions include storing, delivering, maintaining, and managing website content and access. Additionally, web servers operate through different architectures such as concurrent and single-process event-driven approaches depending on traffic.",
+      "title": "Session 1: Client-Server, DNS & Tổng quan Node.js (Trang 1–15)",
+      "mentalModel": "Client gửi tên miền tới DNS Server để lấy IP → gửi Request tới Web Server → Web Server lấy dữ liệu từ Storage và trả Response. Node.js là runtime JavaScript mã nguồn mở chạy trên V8 (dùng JIT compiler) để xử lý server-side.",
       "keywordMap": [
         {
-          "cue": "Hardware",
-          "target": "Connects the Web server to the network and enables data exchange"
+          "cue": "Thành phần Client-Server",
+          "target": "Client, Server và Network (gửi Request / nhận Response)"
         },
         {
-          "cue": "Software",
-          "target": "Processes client requests and responds with required information"
+          "cue": "Web Server gồm 2 thành phần",
+          "target": "Hardware (kết nối mạng) & Software (xử lý request/response)"
+        },
+        {
+          "cue": "6 bước hoạt động Web Server",
+          "target": "Client → DNS phân giải tên miền → nhận IP → gửi Web Server → đọc Storage → trả trang web"
+        },
+        {
+          "cue": "2 kiến trúc Web Server (theo slide)",
+          "target": "Concurrent (1 thread/request) & Single-Process-Event-Driven (1 thread, non-blocking)"
+        },
+        {
+          "cue": "Node.js chạy nhanh nhờ",
+          "target": "Google Chrome V8 engine + Just-in-Time (JIT) compiler"
+        },
+        {
+          "cue": "Lệnh kiểm tra cài Node.js",
+          "target": "node -v (sau khi cài file .msi từ nodejs.org)"
         }
       ],
       "confusablePairs": [
         {
-          "conceptA": "Concurrent Approach",
-          "conceptB": "Single-Process-Event-Driven Approach",
-          "distinction": "Concurrent approach creates a thread for each request and suits heavy traffic, whereas single-process event-driven approach creates a single thread for all requests in a non-blocking manner and suits low traffic."
+          "conceptA": "Static Website",
+          "conceptB": "Dynamic Website",
+          "distinction": "Static trả nội dung cố định; Dynamic xử lý DB, auth, email, thanh toán & gợi ý sản phẩm (slide trang 4 xếp nhầm thanh toán/gợi ý gần Static)."
+        },
+        {
+          "conceptA": "Concurrent (slide)",
+          "conceptB": "Event-Driven (thực tế)",
+          "distinction": "Slide ghi Event-Driven hợp traffic thấp, nhưng thực tế Node.js event-driven mạnh nhất ở tải I/O đồng thời cao."
         }
       ],
       "questionIds": [
+        "1",
         "2"
       ]
     },
     {
-      "id": "cl_4",
-      "category": "Objectives",
-      "priority": "medium",
-      "title": "Objectives",
-      "mentalModel": "Trang tài liệu này trình bày các mục tiêu học tập về Node.js, bao gồm kiến trúc, lợi ích, hạn chế, các ứng dụng dạng console, cấu trúc lập trình, cũng như so sánh giữa NPM và NVM. Ngoài ra, tài liệu còn giới thiệu về luồng công việc (workflow) của Node.js với event loop và cơ chế xử lý yêu cầu đồng thời.",
-      "keywordMap": [
-        {
-          "cue": "NPM",
-          "target": "Node Package Manager"
-        },
-        {
-          "cue": "NVM",
-          "target": "Node Version Manager"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "NPM",
-          "conceptB": "NVM",
-          "distinction": "NPM là trình quản lý gói (package manager) cho các thư viện Node.js, trong khi NVM là trình quản lý phiên bản (version manager) cho phép cài đặt và chuyển đổi giữa các phiên bản Node.js khác nhau."
-        }
-      ],
-      "questionIds": [
-        "3"
-      ]
-    },
-    {
-      "id": "cl_5",
-      "category": "Overview of REPL",
+      "id": "s2_nodejs_eventloop",
+      "category": "Session 2 — Node.js Essentials",
       "priority": "high",
-      "title": "Overview of REPL",
-      "mentalModel": "Tài liệu giới thiệu về ứng dụng console trong Node.js, trong đó tập trung vào môi trường REPL (Read, Evaluate, Print, Loop) cho phép thực thi các đoạn mã nhỏ trực tiếp mà không cần tạo file .js. Ngoài ra, tài liệu cũng đề cập đến các lệnh REPL phổ biến và các cấu trúc lập trình cơ bản trong Node.js như kiểu dữ liệu, hàm và mảng.",
+      "title": "Session 2: Kiến trúc Node.js, REPL, NPM vs NVM & Global Objects (Trang 16–31)",
+      "mentalModel": "Request đi vào Event Queue → Event Loop phân loại: tác vụ non-blocking xử lý ngay, tác vụ blocking đẩy sang Thread Pool để làm việc với file/DB/mạng rồi trả kết quả qua Event Loop về Client.",
       "keywordMap": [
         {
-          "cue": "console.log()",
-          "target": "Display custom messages on the terminal"
+          "cue": "REPL viết tắt của",
+          "target": "Read – Evaluate – Print – Loop (chạy snippet JS không cần tạo file .js)"
         },
         {
-          "cue": "REPL",
-          "target": "Execute small code snippets directly without creating .js files"
+          "cue": "Thoát REPL",
+          "target": "Ctrl + C hai lần hoặc Ctrl + D (xem trợ giúp: .help, lưu: .save, nạp: .load)"
         },
         {
-          "cue": ".help",
-          "target": "List all the REPL commands"
+          "cue": "4 Global Objects trong slide",
+          "target": "console, process, buffer, timer"
+        },
+        {
+          "cue": "Kiểu dữ liệu Node.js",
+          "target": "Number, String, Boolean, Undefined, Null, Object"
+        },
+        {
+          "cue": "Console-based app",
+          "target": "Chạy trên terminal/command prompt, không có GUI, in bằng console.log()"
         }
       ],
       "confusablePairs": [
         {
-          "conceptA": "Ctrl + c",
-          "conceptB": "Ctrl + c twice / Ctrl + d",
-          "distinction": "Nấn Ctrl + c một lần dùng để hủy lệnh hiện tại, trong khi nhấn Ctrl + c hai lần hoặc Ctrl + d dùng để thoát khỏi REPL."
-        },
-        {
-          "conceptA": ".break",
-          "conceptB": ".clear",
-          "distinction": "Cả hai lệnh đều dùng để thoát khỏi ngữ cảnh biểu thức nhiều dòng hoặc hủy bỏ lệnh đang nhập, thường được dùng thay thế cho nhau."
+          "conceptA": "NPM (Node Package Manager)",
+          "conceptB": "NVM (Node Version Manager)",
+          "distinction": "NPM cài/cập nhật/gỡ package JS từ npm registry; NVM cài và chuyển đổi nhiều phiên bản Node.js trên máy."
         }
       ],
       "questionIds": [
+        "3",
         "4"
       ]
     },
     {
-      "id": "cl_7",
-      "category": "Types of Modules in Node.js",
-      "priority": "high",
-      "title": "Types of Modules in Node.js",
-      "mentalModel": "Node.js modules are reusable blocks of code divided into core, local, and third-party modules. Modules can be imported into applications using the require function and applied with various built-in methods, such as file system operations. Additionally, packages act as containers to collect associated modules together as a single unit.",
-      "keywordMap": [
-        {
-          "cue": "Core Modules",
-          "target": "Installed along with the Node.js installation"
-        },
-        {
-          "cue": "Local Modules",
-          "target": "Created locally within the application and distributed via NPM"
-        },
-        {
-          "cue": "require",
-          "target": "Used to import modules and packages into the application"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "Local Modules",
-          "conceptB": "Third Party Modules",
-          "distinction": "Local modules are created locally within a Node.js application, whereas third-party modules are created by external parties, made available online, and installed via NPM."
-        },
-        {
-          "conceptA": "Modules",
-          "conceptB": "Packages",
-          "distinction": "A module is a reusable block of code with functions wrapped together, while a package is a container that collects all associated modules together as a single unit."
-        }
-      ],
-      "questionIds": [
-        "5"
-      ]
-    },
-    {
-      "id": "cl_8",
-      "category": "Web Frameworks",
-      "priority": "high",
-      "title": "Web Frameworks",
-      "mentalModel": "This section covers web frameworks in Node.js, detailing their definition, common frameworks like Express.js, and architectural models such as MVC and REST API. Additionally, it introduces Node.js utility modules including DNS, Path, OS, Net, and Domain for various system-level operations.",
-      "keywordMap": [
-        {
-          "cue": "repetitive code",
-          "target": "Web Frameworks"
-        },
-        {
-          "cue": "HTTP methods",
-          "target": "REST API"
-        },
-        {
-          "cue": "operating systems",
-          "target": "OS Module"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "MVC",
-          "conceptB": "Full Stack MVC",
-          "distinction": "MVC splits code logic into Model, View, and Controller to handle requests, whereas Full Stack MVC provides specialized libraries and tools for managing both front-end and back-end applications."
-        }
-      ],
-      "questionIds": [
-        "6"
-      ]
-    },
-    {
-      "id": "cl_9",
-      "category": "Summary",
-      "priority": "high",
-      "title": "Summary",
-      "mentalModel": "Tài liệu tóm tắt các khái niệm nền tảng về module trong Node.js, bao gồm module cốt lõi (core modules), module tự tạo và module bên thứ ba. Nội dung cũng giới thiệu về các gói (packages), framework, và các module xây dựng sẵn quan trọng như http để phát triển ứng dụng phía server.",
-      "keywordMap": [
-        {
-          "cue": "Core modules",
-          "target": "Built-in modules đi kèm với quá trình cài đặt Node.js"
-        },
-        {
-          "cue": "http module",
-          "target": "Sử dụng để tạo HTTP servers và thực hiện các HTTP requests"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "Modules",
-          "conceptB": "Packages",
-          "distinction": "Modules là tập hợp các hàm có thể sử dụng ngay, trong khi Packages là tập hợp của một hoặc nhiều module được cài đặt qua NPM."
-        }
-      ],
-      "questionIds": [
-        "10"
-      ]
-    },
-    {
-      "id": "cl_10",
-      "category": "Creating a Simple HTTP Server",
-      "priority": "high",
-      "title": "Creating a Simple HTTP Server",
-      "mentalModel": "Tài liệu trình bày các phương thức của http.ClientRequest và http.ServerResponse, các bước tạo một máy chủ HTTP đơn giản, tạo phản hồi HTML, thực hiện yêu cầu HTTP Client dùng phương thức GET, cũng như cách sử dụng module url để phân tích cú pháp URL.",
-      "keywordMap": [
-        {
-          "cue": "response.writeHead",
-          "target": "Thiet lập statusCode, statusMessage và headers cho phản hồi HTTP"
-        },
-        {
-          "cue": "url.parse()",
-          "target": "Phân tích chuỗi URL thành một đối tượng chứa các thành phần của URL"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "http.ClientRequest",
-          "conceptB": "http.ServerResponse",
-          "distinction": "ClientRequest đại diện cho yêu cầu được tạo từ client, trong khi ServerResponse dùng để gửi phản hồi từ server về cho client."
-        }
-      ],
-      "questionIds": [
-        "7"
-      ]
-    },
-    {
-      "id": "cl_11",
-      "category": "Building the URL",
-      "priority": "high",
-      "title": "Building the URL",
-      "mentalModel": "Tài liệu hướng dẫn xây dựng và trích xuất thành phần URL bằng Node.js thông qua phương thức url.format(), đồng thời giới thiệu module events cùng lớp EventEmitter để lập trình hướng sự kiện. Các phương thức quan trọng của events module bao gồm on, once, removeListener, setMaxListeners và emit dùng cho việc quản lý và phát sự kiện.",
-      "keywordMap": [
-        {
-          "cue": "url.format()",
-          "target": "Creates a URL string from a URL object or components"
-        },
-        {
-          "cue": "EventEmitter",
-          "target": "Core class in events module for event-driven programming"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "on()",
-          "conceptB": "once()",
-          "distinction": "Phương thức on() lắng nghe sự kiện liên tục mỗi khi nó xảy ra, trong khi once() chỉ lắng nghe sự kiện đó đúng một lần duy nhất rồi tự động gỡ bỏ."
-        }
-      ],
-      "questionIds": [
-        "8"
-      ]
-    },
-    {
-      "id": "cl_12",
-      "category": "Objectives",
+      "id": "s3_5_modules_packages",
+      "category": "Session 3 & 5 — Modules & Packages",
       "priority": "medium",
-      "title": "Objectives",
-      "mentalModel": "This section outlines the objectives and core concepts for Node.js session 5, focusing on built-in and local modules. Key topics include the purpose and usage of the querystring module, sending emails, uploading files, and working with local modules.",
+      "title": "Session 3 & 5: Core/Local/Third-Party Modules, fs, querystring, nodemailer & formidable",
+      "mentalModel": "Module là tập hàm đóng gói để tái sử dụng qua require() và module.exports. Package là nơi gom một hoặc nhiều module để cài/chia sẻ bằng npm.",
       "keywordMap": [
         {
-          "cue": "parse",
-          "target": "URL query string to object"
+          "cue": "3 loại module Node.js",
+          "target": "Core/Built-in (có sẵn), Local (tự viết), Third-party (cài qua npm)"
         },
         {
-          "cue": "stringify",
-          "target": "Object to URL query string"
+          "cue": "Phương thức module fs",
+          "target": "open, writeFile, appendFile, readFile, unlink / rmdir"
+        },
+        {
+          "cue": "Lệnh npm cơ bản",
+          "target": "npm install <pkg>, npm install -g <pkg>, npm update <pkg>, npm uninstall <pkg>"
+        },
+        {
+          "cue": "Module os & path",
+          "target": "os.type / platform / totalmem · path.join / parse / dirname / extname"
+        },
+        {
+          "cue": "Module querystring",
+          "target": "parse (decode), stringify (encode), escape(str), unescape(str)"
+        },
+        {
+          "cue": "Gửi email & Upload file",
+          "target": "nodemailer (email) · formidable (upload file vì Node không có module built-in)"
         }
       ],
       "confusablePairs": [
         {
-          "conceptA": "parse",
-          "conceptB": "stringify",
-          "distinction": "parse converts a query string into an object, whereas stringify converts an object into a URL query string."
+          "conceptA": "module.exports",
+          "conceptB": "require()",
+          "distinction": "module.exports dùng để xuất hàm/đối tượng ra ngoài file .js; require() dùng để nạp module vào file khác."
         }
       ],
       "questionIds": [
-        "9"
-      ]
-    },
-    {
-      "id": "cl_13",
-      "category": "querystring.decode Method",
-      "priority": "high",
-      "title": "querystring.decode Method",
-      "mentalModel": "Phần tài liệu đề cập đến phương thức querystring.decode như một bí danh của querystring.parse, dùng để xử lý đầu vào thành đối tượng JavaScript. Ngoài ra, tài liệu còn giới thiệu querystring.encode là bí danh của querystring.stringify, cùng với các module nodemailer và formidable dùng để gửi email và tải lên tệp trong ứng dụng Node.js.",
-      "keywordMap": [
-        {
-          "cue": "querystring.decode",
-          "target": "alias for querystring.parse"
-        },
-        {
-          "cue": "querystring.encode",
-          "target": "alias for querystring.stringify"
-        },
-        {
-          "cue": "nodemailer",
-          "target": "third-party library for emails in Node.js"
-        },
-        {
-          "cue": "formidable",
-          "target": "third-party module for uploading files"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "querystring.decode",
-          "conceptB": "querystring.encode",
-          "distinction": "decode là bí danh của parse (chuyển chuỗi thành object), còn encode là bí danh của stringify (chuyển object thành chuỗi)."
-        }
-      ],
-      "questionIds": [
-        "11"
-      ]
-    },
-    {
-      "id": "cl_14",
-      "category": "Summary",
-      "priority": "high",
-      "title": "Summary",
-      "mentalModel": "The section summarizes key Node.js concepts including the querystring module for URL manipulation, third-party libraries like nodemailer for emails and formidable for file uploads, and local modules for code reusability using module.exports. It also introduces the fundamentals of server-side development with the Express.js framework.",
-      "keywordMap": [
-        {
-          "cue": "nodemailer",
-          "target": "email-related tasks"
-        },
-        {
-          "cue": "formidable",
-          "target": "file uploads"
-        },
-        {
-          "cue": "module.exports",
-          "target": "exporting local modules"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "parse and stringify",
-          "conceptB": "decode and encode",
-          "distinction": "They are core interchangeable methods within the querystring module used for converting between query strings and objects."
-        }
-      ],
-      "questionIds": [
+        "5",
+        "6",
+        "9",
+        "10",
+        "11",
         "12"
       ]
     },
     {
-      "id": "cl_15",
-      "category": "What is Express.js?",
-      "priority": "high",
-      "title": "What is Express.js? > for:",
-      "mentalModel": "Express.js is a minimalist Node.js framework used for server-side programming, web and mobile applications, and API development. It utilizes an architecture involving View, Controller, and Model layers alongside middleware, routers, and handler functions. Key components include request and response objects with specific properties for handling client interactions and installation via npm.",
+      "id": "s4_builtin_modules",
+      "category": "Session 4 — Built-in Modules",
+      "priority": "medium",
+      "title": "Session 4: Built-in Modules — http, url & events (Trang 47–63)",
+      "mentalModel": "http giúp tạo server và gửi request; url phân tích/ghép chuỗi địa chỉ; events dùng EventEmitter để phát (emit) và lắng nghe (on/once) sự kiện bất đồng bộ.",
       "keywordMap": [
         {
-          "cue": "server-side programming",
-          "target": "Node.js runtime environment"
+          "cue": "3 class của module http",
+          "target": "http.Server, http.ClientRequest, http.ServerResponse"
         },
         {
-          "cue": "npm install express",
-          "target": "Installing Express.js framework"
+          "cue": "Hàm chính http.Server",
+          "target": "createServer(), server.listen(), server.close()"
+        },
+        {
+          "cue": "Hàm chính ServerResponse",
+          "target": "writeHead(statusCode, headers), write(), end()"
+        },
+        {
+          "cue": "Module url (cũ trong slide)",
+          "target": "url.parse() tách URL thành object · url.format() ghép object thành URL"
+        },
+        {
+          "cue": "EventEmitter methods",
+          "target": "on, once, removeListener, setMaxListeners(n), emit(event, ...args)"
         }
       ],
       "confusablePairs": [
         {
-          "conceptA": "request object",
-          "conceptB": "response object",
-          "distinction": "The request object handles incoming data and requests from the client, while the response object generates and sends data back to the client."
+          "conceptA": "emitter.on()",
+          "conceptB": "emitter.once()",
+          "distinction": "on() lắng nghe mọi lần sự kiện phát ra; once() chỉ chạy đúng 1 lần rồi tự gỡ listener."
         }
       ],
       "questionIds": [
-        "17"
+        "7",
+        "8"
       ]
     },
     {
-      "id": "cl_16",
-      "category": "GET vs. POST Methods",
+      "id": "s6_express_mvc",
+      "category": "Session 6 — Express.js",
       "priority": "high",
-      "title": "GET vs. POST Methods",
-      "mentalModel": "Tài liệu so sánh hai phương thức HTTP chính là GET và POST, đồng thời giới thiệu các phương thức xử lý yêu cầu tương ứng trong ứng dụng web. GET truyền dữ liệu qua URL, hỗ trợ cache, chỉ dùng ký tự ASCII nhưng kém bảo mật hơn. Ngược lại, POST đặt dữ liệu trong request body, hỗ trợ lượng lớn dữ liệu mọi định dạng, không lưu history/cache và bảo mật tốt hơn.",
+      "title": "Session 6: Express.js Framework, MVC, Middleware & GET vs POST (Trang 80–96)",
+      "mentalModel": "Express xử lý request theo chuỗi cố định: Server instance → Router → Middleware → Handler Functions → Templating / Static file serving. Quên gọi next() trong middleware sẽ làm request bị treo.",
       "keywordMap": [
         {
-          "cue": "Appends the data to the URL",
-          "target": "GET Method"
+          "cue": "3 lớp kiến trúc MVC",
+          "target": "View (UI/HTML) · Controller (cầu nối/service) · Model (dữ liệu & business logic)"
         },
         {
-          "cue": "Encloses the data in the request body",
-          "target": "POST Method"
+          "cue": "Thuộc tính request (req)",
+          "target": "body, headers, ip, method, params, query, url"
         },
         {
-          "cue": "Can be bookmarked",
-          "target": "GET Method"
+          "cue": "Phương thức response (res)",
+          "target": "send, json, render, redirect, download, status, set"
+        },
+        {
+          "cue": "Khởi tạo Express project",
+          "target": "npm init (slide ghi nhầm npm install init) → npm install express → npm ls express"
         }
       ],
       "confusablePairs": [
         {
           "conceptA": "GET Method",
           "conceptB": "POST Method",
-          "distinction": "GET appends data to the URL, supports caching, ASCII only, and offers low security; while POST encloses data in the request body, supports all data types, cannot be cached, and offers high security."
+          "distinction": "GET gửi dữ liệu nhỏ trên URL, cache & bookmark được; POST gửi dữ liệu lớn trong body, không cache. Thực tế CẢ HAI đều cần HTTPS mới bảo mật."
         }
       ],
       "questionIds": [
-        "13"
+        "13",
+        "14",
+        "17"
       ]
     },
     {
-      "id": "cl_17",
-      "category": "Summary [1-2]",
+      "id": "s7_async_eventloop",
+      "category": "Session 7 — Async & Event Loop",
       "priority": "high",
-      "title": "Summary [1-2]",
-      "mentalModel": "The section summarizes the core features and architecture of Express.js, a minimalist server-side framework for Node.js. It details the MVC architecture components (view, controller, model), the request processing pipeline, and the usage of request and response objects alongside routing functions like app.get and app.post.",
+      "title": "Session 7: Asynchronous vs Synchronous, Promise, async/await & 6 Pha Event Loop (Trang 97–111)",
+      "mentalModel": "Node.js mạnh ở tác vụ I/O nhờ lập trình bất đồng bộ (non-blocking). 3 bậc phát triển: Callback → Promise (Pending/Fulfilled/Rejected) → async/await.",
       "keywordMap": [
         {
-          "cue": "app.get",
-          "target": "Define handlers for GET requests"
+          "cue": "3 trạng thái của Promise",
+          "target": "Pending → Fulfilled hoặc Rejected"
         },
         {
-          "cue": "app.post",
-          "target": "Define handlers for POST requests"
+          "cue": "Từ khóa async / await",
+          "target": "async luôn trả Promise; await chỉ dùng được bên trong hàm async"
+        },
+        {
+          "cue": "6 pha Event Loop (đúng thứ tự)",
+          "target": "Timer → Pending callbacks → Idle, ignore → Poll → Check → Close callbacks"
         }
       ],
       "confusablePairs": [
         {
-          "conceptA": "Request object",
-          "conceptB": "Response object",
-          "distinction": "The request object handles incoming data and details from the client such as URL and headers, while the response object is responsible for generating and sending data back to the client."
-        },
-        {
-          "conceptA": "View component",
-          "conceptB": "Model component",
-          "distinction": "The view component generates HTML content for the client, whereas the model component handles underlying data and business logic."
+          "conceptA": "Asynchronous (Non-blocking)",
+          "conceptB": "Synchronous (Blocking)",
+          "distinction": "Async xử lý song song các thao tác I/O/mạng giữ app mượt; Sync chạy tuần tự, phù hợp tác vụ CPU ngắn gọn."
         }
       ],
       "questionIds": [
-        "14"
-      ]
-    },
-    {
-      "id": "cl_18",
-      "category": "Objectives",
-      "priority": "medium",
-      "title": "Objectives",
-      "mentalModel": "# Server-side\n\n# Development with\n\n# Node.js\n\n# Session:\n\n# 7\n\n# Asynchronous\n\n# and\n\n# Synchronous\n\n# Programming\n\n# Modern Server-Side\n\n# Development with Node.js\n\n# and AI Techniques\n\n---\n\n© Aptech Limited\n\n# Objectiv",
-      "keywordMap": [],
-      "confusablePairs": [],
-      "questionIds": [
-        "15"
-      ]
-    },
-    {
-      "id": "cl_19",
-      "category": "Using the callback Function",
-      "priority": "high",
-      "title": "Using the callback Function",
-      "mentalModel": "The document introduces asynchronous programming concepts in Node.js, highlighting the use of callback functions to handle operations without blocking execution. It also briefly covers Promise states, async and await keywords, synchronous programming pitfalls, and the Event Loop in Node.js.",
-      "keywordMap": [
-        {
-          "cue": "callback function",
-          "target": "passed as an argument and called when the outer function completes"
-        },
-        {
-          "cue": "event loop",
-          "target": "manages asynchronous and non-blocking operations continuously"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "async",
-          "conceptB": "await",
-          "distinction": "async labels a function as asynchronous and enables it to return a Promise, whereas await pauses execution within an async function until a Promise is fulfilled or rejected."
-        }
-      ],
-      "questionIds": [
-        "16"
-      ]
-    },
-    {
-      "id": "cl_20",
-      "category": "Summary [1-2]",
-      "priority": "medium",
-      "title": "Summary [1-2]",
-      "mentalModel": "# Phases of the Event Loop\n13\nTimer\nPending callbacks\nIdle, ignore\nClose callbacks\nCheck\nPoll\nLoop\nPhases\n\n---\n\n© Aptech Limited\n\n# Summary [1-2]\n14\n\nIn an asynchronous programming model, tasks are executed simultaneous",
-      "keywordMap": [],
-      "confusablePairs": [],
-      "questionIds": [
+        "15",
+        "16",
         "19"
       ]
     },
     {
-      "id": "cl_21",
-      "category": "Overview",
+      "id": "s8_rest_http_api",
+      "category": "Session 8 — RESTful & HTTP APIs",
       "priority": "medium",
-      "title": "Overview",
-      "mentalModel": "# Overview\n3\nApp2\nAPI\nApp1\n1\n2\n4\n3\n5\n6\nUser\nCard\n![image](asset:pdf_p114_img1.png)\n![image](asset:pdf_p114_img2.png)\n![image](asset:pdf_p114_img3.png)\n![image](asset:pdf_p114_img4.png)\n![image](asset:pdf_p114_img5.png)\n!",
-      "keywordMap": [],
-      "confusablePairs": [],
-      "questionIds": [
-        "18"
-      ]
-    },
-    {
-      "id": "cl_22",
-      "category": "9",
-      "priority": "high",
-      "title": "9",
-      "mentalModel": "This section outlines the steps to create a simple HTTP and RESTful API using Node.js and Express.js, including schema and validator setup. It also summarizes key API concepts, types of APIs, and introduces the session objectives for integrating Node.js with MongoDB to perform CRUD operations.",
+      "title": "Session 8: HTTP APIs vs RESTful APIs (Trang 112–122)",
+      "mentalModel": "RESTful API là tập con của HTTP API tuân theo các ràng buộc kiến trúc REST: stateless, resource-centric, uniform interface, versioning và HATEOAS.",
       "keywordMap": [
         {
-          "cue": "Node.js and Express.js",
-          "target": "Server-side development and building APIs"
+          "cue": "4 loại API trong Node.js",
+          "target": "Core APIs, Third-Party APIs, Custom APIs, RESTful APIs"
         },
         {
-          "cue": "CRUD operations",
-          "target": "Database interaction with MongoDB using Node.js"
-        }
-      ],
-      "confusablePairs": [
+          "cue": "7 đặc tính HTTP API",
+          "target": "Client-server, Layered, Caching, Uniform interface, Standard media types, Resource-centric, Stateless"
+        },
         {
-          "conceptA": "HTTP API",
-          "conceptB": "RESTful API",
-          "distinction": "An HTTP API uses the HTTP protocol for communication, whereas a RESTful API is a specific type of HTTP API that strictly follows the architectural constraints and principles of REST."
+          "cue": "Tiêu chí phân biệt REST vs HTTP API",
+          "target": "Architectural styles, URL patterns, Standardization, Granularity, Versioning, HATEOAS"
+        },
+        {
+          "cue": "HATEOAS viết tắt của",
+          "target": "Hypermedia As The Engine Of Application State"
         }
       ],
+      "confusablePairs": [],
       "questionIds": [
+        "18",
         "20"
       ]
     },
     {
-      "id": "cl_23",
-      "category": "Introduction to Database Connectivity",
-      "priority": "high",
-      "title": "Introduction to Database Connectivity",
-      "mentalModel": "Tài liệu giới thiệu về kết nối cơ sở dữ liệu sử dụng Node.js, bao gồm cả cơ sở dữ liệu quan hệ và phi quan hệ như MongoDB. Nó hướng dẫn cách thiết lập môi trường, thực hiện các thao tác CRUD, xây dựng Web API bằng Express.js, và sử dụng công cụ cURL để kiểm thử các điểm cuối API.",
+      "id": "s9_mongodb_crud",
+      "category": "Session 9 — MongoDB & CRUD",
+      "priority": "medium",
+      "title": "Session 9: Database Drivers, MongoDB & CRUD APIs (Trang 123–131)",
+      "mentalModel": "Express dùng app.use(express.json()) để đọc JSON từ req.body, kết nối MongoDB qua driver mongodb và map CRUD trực tiếp sang POST/GET/PUT/DELETE.",
       "keywordMap": [
         {
-          "cue": "Express.js",
-          "target": "Node.js Web framework for creating Web applications and APIs"
+          "cue": "SQL Drivers",
+          "target": "MySQL (mysql, mysql2) · PostgreSQL (pg) · SQLite (sqlite3) · MS SQL Server (mssql)"
         },
         {
-          "cue": "cURL",
-          "target": "Command-line tool for transferring data over network protocols like HTTP"
-        }
-      ],
-      "confusablePairs": [
+          "cue": "NoSQL Drivers",
+          "target": "MongoDB (mongodb) · Redis (ioredis — slide ghi nhầm Reddit) · Couchbase · Cassandra"
+        },
         {
-          "conceptA": "Relational Databases",
-          "conceptB": "Non-Relational Databases",
-          "distinction": "Relational databases use drivers like mysql or pg, while non-relational databases like MongoDB use drivers such as mongodb."
+          "cue": "Map CRUD sang Express",
+          "target": "CREATE=app.post() · READ=app.get() · UPDATE=app.put() · DELETE=app.delete()"
         }
       ],
+      "confusablePairs": [],
       "questionIds": [
         "21"
       ]
     },
     {
-      "id": "cl_24",
-      "category": "Objectives",
+      "id": "s10_ai_orchestration",
+      "category": "Session 10 — AI Integration",
       "priority": "high",
-      "title": "Objectives",
-      "mentalModel": "This document outlines the objectives and core topics for integrating artificial intelligence into Node.js server-side development. It covers AIaaS providers, API and SDK connections, prompt engineering best practices, lightweight machine learning libraries, and ethical considerations. Furthermore, it highlights the role of AI in modern web backends and Node.js as an orchestration layer.",
+      "title": "Session 10: Tích hợp AI (AIaaS, Streaming, Prompt, AJV, ML Libs & Ethics) (Trang 132–149)",
+      "mentalModel": "Node.js đóng vai trò tầng điều phối (Orchestration Layer): nhận & sanitize input → tạo prompt có cấu trúc → gọi AIaaS (REST/SDK) hoặc ML nhẹ cục bộ → try-catch + validate JSON schema (AJV) → trả response an toàn.",
       "keywordMap": [
         {
-          "cue": "Node.js",
-          "target": "Orchestration Layer for AI Models"
+          "cue": "3 loại AI Business Logic",
+          "target": "Predictive logic · Generative workflows · Reasoning-based systems"
         },
         {
-          "cue": "AIaaS",
-          "target": "Artificial Intelligence as a Service"
+          "cue": "Streaming AI responses",
+          "target": "Server-Sent Events (SSE), WebSocket, Backpressure Management"
+        },
+        {
+          "cue": "5 tiêu chí Prompt tốt",
+          "target": "Clear, Context-aware, Structured, Constrained, Guarded"
+        },
+        {
+          "cue": "Validate JSON output AI",
+          "target": "Dùng try-catch + AJV (Another JSON Validator)"
+        },
+        {
+          "cue": "3 thư viện AI/ML nhẹ trong Node",
+          "target": "TensorFlow.js (deep learning/NLP), Brain.js (neural net cơ bản), ML.js (Linear Regression, K-means)"
+        },
+        {
+          "cue": "3 bước kết nối AIaaS",
+          "target": "(1) Tạo API key → (2) Lưu trong .env → (3) Gọi qua REST API hoặc SDK"
         }
       ],
       "confusablePairs": [
         {
-          "conceptA": "Cloud ML APIs",
-          "conceptB": "Self-hosted AI libraries",
-          "distinction": "Cloud ML APIs are external services accessed via network requests, whereas self-hosted AI libraries like TensorFlow.js run locally within the application environment."
+          "conceptA": "REST API Approach (AIaaS)",
+          "conceptB": "Provider SDK Approach",
+          "distinction": "REST chạy mọi nhà cung cấp nhưng tự viết streaming/error; SDK có sẵn streaming & xử lý lỗi nhưng bị khóa theo 1 provider."
         }
       ],
       "questionIds": [
-        "22"
-      ]
-    },
-    {
-      "id": "cl_25",
-      "category": "Streaming and Real-time AI Responses",
-      "priority": "high",
-      "title": "Streaming and Real-time AI Responses",
-      "mentalModel": "Tài liệu giới thiệu các cơ chế xử lý phản hồi AI theo thời gian thực và trực tuyến trong ứng dụng Node.js, bao gồm Server-Sent Events (SSE), quản lý Backpressure và WebSocket. Đồng thời, tài liệu hướng dẫn cách kết nối ứng dụng Node.js với các dịch vụ AIaaS thông qua việc tạo khóa API, lưu trữ bảo mật bằng tệp .env, và so sánh hai phương pháp kết nối là REST API Approach và Provider’s SDK Approach.",
-      "keywordMap": [
-        {
-          "cue": ".env",
-          "target": "Store the API key securely in environment variables"
-        },
-        {
-          "cue": "SSE",
-          "target": "Mechanism for streaming AI responses over HTTP"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "REST API Approach",
-          "conceptB": "Provider’s SDK Approach",
-          "distinction": "REST API approach uses HTTP protocol with minimal setup and requires custom code for streaming and error handling, whereas Provider's SDK approach requires installing a specific package, offers native streaming support, and manages errors automatically."
-        }
-      ],
-      "questionIds": [
+        "22",
+        "23",
         "24"
       ]
     },
     {
-      "id": "cl_26",
-      "category": "Handling AI Responses",
-      "priority": "high",
-      "title": "Handling AI Responses",
-      "mentalModel": "Handling AI responses involves parsing outputs safely with try-catch blocks and validating them against predefined schemas using AJV to meet application standards. Additionally, securing the system requires sanitizing user inputs and implementing rate limiting on API calls. Various AI/ML libraries like TensorFlow.js, Brain.js, and ML.js provide specialized capabilities for deep learning, neural networks, and traditional machine learning models.",
+      "id": "s11_13_apps_deploy",
+      "category": "Session 11–13 — Projects & Deploy",
+      "priority": "low",
+      "title": "Session 11–13: Library AI App, Wonderland Movie App & Deploy Render (Trang 150–188)",
+      "mentalModel": "Hai ứng dụng tổng hợp ráp toàn bộ kiến thức: Express + MongoDB Atlas + EJS + Passport/express-session + TensorFlow.js (gợi ý sách) → push GitHub → deploy cloud trên Render.",
       "keywordMap": [
         {
-          "cue": "try-catch",
-          "target": "Parsing AI responses safely"
+          "cue": "Thư viện auth & AI (Session 11)",
+          "target": "passport, passport-local, passport-local-mongoose, express-session, @tensorflow/tfjs, universal-sentence-encoder"
         },
         {
-          "cue": "AJV",
-          "target": "Validating JSON Schema"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "TensorFlow.js",
-          "conceptB": "Brain.js",
-          "distinction": "TensorFlow.js is used for defining, training, and saving advanced deep learning models, whereas Brain.js is designed for building and training basic neural networks."
-        }
-      ],
-      "questionIds": [
-        "23"
-      ]
-    },
-    {
-      "id": "cl_31",
-      "category": "Node.js in Action",
-      "priority": "medium",
-      "title": "Node.js in Action",
-      "mentalModel": "Tài liệu giới thiệu về phát triển ứng dụng web hiện đại sử dụng Node.js, HTML, CSS và cơ sở dữ liệu MongoDB trong dự án Wonderland Widescreen. Nội dung bao gồm các bước xây dựng ứng dụng phía máy server, thiết kế giao diện, kết nối cơ sở dữ liệu đám mây và cấu trúc thư mục dự án.",
-      "keywordMap": [
-        {
-          "cue": "MovieCollectionCluster",
-          "target": "MongoDB database name for the project"
+          "cue": "Thư mục chuẩn project (S11)",
+          "target": "model/ (User.js, Book.js), views/ (.ejs), public/css/, services/ (tensorflowService/Worker.js)"
         },
         {
-          "cue": "Connection string",
-          "target": "Used to connect Node.js application to MongoDB cloud"
-        }
-      ],
-      "confusablePairs": [
+          "cue": "Movie App DB & Roles (S12–13)",
+          "target": "MovieCollectionCluster / MovieCollection · Guest (xem, đặt ghế) & Admin (CRUD phim + ghế)"
+        },
         {
-          "conceptA": "Templates folder (.html files)",
-          "conceptB": "Views folder (.ejs files)",
-          "distinction": "Templates chứa các tệp HTML tĩnh, trong khi views chứa các tệp EJS dùng cho việc hiển thị động."
+          "cue": "Quy trình Deploy",
+          "target": "Lấy MongoDB Atlas URI → code Node.js → push GitHub → deploy trên Render"
         }
       ],
+      "confusablePairs": [],
       "questionIds": [
+        "25",
+        "26",
+        "27",
         "28"
-      ]
-    },
-    {
-      "id": "cl_32",
-      "category": "Installing Packages in the Project",
-      "priority": "high",
-      "title": "Installing Packages in the Project",
-      "mentalModel": "Tài liệu hướng dẫn các bước cài đặt gói phần mềm trong dự án Node.js, cấu trúc thư mục ứng dụng bao gồm thư mục Templates và node_modules, tạo các file HTML giao diện, cũng như cách chạy ứng dụng thông qua Command Prompt và trình duyệt. Phần tóm tắt cuối bài nhấn mạnh sự kết hợp giữa các công nghệ client-side và server-side, vai trò của cơ sở dữ liệu MongoDB và vị trí lưu trữ tiêu chuẩn cho các tệp trong dự án.",
-      "keywordMap": [
-        {
-          "cue": "package.json",
-          "target": "Initialize a new Node.js project"
-        },
-        {
-          "cue": "node_modules",
-          "target": "Contains installed packages"
-        },
-        {
-          "cue": "Templates",
-          "target": "Contains HTML files"
-        },
-        {
-          "cue": "localhost:3000/",
-          "target": "Accessing the running application in browser"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "Templates folder",
-          "conceptB": "node_modules",
-          "distinction": "Templates chứa các tệp giao diện HTML và EJS, trong khi node_modules chứa các gói Node.js được cài đặt tự động."
-        }
-      ],
-      "questionIds": [
-        "25"
-      ]
-    },
-    {
-      "id": "cl_33",
-      "category": "Development with",
-      "priority": "medium",
-      "title": "Development with",
-      "mentalModel": "Tai lieu huong dan phat trien ung dung Node.js hien dai ket hop ky thuat AI, tap trung vao viec tao cac trang web (nhu form xoa phim, cap nhat ghe, dang nhap admin va user), quan ly file ung dung chinh, dua ma nguon len kho GitHub va trien khai ung dung len nen tang Render.",
-      "keywordMap": [
-        {
-          "cue": "GitHub repository",
-          "target": "Upload web application to enable global access"
-        },
-        {
-          "cue": "Render",
-          "target": "Deploy applications on cloud"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "GitHub",
-          "conceptB": "Render",
-          "distinction": "GitHub la noi luu tru ma nguon, trong khi Render la nen tang cloud de trien khai ung dung tu kho GitHub."
-        }
-      ],
-      "questionIds": [
-        "26"
-      ]
-    },
-    {
-      "id": "cl_34",
-      "category": "Accessing the Application in Web Browser",
-      "priority": "high",
-      "title": "Accessing the Application in Web Browser",
-      "mentalModel": "The section covers how to access and interact with the deployed movie application in a web browser by performing core dashboard actions such as adding movies, updating seats, booking seats, deleting movies, and admin login. Additionally, the summary highlights technical components like EJS files for HTML markups, passport middleware for authentication, express-session for user sessions, GitHub for version control, and Render for cloud deployment.",
-      "keywordMap": [
-        {
-          "cue": "views folder",
-          "target": "Stores the .ejs files"
-        },
-        {
-          "cue": "passport middleware",
-          "target": "Used for user session and authentication"
-        },
-        {
-          "cue": "Render",
-          "target": "Used to deploy Web applications on the cloud"
-        }
-      ],
-      "confusablePairs": [
-        {
-          "conceptA": "Update Seats",
-          "conceptB": "Book Seats",
-          "distinction": "Update seats is managed via the update seats details page, while book seats involves selecting a specific movie and entering the number of seats to reserve."
-        }
-      ],
-      "questionIds": [
-        "27"
       ]
     }
   ],
@@ -1133,7 +752,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": false,
-      "clusterId": "cl_1",
+      "clusterId": "s1_client_server",
       "stem": "Khi xây dựng một trang web thương mại điện tử cần hiển thị lịch sử mua hàng cá nhân hóa cho từng người dùng, tại sao lập trình viên bắt buộc phải sử dụng kiến trúc hoặc công nghệ lập trình phía máy chủ (server-side)?",
       "options": [
         "Vì trình duyệt của người dùng chỉ hỗ trợ hiển thị giao diện HTML tĩnh và không có khả năng kết nối Internet.",
@@ -1156,7 +775,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_2",
+      "clusterId": "s1_client_server",
       "stem": "Khi thiết kế kiến trúc xử lý yêu cầu cho một trang thương mại điện tử lớn với lượng truy cập rất cao và liên tục, kỹ sư nên chọn mô hình nào và tại sao?",
       "options": [
         "Single-Process-Event-Driven Approach, vì nó tạo duy nhất một luồng giúp tiết kiệm tài nguyên hệ thống tối đa.",
@@ -1179,7 +798,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": false,
-      "clusterId": "cl_4",
+      "clusterId": "s2_nodejs_eventloop",
       "stem": "Khi phát triển ứng dụng Node.js, bạn muốn chuyển đổi qua lại giữa phiên bản Node.js v16 và v20 trên cùng một máy tính, đồng thời cài đặt các thư viện bên ngoài. Bạn nên sử dụng công cụ nào cho việc chuyển đổi phiên bản?",
       "options": [
         "Sử dụng NVM để chuyển đổi phiên bản Node.js và NPM để quản lý thư viện.",
@@ -1202,7 +821,7 @@
       "kind": "theory",
       "defaultBucket": "C",
       "isTrap": true,
-      "clusterId": "cl_5",
+      "clusterId": "s2_nodejs_eventloop",
       "stem": "Khi bạn đang nhập một biểu thức nhiều dòng hoặc muốn hủy lệnh đang dở dang trong Node.js REPL, thao tác phím tắt nào dưới đây sẽ ngay lập tức thoát hoàn toàn khỏi phiên làm việc của REPL?",
       "options": [
         "Nhấn phím Ctrl + c một lần",
@@ -1225,7 +844,7 @@
       "kind": "exercise",
       "defaultBucket": "B",
       "isTrap": false,
-      "clusterId": "cl_7",
+      "clusterId": "s3_5_modules_packages",
       "stem": "Khi xây dựng một ứng dụng Node.js, bạn tự viết một tập hợp các hàm xử lý logic nghiệp vụ riêng nằm trong thư mục của dự án. Loại module này được phân loại như thế nào và có điểm gì khác biệt cốt lõi so với third-party modules?",
       "options": [
         "Đây là Local Modules, được tạo cục bộ trong ứng dụng và có thể phân phối qua NPM.",
@@ -1248,7 +867,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_8",
+      "clusterId": "s3_5_modules_packages",
       "stem": "Khi so sánh giữa mô hình MVC thông thường và Full Stack MVC trong Node.js, phát biểu nào sau đây phản ánh chính xác sự khác biệt cốt lõi và tránh được bẫy hiểu lầm?",
       "options": [
         "MVC thông thường chỉ dùng cho front-end, trong khi Full Stack MVC chỉ dùng cho back-end.",
@@ -1271,7 +890,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_10",
+      "clusterId": "s4_builtin_modules",
       "stem": "Khi xây dựng một ứng dụng web Node.js sử dụng module http, tại sao bạn cần phân biệt rõ ràng giữa http.ClientRequest và http.ServerResponse?",
       "options": [
         "ClientRequest dùng để gửi yêu cầu từ client đi, còn ServerResponse dùng để gửi phản hồi từ server về cho client.",
@@ -1294,7 +913,7 @@
       "kind": "theory",
       "defaultBucket": "C",
       "isTrap": true,
-      "clusterId": "cl_11",
+      "clusterId": "s4_builtin_modules",
       "stem": "Khi xây dựng hệ thống thông báo bằng events module trong Node.js, bạn muốn một sự kiện chào mừng chỉ kích hoạt đúng một lần duy nhất cho mỗi người dùng khi họ đăng nhập, sau đó tự động hủy bộ lắng nghe để tiết kiệm tài nguyên. Phương thức nào của EventEmitter nên được sử dụng?",
       "options": [
         "Sử dụng phương thức on() và gọi removeListener() ngay bên trong callback.",
@@ -1317,7 +936,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_12",
+      "clusterId": "s3_5_modules_packages",
       "stem": "Trong module querystring của Node.js, phương thức nào dùng để chuyển đổi một URL query string thành một JavaScript object, và nhầm lẫn phổ biến nào cần tránh?",
       "options": [
         "Dùng querystring.stringify để chuyển query string thành object",
@@ -1340,7 +959,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_9",
+      "clusterId": "s3_5_modules_packages",
       "stem": "Khi làm việc với Node.js, phát biểu nào sau đây chính xác nhất để phân biệt giữa Modules và Packages?",
       "options": [
         "Modules là tập hợp các hàm có thể sử dụng ngay, trong khi Packages là tập hợp một hoặc nhiều module được cài đặt qua NPM.",
@@ -1363,7 +982,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_13",
+      "clusterId": "s3_5_modules_packages",
       "stem": "Trong Node.js, phương thức querystring.decode có bản chất là gì khi so sánh với querystring.encode?",
       "options": [
         "querystring.decode là bí danh của parse giúp chuyển đổi chuỗi truy vấn URL thành đối tượng JavaScript, trong khi encode là bí danh của stringify.",
@@ -1386,7 +1005,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": false,
-      "clusterId": "cl_14",
+      "clusterId": "s3_5_modules_packages",
       "stem": "Trong module querystring của Node.js, hai phương thức parse và stringify thực hiện chức năng cơ bản nào khi xử lý chuỗi truy vấn trong URL?",
       "options": [
         "Chuyển đổi qua lại giữa chuỗi truy vấn URL và đối tượng JavaScript.",
@@ -1409,7 +1028,7 @@
       "kind": "exercise",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_16",
+      "clusterId": "s6_express_mvc",
       "stem": "Khi bạn cần gửi một lượng lớn dữ liệu nhạy cảm bao gồm cả định dạng nhị phân (như hình ảnh hoặc file) lên server, phương thức HTTP nào nên được chọn và tại sao?",
       "options": [
         "Dùng GET vì nó gửi dữ liệu qua URL giúp dễ dàng kiểm tra và bookmark lại trang.",
@@ -1432,7 +1051,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_17",
+      "clusterId": "s6_express_mvc",
       "stem": "Khi phát triển ứng dụng web với Express.js, thành phần nào chịu trách nhiệm xử lý logic dữ liệu, tương tác với nguồn dữ liệu cơ sở và hoạt động độc lập hoàn toàn với việc sinh ra mã HTML cho giao diện người dùng?",
       "options": [
         "View component",
@@ -1455,7 +1074,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": false,
-      "clusterId": "cl_18",
+      "clusterId": "s7_async_eventloop",
       "stem": "Khi xay dung ung dung web voi Node.js, tai sao mo hinh lap trinh bat dong bo (asynchronous) lai duoc khuyen nghi su dung cho cac tac vu I/O hoac thao tac mang thay vi mo hinh dong bo (synchronous)?",
       "options": [
         "Vi mo hinh bat dong bo tuan theo kien truc blocking giup xu ly tuan tu chinh xac hon.",
@@ -1478,7 +1097,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_19",
+      "clusterId": "s7_async_eventloop",
       "stem": "Khi so sánh giữa từ khóa async và await trong Node.js, phát biểu nào sau đây là chính xác nhất?",
       "options": [
         "async dùng để dán nhãn hàm bất đồng bộ và cho phép hàm trả về một Promise, trong khi await tạm dừng việc thực thi bên trong hàm async cho đến khi Promise được giải quyết.",
@@ -1501,7 +1120,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": false,
-      "clusterId": "cl_15",
+      "clusterId": "s6_express_mvc",
       "stem": "Trong Express.js, khi xây dựng ứng dụng web, sự khác biệt chính giữa request object và response object là gì?",
       "options": [
         "Request object xử lý dữ liệu và yêu cầu từ phía client gửi lên, trong khi response object tạo và gửi dữ liệu phản hồi về cho client.",
@@ -1524,7 +1143,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_21",
+      "clusterId": "s8_rest_http_api",
       "stem": "Nhận định nào sau đây là SAI khi nói về mối quan hệ giữa HTTP API và RESTful API?",
       "options": [
         "Tat ca RESTful API deu la mot tap con cua HTTP API.",
@@ -1547,7 +1166,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_20",
+      "clusterId": "s7_async_eventloop",
       "stem": "Phát biểu nào sau đây là CHÍNH XÁC NHẤT về cơ chế hoạt động của mô hình bất đồng bộ trong Node.js dựa trên tài liệu?",
       "options": [
         "Mô hình bất đồng bộ bắt buộc các tác vụ phải thực hiện tuần tự từng bước để tránh xung đột dữ liệu.",
@@ -1570,7 +1189,7 @@
       "kind": "theory",
       "defaultBucket": "C",
       "isTrap": true,
-      "clusterId": "cl_22",
+      "clusterId": "s8_rest_http_api",
       "stem": "Phát biểu nào sau đây chính xác nhất khi so sánh sự khác biệt giữa HTTP API và RESTful API?",
       "options": [
         "Mọi HTTP API đều là RESTful API vì chúng cùng sử dụng giao thức HTTP.",
@@ -1593,7 +1212,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_23",
+      "clusterId": "s9_mongodb_crud",
       "stem": "Khi phát triển ứng dụng Node.js kết nối với cơ sở dữ liệu, tại sao nhà phát triển cần sử dụng các driver cụ thể như 'pg' cho PostgreSQL thay vì dùng chung driver 'mongodb'?",
       "options": [
         "Vì cơ sở dữ liệu quan hệ và phi quan hệ có mô hình dữ liệu và giao thức giao tiếp bên dưới hoàn toàn khác nhau.",
@@ -1616,7 +1235,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_24",
+      "clusterId": "s10_ai_orchestration",
       "stem": "Khi phát triển ứng dụng Node.js tích hợp AI, điểm khác biệt cơ bản nhất về cơ chế hoạt động giữa Cloud ML APIs và các thư viện AI tự lưu trữ (self-hosted AI libraries như TensorFlow.js) là gì?",
       "options": [
         "Cloud ML APIs chạy trực tiếp trong môi trường ứng dụng Node.js, còn self-hosted AI libraries là dịch vụ ngoài gọi qua mạng.",
@@ -1639,7 +1258,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": false,
-      "clusterId": "cl_26",
+      "clusterId": "s10_ai_orchestration",
       "stem": "Khi cần phát triển một hệ thống gợi ý nâng cao (recommendation system) đòi hỏi việc định nghĩa, huấn luyện và lưu trữ các mô hình học sâu phức tạp trực tiếp trong môi trường Node.js hoặc trình duyệt, thư viện nào là lựa chọn phù hợp nhất theo tài liệu?",
       "options": [
         "Brain.js vì chuyên dùng để xây dựng các mạng nơ-ron cơ bản",
@@ -1662,7 +1281,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_25",
+      "clusterId": "s10_ai_orchestration",
       "stem": "Khi lựa chọn phương pháp tích hợp AIaaS trong ứng dụng Node.js, nhận định nào sau đây về REST API Approach và Provider's SDK Approach là HOÀN TOÀN SAI?",
       "options": [
         "REST API Approach sử dụng giao thức HTTP và đòi hỏi phải viết mã tùy chỉnh để xử lý tính năng streaming cũng như quản lý lỗi.",
@@ -1685,7 +1304,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": false,
-      "clusterId": "cl_32",
+      "clusterId": "s11_13_apps_deploy",
       "stem": "Khi phát triển ứng dụng Node.js, thư mục Templates và thư mục node_modules đảm nhận vai trò gì để không bị nhầm lẫn về cấu trúc dự án?",
       "options": [
         "Templates chứa các gói Node.js được cài đặt tự động, còn node_modules chứa các tệp giao diện HTML và EJS.",
@@ -1708,7 +1327,7 @@
       "kind": "theory",
       "defaultBucket": "B",
       "isTrap": true,
-      "clusterId": "cl_33",
+      "clusterId": "s11_13_apps_deploy",
       "stem": "Trong quy trinh trien khai ung dung Node.js len cloud, phat bieu nao sau đây ve vai tro cua GitHub va Render la chinh xac nhat?",
       "options": [
         "GitHub la noi luu tru va quan ly ma nguon mo, con Render la nen tang cloud lay ma nguon tu GitHub de tien hanh trien khai ung dung.",
@@ -1731,7 +1350,7 @@
       "kind": "exercise",
       "defaultBucket": "B",
       "isTrap": false,
-      "clusterId": "cl_34",
+      "clusterId": "s11_13_apps_deploy",
       "stem": "Khi người quản trị muốn thực hiện tính năng Book Seats trên trang dashboard của ứng dụng phim, các bước thao tác chuẩn xác theo quy trình là gì?",
       "options": [
         "Click Book seats, chọn một bộ phim cụ thể rồi nhập số lượng ghế cần đặt, sau đó nhấn SUBMIT.",
@@ -1754,7 +1373,7 @@
       "kind": "theory",
       "defaultBucket": "C",
       "isTrap": true,
-      "clusterId": "cl_31",
+      "clusterId": "s11_13_apps_deploy",
       "stem": "Trong một ứng dụng Node.js, việc nhầm lẫn giữa thư mục chứa các tệp HTML tĩnh và thư mục chứa các tệp hiển thị động có thể dẫn đến cấu hình sai. Nhận định nào sau đây là SAI về cấu trúc thư mục của ứng dụng?",
       "options": [
         "Thư mục Templates chứa các tệp .html dùng cho nội dung tĩnh.",
