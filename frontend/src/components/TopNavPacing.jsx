@@ -19,6 +19,7 @@ import {
   Minus,
   ChevronDown,
   Clock,
+  Library,
 } from 'lucide-react';
 import { formatClock } from '../utils/helpers';
 
@@ -38,6 +39,7 @@ export default function TopNavPacing({
   activePhase,
   onSelectPhase,
   deathCount,
+  guideCount = 0,
   pacingSeconds,
   pacingTotalMin,
   pacingRunning,
@@ -178,6 +180,32 @@ export default function TopNavPacing({
               </button>
             );
           })}
+
+          <div className="my-2 border-t" style={{ borderColor: 'var(--border-hairline)' }} />
+
+          <button
+            onClick={() => onSelectPhase('guides')}
+            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-[13px] font-semibold transition cursor-pointer"
+            style={
+              activePhase === 'guides'
+                ? { backgroundColor: 'var(--accent)', color: '#ffffff' }
+                : { color: 'var(--ink-secondary)' }
+            }
+          >
+            <span className="flex items-center gap-2.5 min-w-0">
+              <Library className="w-4 h-4 shrink-0" strokeWidth={1.85} />
+              <span className="truncate">Tài liệu</span>
+            </span>
+            {guideCount > 0 && (
+              <span
+                className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold tabular-nums ${
+                  activePhase === 'guides' ? 'bg-white/20 text-white' : 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                }`}
+              >
+                {guideCount}
+              </span>
+            )}
+          </button>
         </nav>
 
         {/* Pacing Timer Widget */}
@@ -434,6 +462,24 @@ export default function TopNavPacing({
               </button>
             );
           })}
+
+          <button
+            onClick={() => onSelectPhase('guides')}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer"
+            style={
+              activePhase === 'guides'
+                ? { backgroundColor: 'var(--accent)', color: '#ffffff' }
+                : { color: 'var(--ink-secondary)' }
+            }
+          >
+            <Library className="w-3.5 h-3.5" />
+            <span>Tài liệu</span>
+            {guideCount > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 tabular-nums">
+                {guideCount}
+              </span>
+            )}
+          </button>
         </div>
       </header>
     </>

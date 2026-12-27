@@ -21,6 +21,15 @@ export const api = {
   bulkBucket: (deckId, qids, bucket) => req(`/decks/${encodeURIComponent(deckId)}/bulk-bucket`, { method: 'POST', body: JSON.stringify({ qids, bucket }) }),
   patchProgress: (deckId, patch) => req(`/decks/${encodeURIComponent(deckId)}/progress`, { method: 'PATCH', body: JSON.stringify(patch) }),
   resetDeck: (deckId, level) => req(`/decks/${encodeURIComponent(deckId)}/reset`, { method: 'POST', body: JSON.stringify({ level }) }),
+  // Subject Guides Library (Tài liệu)
+  listGuides: () => req('/guides'),
+  getGuide: (id) => req(`/guides/${encodeURIComponent(id)}`),
+  importGuide: (raw) => req('/guides/import', { method: 'POST', body: JSON.stringify({ raw }) }),
+  patchGuideProgress: (guideId, topicId, status) =>
+    req(`/guides/${encodeURIComponent(guideId)}/progress`, {
+      method: 'PATCH',
+      body: JSON.stringify({ topicId, status }),
+    }),
   // CortexPrep API integration
   cortexHealth: () => req('/cortex/health'),
   cortexListDocuments: () => req('/cortex/documents'),

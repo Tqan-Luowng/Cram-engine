@@ -1,0 +1,546 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "guideId": "java-core-complete",
+    "title": "Lập trình Java — Bản đồ Kiến thức Đầy đủ",
+    "subject": "Java",
+    "updatedAt": "2026-12-27",
+    "linkedDeckId": "java-2026",
+    "overview": "Bản đồ kiến thức toàn diện môn Java từ nền tảng JVM, cú pháp, toán tử, xử lý chuỗi (String & StringBuilder) đến đủ 4 trụ cột OOP, Exception, Collection, File I/O và Swing/JDBC/JAR. Mỗi mục được giải thích súc tích đủ bản chất kèm từ khóa để bạn tự đào sâu thêm trên mạng.",
+    "prerequisites": [
+      "Tư duy lập trình cơ bản (biến, rẽ nhánh, vòng lặp)",
+      "Kiến thức SQL cơ bản (cho nhánh JDBC)"
+    ]
+  },
+  "branches": [
+    {
+      "id": "foundations",
+      "order": 1,
+      "title": "Nền tảng Java, JVM & Cấu trúc Chương trình",
+      "importance": "core",
+      "summary": "Hiểu cách mã nguồn Java biên dịch sang bytecode và chạy trên JVM giúp bạn nắm vững tính đa nền tảng và cấu trúc chuẩn của một dự án Java.",
+      "topics": [
+        {
+          "id": "foundations-jvm-jdk-jre",
+          "title": "Kiến trúc JDK, JRE, JVM & Bytecode",
+          "summary": "Java biên dịch mã nguồn (.java) bằng javac thành bytecode (.class), sau đó JVM thực thi bytecode trên từng hệ điều hành (Write Once, Run Anywhere). JRE chứa JVM cùng thư viện chuẩn để chạy chương trình, còn JDK bao gồm JRE và bộ công cụ phát triển như trình biên dịch javac và công cụ đóng gói jar.",
+          "keyPoints": [
+            "JDK = JRE + công cụ phát triển (javac, jar, javadoc)",
+            "JRE = JVM + thư viện chuẩn (API classes)",
+            "JVM chuyển bytecode thành mã máy nhờ JIT compiler và quản lý bộ nhớ (Garbage Collector)",
+            "Tên file .java bắt buộc trùng khít tên public class bên trong"
+          ],
+          "codeOrExample": "javac Main.java   // Bien dich sang Main.class\njava Main         // Chay bytecode tren JVM",
+          "commonMistakes": [
+            "Nhầm lệnh chạy là java Main.class thay vì java Main",
+            "Đặt tên file khác tên public class gây lỗi biên dịch ngay lập tức"
+          ],
+          "deepDiveKeywords": [
+            "Java JDK vs JRE vs JVM architecture",
+            "Java bytecode and JIT compiler explained",
+            "Java Garbage Collection basics"
+          ]
+        },
+        {
+          "id": "foundations-syntax-packages",
+          "title": "Cú pháp cơ bản, Phương thức main & Package",
+          "summary": "Mọi câu lệnh thực thi trong Java đều nằm trong lớp, bắt đầu từ điểm vào chuẩn public static void main(String[] args). Từ khóa package tổ chức lớp theo không gian tên để tránh trùng lặp, còn import nạp các lớp từ gói khác (riêng java.lang được nạp mặc định).",
+          "keyPoints": [
+            "Điểm vào chuẩn: public static void main(String[] args)",
+            "Quy ước đặt tên: PascalCase cho Class/Interface, camelCase cho biến/hàm, UPPER_SNAKE_CASE cho hằng static final",
+            "Khai báo package phải nằm ở dòng đầu tiên của file (trước import)",
+            "Gói java.lang (String, System, Math, Integer...) luôn được import ngầm định"
+          ],
+          "codeOrExample": "package com.demo;\nimport java.util.Scanner;\npublic class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Hello Java\");\n  }\n}",
+          "commonMistakes": [
+            "Đặt import lên trước package gây lỗi cú pháp",
+            "Nhầm Scanner nằm trong java.io (thực tế Scanner nằm trong java.util)"
+          ],
+          "deepDiveKeywords": [
+            "Java main method signature explained",
+            "Java packages and import rules",
+            "Java naming conventions official"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "types-operators",
+      "order": 2,
+      "title": "Kiểu dữ liệu, Biến, Ép kiểu & Toán tử",
+      "importance": "core",
+      "summary": "Java là ngôn ngữ định kiểu tĩnh chặt chẽ. Phân biệt rõ kiểu nguyên thủy với kiểu tham chiếu và quy tắc nâng kiểu số học giúp tránh đa số lỗi tràn số và lỗi so sánh.",
+      "topics": [
+        {
+          "id": "types-primitives-wrappers",
+          "title": "8 Kiểu nguyên thủy (Primitives) & Wrapper Classes",
+          "summary": "Java có 8 kiểu nguyên thủy lưu trực tiếp giá trị trên Stack (byte, short, int, long, float, double, char, boolean). Khi cần dùng trong Collection hoặc Generics, Java cung cấp các lớp Wrapper tương ứng (Integer, Double, Boolean...) cùng cơ chế tự động chuyển đổi Autoboxing/Unboxing.",
+          "keyPoints": [
+            "Số nguyên: byte (8-bit), short (16-bit), int (32-bit, mặc định), long (64-bit, thêm hậu tố L)",
+            "Số thực: float (32-bit, thêm hậu tố f), double (64-bit, mặc định)",
+            "Ký tự & logic: char (16-bit Unicode, nháy đơn), boolean (chỉ true/false, không dùng 0/1)",
+            "Biến cục bộ (local) không có giá trị mặc định, bắt buộc gán trước khi đọc"
+          ],
+          "codeOrExample": "long big = 10_000_000_000L;\nfloat pi = 3.14f;\nInteger boxed = 100; // Autoboxing\nint unboxed = boxed; // Unboxing",
+          "commonMistakes": [
+            "Integer cache từ -128 đến 127 nên 100 == 100 là true nhưng 200 == 200 là false (luôn dùng .equals())",
+            "Quên hậu tố f khi gán float x = 3.14 gây lỗi biên dịch vì 3.14 mặc định là double"
+          ],
+          "deepDiveKeywords": [
+            "Java primitive types vs wrapper classes",
+            "Java Integer cache -128 to 127",
+            "Java autoboxing unboxing pitfalls"
+          ]
+        },
+        {
+          "id": "types-casting-operators",
+          "title": "Toán tử, Logic Short-Circuit & Bẫy Ép kiểu",
+          "summary": "Java hỗ trợ đầy đủ toán tử số học, so sánh, logic ngắn mạch (&&, ||), bitwise và toán tử 3 ngôi (?:). Mọi phép toán trên byte/short/char tự động nâng lên int trước khi tính, và phép chia hai số nguyên luôn trả về phần nguyên.",
+          "keyPoints": [
+            "Widening (ép rộng) tự động: byte -> short -> int -> long -> float -> double",
+            "Narrowing (ép hẹp) bắt buộc ép tường minh: (int) 3.9 cho kết quả 3",
+            "Short-circuit: && dừng khi vế trái false; || dừng khi vế trái true",
+            "++x tăng trước khi dùng; x++ dùng giá trị cũ rồi mới tăng",
+            "Chia nguyên: 10 / 3 ra 3; muốn ra 3.33 phải ép kiểu ít nhất 1 vế sang double"
+          ],
+          "codeOrExample": "byte a = 10, b = 20;\nbyte c = (byte) (a + b); // a + b la int\na += b;                  // Toan tu += tu ep kieu ngam\ndouble d = 10 / 3.0;     // 3.3333...",
+          "commonMistakes": [
+            "Viết double x = 10 / 3; kết quả là 3.0 vì vế phải chia nguyên trước rồi mới gán sang double",
+            "Cộng Integer.MAX_VALUE + 1 gán vào long vẫn bị tràn âm nếu không viết 1L"
+          ],
+          "deepDiveKeywords": [
+            "Java type promotion rules arithmetic",
+            "Java short circuit operators && vs &",
+            "Java integer overflow pitfalls"
+          ]
+        },
+        {
+          "id": "types-scanner-io",
+          "title": "Nhập xuất chuẩn (System.out & Scanner)",
+          "summary": "System.out cung cấp print, println và printf để xuất dữ liệu ra console, trong khi java.util.Scanner đọc dữ liệu từ bàn phím theo từng kiểu. Nắm cơ chế bộ đệm dòng giúp tránh lỗi trôi chuỗi phổ biến khi nhập liệu hỗn hợp.",
+          "keyPoints": [
+            "sc.nextInt(), sc.nextDouble(), sc.next() (đọc 1 từ), sc.nextLine() (đọc cả dòng)",
+            "System.out.printf(\"%.2f %s%n\", score, name) định dạng giống C",
+            "Đóng Scanner bằng sc.close() hoặc try-with-resources khi xong"
+          ],
+          "codeOrExample": "Scanner sc = new Scanner(System.in);\nint age = Integer.parseInt(sc.nextLine());\nString fullName = sc.nextLine();",
+          "commonMistakes": [
+            "Gọi sc.nextInt() rồi gọi ngay sc.nextLine() bị bỏ qua chuỗi vì còn sót ký tự xuống dòng \\n trong buffer"
+          ],
+          "deepDiveKeywords": [
+            "Java Scanner nextInt nextLine skipped bug",
+            "Java printf format specifiers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "order": 3,
+      "title": "Logic Điều khiển, Vòng lặp & Phương thức",
+      "importance": "core",
+      "summary": "Kiểm soát luồng thực thi chương trình bằng rẽ nhánh, vòng lặp và tách logic thành phương thức có tham số rõ ràng.",
+      "topics": [
+        {
+          "id": "control-if-switch",
+          "title": "Rẽ nhánh if/else & switch-case",
+          "summary": "Câu lệnh if/else xử lý mọi biểu thức boolean, còn switch chọn nhanh theo giá trị rời rạc (int, char, String, enum). Switch truyền thống cần break để tránh trôi nhánh (fall-through), còn Switch Expression (Java 14+) dùng mũi tên -> gọn và trả về giá trị trực tiếp.",
+          "keyPoints": [
+            "Điều kiện if bắt buộc là boolean (không nhận số nguyên như C/C++)",
+            "switch truyền thống thiếu break sẽ chạy tuốt các case phía dưới",
+            "switch expression dùng -> không bị fall-through và gán được kết quả vào biến"
+          ],
+          "codeOrExample": "String kind = switch (day) {\n  case 6, 7 -> \"Weekend\";\n  default -> \"Weekday\";\n};",
+          "commonMistakes": [
+            "Quên từ khóa break trong switch truyền thống gây thực thi sai nhiều nhánh liên tiếp"
+          ],
+          "deepDiveKeywords": [
+            "Java switch fall through explained",
+            "Java switch expression arrow syntax"
+          ]
+        },
+        {
+          "id": "control-loops",
+          "title": "Vòng lặp (for, while, do-while, for-each) & Labeled break",
+          "summary": "Java cung cấp vòng lặp for theo chỉ số, for-each duyệt nhanh mảng/collection, while kiểm tra trước và do-while chạy tối thiểu 1 lần. Từ khóa break thoát vòng lặp, continue nhảy sang lượt kế tiếp và có thể gắn nhãn (label) để thoát nhiều vòng lặp lồng nhau.",
+          "keyPoints": [
+            "do-while luôn chạy thân vòng lặp ít nhất 1 lần trước khi kiểm tra điều kiện",
+            "for-each không cung cấp chỉ số và không dùng để xóa phần tử Collection trực tiếp",
+            "Labeled break (outer: for ... break outer;) thoát thẳng vòng lặp ngoài"
+          ],
+          "codeOrExample": "outer: for (int i = 0; i < 3; i++) {\n  for (int j = 0; j < 3; j++) {\n    if (i == 1 && j == 1) break outer;\n  }\n}",
+          "commonMistakes": [
+            "Xóa phần tử trong ArrayList khi đang duyệt bằng for-each gây ConcurrentModificationException"
+          ],
+          "deepDiveKeywords": [
+            "Java labeled break and continue",
+            "Java for-each vs iterator remove"
+          ]
+        },
+        {
+          "id": "control-methods",
+          "title": "Phương thức, Pass-by-Value & Varargs",
+          "summary": "Phương thức đóng gói một khối tác vụ tái sử dụng và có thể nhận danh sách tham số cố định hoặc biến thiên (varargs). Java luôn truyền tham số theo giá trị (Pass-by-Value): với kiểu nguyên thủy là bản sao giá trị, còn với đối tượng là bản sao địa chỉ tham chiếu.",
+          "keyPoints": [
+            "Thay đổi tham số primitive trong hàm không ảnh hưởng biến gốc bên ngoài",
+            "Với object: sửa field bên trong được, nhưng gán lại tham số sang new Object() không đổi biến gốc",
+            "Varargs (int... nums) phải đứng cuối cùng trong danh sách tham số"
+          ],
+          "codeOrExample": "static int sum(int... nums) {\n  int total = 0;\n  for (int n : nums) total += n;\n  return total;\n}",
+          "commonMistakes": [
+            "Hiểu nhầm Java truyền object theo Pass-by-Reference (thực tế là Pass-by-Value của tham chiếu)"
+          ],
+          "deepDiveKeywords": [
+            "Is Java pass by value or pass by reference",
+            "Java varargs rules and examples"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrays-strings",
+      "order": 4,
+      "title": "Mảng (Arrays), String & StringBuilder",
+      "importance": "core",
+      "summary": "Chuỗi và mảng là hai cấu trúc dữ liệu dùng nhiều nhất trong Java. Hiểu tính bất biến của String và lý do tồn tại StringBuilder là kiến thức cốt lõi về hiệu năng.",
+      "topics": [
+        {
+          "id": "arrays-basics",
+          "title": "Mảng 1 chiều, Đa chiều & Lớp Arrays",
+          "summary": "Mảng trong Java là đối tượng có kích thước cố định sau khi khởi tạo và đánh chỉ số từ 0. Độ dài mảng là thuộc tính .length (không có dấu ngoặc đơn), và lớp java.util.Arrays cung cấp sẵn các hàm tiện ích như sort, toString, copyOf, binarySearch.",
+          "keyPoints": [
+            "Mảng dùng .length, String dùng .length(), Collection dùng .size()",
+            "Truy cập ngoài vùng [0..length-1] ném ArrayIndexOutOfBoundsException",
+            "Arrays.toString(arr) in nội dung mảng thay vì in địa chỉ hash"
+          ],
+          "codeOrExample": "int[] nums = {3, 1, 2};\nArrays.sort(nums);\nSystem.out.println(Arrays.toString(nums)); // [1, 2, 3]",
+          "commonMistakes": [
+            "Gọi arr.length() hoặc arr.size() trên mảng gây lỗi biên dịch",
+            "In trực tiếp System.out.println(nums) ra chuỗi kiểu [I@15db9742 thay vì phần tử"
+          ],
+          "deepDiveKeywords": [
+            "Java arrays length vs String length vs ArrayList size",
+            "Java util Arrays class methods"
+          ]
+        },
+        {
+          "id": "strings-immutability",
+          "title": "String Bất biến (Immutability) & String Pool",
+          "summary": "String trong Java là đối tượng bất biến (immutable): mọi thao tác như concat, replace, toUpperCase đều tạo ra đối tượng String mới mà không sửa chuỗi gốc. Các chuỗi literal được tái sử dụng trong vùng nhớ String Pool giúp tiết kiệm RAM.",
+          "keyPoints": [
+            "String literal (\"Java\") dùng chung vùng nhớ String Pool; new String(\"Java\") ép tạo đối tượng mới trên Heap",
+            "Luôn dùng .equals() hoặc .equalsIgnoreCase() để so sánh nội dung chuỗi",
+            "Các hàm hay dùng: length(), charAt(), substring(), split(), trim()/strip(), indexOf(), contains()"
+          ],
+          "codeOrExample": "String s = \"java\";\ns.toUpperCase();          // Khong gan lai -> s van la \"java\"\ns = s.toUpperCase();      // Bay gio s la \"JAVA\"",
+          "commonMistakes": [
+            "Gọi s.concat(\"!\") mà quên gán lại s = s.concat(\"!\") nên chuỗi không đổi",
+            "Dùng == để so sánh chuỗi nhập từ Scanner với chuỗi hằng gây kết quả false"
+          ],
+          "deepDiveKeywords": [
+            "Java String immutability and String Pool",
+            "Java String equals vs == explained"
+          ]
+        },
+        {
+          "id": "strings-stringbuilder",
+          "title": "StringBuilder & StringBuffer (Chuỗi khả biến)",
+          "summary": "StringBuilder cho phép sửa, chèn, xóa và nối chuỗi trực tiếp trên cùng một bộ đệm (mutable) mà không tạo hàng loạt đối tượng rác như String. StringBuffer có API tương đương nhưng đồng bộ hóa (synchronized) cho môi trường đa luồng nên chậm hơn StringBuilder ở đơn luồng.",
+          "keyPoints": [
+            "Dùng StringBuilder khi nối chuỗi trong vòng lặp (độ phức tạp O(n) thay vì O(n^2))",
+            "Các phương thức chính: append(), insert(), delete(), replace(), reverse(), toString()",
+            "StringBuilder: nhanh nhất, không thread-safe; StringBuffer: thread-safe nhưng chậm hơn"
+          ],
+          "codeOrExample": "StringBuilder sb = new StringBuilder(\"Hello\");\nsb.append(\" Java\").insert(5, \",\").reverse();\nString out = sb.toString();",
+          "commonMistakes": [
+            "Nối chuỗi bằng toán tử + bên trong vòng lặp lớn làm chậm chương trình và tốn GC",
+            "So sánh hai StringBuilder bằng .equals() (StringBuilder không override equals, phải chuyển .toString().equals())"
+          ],
+          "deepDiveKeywords": [
+            "Java String vs StringBuilder vs StringBuffer",
+            "Java StringBuilder performance and internal capacity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oop",
+      "order": 5,
+      "title": "Lập trình Hướng đối tượng (OOP)",
+      "importance": "core",
+      "summary": "Trái tim của Java: mô hình hóa phần mềm bằng Lớp, Đối tượng và 4 trụ cột Đóng gói, Kế thừa, Đa hình, Trừu tượng.",
+      "topics": [
+        {
+          "id": "oop-class-constructor",
+          "title": "Class, Object, Constructor & Từ khóa this/super/static/final",
+          "summary": "Class là bản thiết kế còn Object là thực thể tạo bằng new trên Heap. Constructor khởi tạo trạng thái ban đầu (cùng tên lớp, không có kiểu trả về), còn static gắn thành viên với lớp và final khóa việc gán lại, ghi đè hoặc kế thừa.",
+          "keyPoints": [
+            "Nếu đã tự viết constructor có tham số, Java sẽ không tự tạo constructor mặc định không tham số nữa",
+            "this() gọi constructor khác cùng lớp; super() gọi constructor lớp cha (phải ở dòng đầu tiên)",
+            "static thuộc về lớp, gọi qua TenLop.ham(); không truy cập trực tiếp biến instance bên trong hàm static",
+            "final trên biến = hằng số; trên method = cấm override; trên class = cấm extends"
+          ],
+          "codeOrExample": "class User {\n  static int total = 0;\n  final String id;\n  User(String id) { this.id = id; total++; }\n}",
+          "commonMistakes": [
+            "Tự viết constructor có tham số rồi gọi new Lop() gây lỗi biên dịch",
+            "Dùng this hoặc gọi field non-static bên trong hàm static main()"
+          ],
+          "deepDiveKeywords": [
+            "Java constructor chaining this super",
+            "Java static and final keywords explained"
+          ]
+        },
+        {
+          "id": "oop-encapsulation",
+          "title": "Đóng gói (Encapsulation) & Access Modifiers",
+          "summary": "Đóng gói che giấu dữ liệu nội bộ của đối tượng bằng private và chỉ cho phép đọc/ghi qua getter/setter có kiểm soát. Bốn mức phạm vi truy cập kiểm soát quyền nhìn thấy giữa lớp, gói và lớp con.",
+          "keyPoints": [
+            "4 mức tăng dần: private (trong lớp) < default (cùng package) < protected (cùng package + lớp con khác package) < public (mọi nơi)",
+            "Setter giúp kiểm tra dữ liệu hợp lệ (validation) trước khi thay đổi trạng thái",
+            "Giúp thay đổi cài đặt bên trong lớp mà không làm hỏng code bên ngoài đang gọi"
+          ],
+          "codeOrExample": "class Account {\n  private double balance;\n  public double getBalance() { return balance; }\n  public void deposit(double amt) { if (amt > 0) balance += amt; }\n}",
+          "commonMistakes": [
+            "Nhầm protected chỉ dành cho lớp con (thực tế mọi lớp cùng package đều truy cập được protected)",
+            "Để field public làm mất kiểm soát giá trị hợp lệ của đối tượng"
+          ],
+          "deepDiveKeywords": [
+            "Java encapsulation getters setters best practices",
+            "Java access modifiers table private protected default public"
+          ]
+        },
+        {
+          "id": "oop-inheritance",
+          "title": "Kế thừa (Inheritance)",
+          "summary": "Kế thừa cho phép lớp con tái sử dụng và mở rộng thuộc tính, phương thức từ lớp cha qua từ khóa extends (quan hệ IS-A). Java chỉ hỗ trợ đơn kế thừa cho class để tránh xung đột đa kế thừa, và constructor lớp cha luôn chạy trước lớp con.",
+          "keyPoints": [
+            "Một class chỉ extends tối đa 1 class cha (mọi class mặc định kế thừa java.lang.Object)",
+            "Lớp con kế thừa public/protected (và default cùng gói), không kế thừa private và constructor",
+            "Constructor lớp con ngầm gọi super() nếu không gọi super(args) tường minh"
+          ],
+          "codeOrExample": "class Animal { Animal(String n) {} }\nclass Dog extends Animal {\n  Dog() { super(\"Rex\"); }\n}",
+          "commonMistakes": [
+            "Lớp cha không có constructor rỗng mà lớp con quên gọi super(args) gây lỗi biên dịch",
+            "Lạm dụng kế thừa khi hai lớp không có quan hệ IS-A thực sự (nên dùng Composition)"
+          ],
+          "deepDiveKeywords": [
+            "Java inheritance extends super constructor order",
+            "Java composition vs inheritance"
+          ]
+        },
+        {
+          "id": "oop-polymorphism",
+          "title": "Đa hình (Polymorphism): Overloading & Overriding",
+          "summary": "Đa hình cho phép cùng một tên phương thức mang nhiều hành vi khác nhau. Đa hình lúc biên dịch đạt được qua Overloading (cùng tên, khác tham số), còn đa hình lúc chạy đạt được qua Overriding ở lớp con kết hợp Upcasting và Dynamic Dispatch.",
+          "keyPoints": [
+            "Overloading: cùng tên, khác số lượng/kiểu/thứ tự tham số (chỉ khác kiểu trả về -> lỗi)",
+            "Overriding (@Override): lớp con viết lại đúng chữ ký hàm lớp cha, mức truy cập không được hẹp hơn",
+            "Upcasting (Animal a = new Dog()) tự động; a.speak() luôn gọi hàm của đối tượng thực tế (Dog)",
+            "Downcasting ((Dog) a) nên kiểm tra trước bằng instanceof"
+          ],
+          "codeOrExample": "class Animal { void speak() { System.out.println(\"...\"); } }\nclass Cat extends Animal {\n  @Override void speak() { System.out.println(\"Meo\"); }\n}\nAnimal a = new Cat();\na.speak(); // Meo",
+          "commonMistakes": [
+            "Nhầm phương thức static là override được (thực tế static là method hiding, gọi theo kiểu biến khai báo)",
+            "Thu hẹp quyền truy cập khi override (cha public mà con để default/protected)"
+          ],
+          "deepDiveKeywords": [
+            "Java overloading vs overriding rules",
+            "Java dynamic method dispatch runtime polymorphism"
+          ]
+        },
+        {
+          "id": "oop-abstraction",
+          "title": "Trừu tượng (Abstraction): Abstract Class vs Interface",
+          "summary": "Trừu tượng hóa tách phần đặc tả hành vi khỏi chi tiết cài đặt cụ thể. Java dùng abstract class cho phân cấp IS-A có chia sẻ trạng thái/code chung, và dùng interface để định nghĩa hợp đồng khả năng (CAN-DO) mà một lớp có thể triển khai nhiều cái cùng lúc.",
+          "keyPoints": [
+            "Cả abstract class và interface đều không thể khởi tạo trực tiếp bằng new",
+            "abstract class: extends (chỉ 1), có constructor, có field thường và method thường lẫn abstract",
+            "interface: implements (nhiều), field mặc định public static final, method mặc định public abstract",
+            "Từ Java 8+, interface hỗ trợ thêm method default và static có thân hàm"
+          ],
+          "codeOrExample": "interface Flyable { void fly(); }\nabstract class Bird { abstract void eat(); }\nclass Eagle extends Bird implements Flyable {\n  void eat() {}\n  public void fly() {}\n}",
+          "commonMistakes": [
+            "Quên từ khóa public khi implement method của interface ở lớp con gây lỗi thu hẹp quyền truy cập",
+            "Cố tạo đối tượng new AbstractClass() trực tiếp mà không kế thừa hoặc dùng anonymous class"
+          ],
+          "deepDiveKeywords": [
+            "Java abstract class vs interface when to use",
+            "Java interface default and static methods"
+          ]
+        },
+        {
+          "id": "oop-object-contracts",
+          "title": "Lớp gốc Object: toString(), equals() & hashCode()",
+          "summary": "Mọi lớp Java đều kế thừa java.lang.Object với ba phương thức nền tảng toString, equals và hashCode. Khi override equals để so sánh giá trị logic, bắt buộc phải override hashCode đồng bộ để đối tượng hoạt động đúng trong HashSet và HashMap.",
+          "keyPoints": [
+            "Mặc định equals() của Object chỉ so sánh bằng == (địa chỉ)",
+            "Khế ước bắt buộc: a.equals(b) == true thì a.hashCode() == b.hashCode()",
+            "Nên dùng Objects.equals() và Objects.hash() để gọn và tránh NullPointerException"
+          ],
+          "codeOrExample": "@Override public boolean equals(Object o) {\n  if (this == o) return true;\n  if (!(o instanceof Point p)) return false;\n  return x == p.x && y == p.y;\n}\n@Override public int hashCode() { return Objects.hash(x, y); }",
+          "commonMistakes": [
+            "Override equals() nhưng quên override hashCode() làm HashMap/HashSet lưu trùng hoặc tìm không thấy",
+            "Viết equals(Point p) thay vì equals(Object o) khiến nó trở thành overload chứ không phải override"
+          ],
+          "deepDiveKeywords": [
+            "Java equals and hashCode contract",
+            "Java Object toString equals hashCode tutorial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exceptions",
+      "order": 6,
+      "title": "Xử lý Ngoại lệ (Exception Handling)",
+      "importance": "important",
+      "summary": "Cơ chế xử lý lỗi có cấu trúc giúp chương trình không sập đột ngột và giải phóng tài nguyên an toàn.",
+      "topics": [
+        {
+          "id": "exceptions-checked-unchecked",
+          "title": "Checked vs Unchecked Exception, try-catch-finally & try-with-resources",
+          "summary": "Mọi ngoại lệ kế thừa Throwable, tách thành Error (lỗi JVM) và Exception. Checked Exception (IOException, SQLException) bắt buộc xử lý lúc biên dịch bằng try-catch hoặc throws, còn Unchecked/RuntimeException (NullPointerException, ArithmeticException) xảy ra lúc chạy do lỗi logic.",
+          "keyPoints": [
+            "Bắt exception con trước, exception cha (Exception) sau trong chuỗi catch",
+            "Khối finally luôn chạy kể cả khi có return trong try/catch",
+            "try-with-resources tự động gọi close() cho tài nguyên implement AutoCloseable",
+            "throw ném 1 đối tượng ngoại lệ trong thân hàm; throws khai báo ở chữ ký hàm"
+          ],
+          "codeOrExample": "try (var br = new BufferedReader(new FileReader(\"a.txt\"))) {\n  System.out.println(br.readLine());\n} catch (IOException e) {\n  System.err.println(e.getMessage());\n}",
+          "commonMistakes": [
+            "Đặt catch (Exception e) lên trước catch (IOException e) gây lỗi unreachable catch block",
+            "Nuốt lỗi bằng catch rỗng khiến bug ngầm cực khó gỡ"
+          ],
+          "deepDiveKeywords": [
+            "Java checked vs unchecked exceptions",
+            "Java try with resources AutoCloseable",
+            "Java throw vs throws difference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collections-generics",
+      "order": 7,
+      "title": "Collection Framework & Generics",
+      "importance": "important",
+      "summary": "Thay thế mảng cố định bằng các cấu trúc dữ liệu động an toàn kiểu (List, Set, Map) cùng công cụ sắp xếp chuẩn.",
+      "topics": [
+        {
+          "id": "collections-list-set-map",
+          "title": "List, Set, Map, Generics & Comparable vs Comparator",
+          "summary": "Generics (<T>) kiểm tra kiểu dữ liệu ngay lúc biên dịch để loại bỏ lỗi ép kiểu lúc chạy. Ba họ chính gồm List (có thứ tự, cho trùng), Set (không trùng) và Map (cặp key-value, key duy nhất); sắp xếp đối tượng dùng Comparable (mặc định trong lớp) hoặc Comparator (tách ngoài theo nhiều tiêu chí).",
+          "keyPoints": [
+            "List: ArrayList (truy xuất get(i) O(1)) vs LinkedList (thêm/xóa đầu cuối nhanh)",
+            "Set: HashSet (O(1), không thứ tự) vs TreeSet (O(log n), tự sắp xếp)",
+            "Map: HashMap (O(1), duyệt bằng entrySet()) vs TreeMap (tự sắp xếp theo key)",
+            "Comparable cài compareTo(T o) trong class; Comparator cài compare(T a, T b) ở ngoài"
+          ],
+          "codeOrExample": "List<Integer> list = new ArrayList<>(List.of(10, 20, 30));\nlist.remove(Integer.valueOf(20)); // Xoa theo gia tri, khong phai index\nMap<String, Integer> scores = new HashMap<>();\nscores.put(\"An\", 9);",
+          "commonMistakes": [
+            "Gọi list.remove(2) trên List<Integer> sẽ xóa phần tử ở vị trí index 2 thay vì xóa số 2",
+            "Dùng kiểu nguyên thủy trong Generics như List<int> (bắt buộc dùng Wrapper List<Integer>)"
+          ],
+          "deepDiveKeywords": [
+            "Java Collections Framework List Set Map cheat sheet",
+            "Java Comparable vs Comparator",
+            "Java ArrayList remove int vs Integer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "io-modern",
+      "order": 8,
+      "title": "File I/O & Tính năng Java Hiện đại",
+      "importance": "important",
+      "summary": "Làm việc với tệp tin an toàn qua luồng dữ liệu và viết mã ngắn gọn hơn bằng enum, record, Lambda và Stream API.",
+      "topics": [
+        {
+          "id": "io-streams-files",
+          "title": "Byte/Character Streams & Java NIO Files",
+          "summary": "Java chia I/O thành Byte Stream (InputStream/OutputStream cho dữ liệu nhị phân) và Character Stream (Reader/Writer cho văn bản). Lớp BufferedReader/BufferedWriter tăng tốc đọc/ghi theo dòng, còn java.nio.file.Files hỗ trợ đọc/ghi file gọn chỉ trong 1 dòng lệnh.",
+          "keyPoints": [
+            "Byte Stream dùng cho ảnh, PDF, file nhị phân; Character Stream dùng cho text có bảng mã UTF-8",
+            "Luôn bọc bằng try-with-resources để đảm bảo flush và đóng file",
+            "Files.readString(Path.of(...)) đọc nhanh file text nhỏ từ Java 11+"
+          ],
+          "codeOrExample": "Path p = Path.of(\"notes.txt\");\nFiles.writeString(p, \"Hello\");\nString content = Files.readString(p);",
+          "commonMistakes": [
+            "Quên đóng hoặc flush Writer làm mất dữ liệu vẫn nằm trong bộ đệm"
+          ],
+          "deepDiveKeywords": [
+            "Java Byte Stream vs Character Stream",
+            "Java NIO Files readString writeString"
+          ]
+        },
+        {
+          "id": "modern-enum-record-stream",
+          "title": "Enum, Record, Lambda & Stream API cơ bản",
+          "summary": "enum định nghĩa tập hằng số an toàn kiểu, record (Java 16+) tạo lớp dữ liệu bất biến siêu gọn. Lambda rút gọn biểu thức cho Functional Interface, kết hợp Stream API (filter, map, collect) xử lý tập dữ liệu theo phong cách khai báo.",
+          "keyPoints": [
+            "record Point(int x, int y) {} tự sinh constructor, getter x()/y(), equals, hashCode, toString",
+            "Lambda (x -> x * 2) áp dụng cho interface chỉ có đúng 1 abstract method",
+            "Stream không thay đổi collection gốc; thao tác trung gian (filter/map) chỉ chạy khi có thao tác cuối (toList/count)"
+          ],
+          "codeOrExample": "record Student(String name, int score) {}\nvar top = students.stream()\n  .filter(s -> s.score() >= 8)\n  .map(Student::name)\n  .toList();",
+          "commonMistakes": [
+            "Tái sử dụng một Stream đã chạy thao tác kết thúc gây IllegalStateException"
+          ],
+          "deepDiveKeywords": [
+            "Java record class tutorial",
+            "Java Lambda and Stream API filter map collect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swing-jdbc-jar",
+      "order": 9,
+      "title": "Desktop Java: Swing GUI, JDBC & Đóng gói JAR",
+      "importance": "important",
+      "summary": "Ba mảng thực hành phổ biến trong đồ án & đề thi Java Desktop: dựng giao diện Swing, kết nối CSDL bằng JDBC và đóng gói phân phối JAR.",
+      "topics": [
+        {
+          "id": "swing-basics",
+          "title": "Java Swing GUI, Layout Managers & Event Listeners",
+          "summary": "Swing nằm trong gói javax.swing cung cấp các thành phần giao diện độc lập nền tảng như JFrame, JPanel, JButton, JTable. Layout Manager (BorderLayout, FlowLayout, GridLayout) tự sắp xếp vị trí control, còn Event Listener (ActionListener) lắng nghe thao tác người dùng.",
+          "keyPoints": [
+            "Gói chuẩn là javax.swing (không phải java.swing)",
+            "Nhóm JRadioButton phải đưa vào ButtonGroup để chỉ chọn được 1 nút",
+            "JTable thường dùng DefaultTableModel để thêm/xóa dòng động",
+            "Kiểm tra chọn JCheckBox/JRadioButton bằng isSelected(), gắn sự kiện nút bằng addActionListener()"
+          ],
+          "codeOrExample": "JButton btn = new JButton(\"Save\");\nbtn.addActionListener(e -> System.out.println(\"Clicked\"));",
+          "commonMistakes": [
+            "Gọi nhầm tên hàm không tồn tại như isChecked() thay vì isSelected()",
+            "Quên thêm các JRadioButton vào cùng một ButtonGroup khiến chọn được nhiều nút cùng lúc"
+          ],
+          "deepDiveKeywords": [
+            "Java Swing layout managers BorderLayout FlowLayout GridLayout",
+            "Java Swing JTable DefaultTableModel example"
+          ]
+        },
+        {
+          "id": "jdbc-jar",
+          "title": "JDBC (PreparedStatement, ResultSet) & Đóng gói JAR",
+          "summary": "JDBC (java.sql) kết nối Java với CSDL quan hệ thông qua Connection, PreparedStatement (chống SQL Injection) và ResultSet. Sau khi hoàn thiện ứng dụng, công cụ jar đóng gói các file .class và MANIFEST.MF (chứa Main-Class) thành tệp thực thi .jar.",
+          "keyPoints": [
+            "Mọi chỉ số tham số ? trong PreparedStatement và cột trong ResultSet đều bắt đầu từ 1 (1-based)",
+            "Luôn ưu tiên PreparedStatement thay vì nối chuỗi Statement để chống SQL Injection",
+            "Đóng gói JAR thực thi: jar cvfe app.jar pkg.Main -C bin . (c=create, v=verbose, f=file, e=entry point)"
+          ],
+          "codeOrExample": "PreparedStatement ps = conn.prepareStatement(\"SELECT id FROM users WHERE name = ?\");\nps.setString(1, \"An\");\nResultSet rs = ps.executeQuery();\nif (rs.next()) { int id = rs.getInt(1); }",
+          "commonMistakes": [
+            "Truyền chỉ số 0 vào ps.setString(0, ...) hoặc rs.getString(0) gây SQLException (JDBC đếm từ 1)",
+            "Gọi rs.getInt() trực tiếp không kiểm tra rs.wasNull() khi cột SQL chứa NULL (trả về 0)"
+          ],
+          "deepDiveKeywords": [
+            "Java JDBC PreparedStatement ResultSet tutorial",
+            "Java jar command MANIFEST.MF Main-Class"
+          ]
+        }
+      ]
+    }
+  ]
+}

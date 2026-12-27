@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "guideId": "nodejs-ai-complete",
+    "title": "Modern Server-Side Development with Node.js & AI (13 Sessions)",
+    "subject": "Node.js",
+    "updatedAt": "2026-12-27",
+    "linkedDeckId": "modern-server-side-development-with-nodejs-and-ai-trainer-cl",
+    "overview": "Bản đồ kiến thức đầy đủ 188 trang slide (Session 1 đến Session 13) về phát triển Backend bằng Node.js, Express, MongoDB và tích hợp AI (AIaaS, TensorFlow.js, Prompt & AJV). Bao gồm cả các chú thích phân biệt giữa slide gốc và thực tế sản xuất.",
+    "prerequisites": [
+      "JavaScript cơ bản (biến, hàm, đối tượng, mảng)",
+      "HTML/CSS & khái niệm HTTP cơ bản"
+    ]
+  },
+  "branches": [
+    {
+      "id": "web-foundations",
+      "order": 1,
+      "title": "Nền tảng Client-Server, Web Server & Giới thiệu Node.js (Session 1)",
+      "importance": "core",
+      "summary": "Hiểu vòng đời một HTTP request từ trình duyệt qua DNS đến Web Server và lý do Node.js ra đời cho lập trình server-side bằng JavaScript.",
+      "topics": [
+        {
+          "id": "web-client-server-dns",
+          "title": "Kiến trúc Client-Server, DNS & 6 bước Web Server",
+          "summary": "Kiến trúc Client-Server gồm 3 thành phần (Client, Network, Server) giao tiếp qua cặp Request–Response. Khi truy cập tên miền, trình duyệt hỏi DNS Server để lấy địa chỉ IP rồi mới gửi request tới Web Server để đọc tài nguyên từ Storage và trả về trang web.",
+          "keyPoints": [
+            "Web Server gồm Hardware (kết nối mạng) và Software (xử lý request/response)",
+            "4 chức năng chính: lưu trữ nội dung, phân phối nội dung, bảo trì ứng dụng, quản lý quyền truy cập",
+            "6 bước: Client -> DNS -> trả IP -> Client gửi IP tới Web Server -> đọc Storage -> trả Web Page",
+            "Web Server phổ biến: Apache HTTP Server, Microsoft IIS, Nginx, Lighttpd, Sun Java Web Server"
+          ],
+          "codeOrExample": "Client (www.sample.com) -> DNS Server -> 127.9.1.89\nClient -> Web Server (127.9.1.89) -> Storage -> HTML Response",
+          "commonMistakes": [
+            "Slide trang 4 xếp thanh toán và gợi ý sản phẩm gần cột Static; bản chất đó là chức năng của Dynamic Website",
+            "Slide trang 9 ghi Event-Driven hợp traffic thấp, nhưng thực tế Node.js Event-Driven mạnh nhất ở tải I/O cao"
+          ],
+          "deepDiveKeywords": [
+            "How DNS and Web Server work step by step",
+            "Concurrent vs event-driven web server architecture"
+          ]
+        },
+        {
+          "id": "web-nodejs-intro",
+          "title": "Node.js Runtime, V8 JIT Compiler & Cài đặt",
+          "summary": "Node.js là môi trường runtime mã nguồn mở đa nền tảng cho phép chạy JavaScript phía server, xây dựng trên động cơ V8 của Chrome. Nhờ trình biên dịch Just-in-Time (JIT), Node.js thực thi mã nhanh, dễ mở rộng và mạnh về streaming dữ liệu.",
+          "keyPoints": [
+            "Xây dựng trên Google Chrome V8 engine, dùng JIT compiler thay vì thông dịch thuần",
+            "Giúp dùng chung JavaScript cho cả Frontend lẫn Backend",
+            "Cài đặt từ nodejs.org (.msi) và kiểm tra bằng lệnh node -v"
+          ],
+          "codeOrExample": "node -v",
+          "commonMistakes": [
+            "Nhầm Node.js là một ngôn ngữ lập trình hoặc một Web Framework (Node.js là runtime environment)"
+          ],
+          "deepDiveKeywords": [
+            "Node.js V8 engine JIT compiler explained",
+            "Node.js runtime vs framework"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nodejs-architecture-async",
+      "order": 2,
+      "title": "Kiến trúc Node.js, REPL, Async & 6 Pha Event Loop (Session 2 & 7)",
+      "importance": "core",
+      "summary": "Trái tim của Node.js: cơ chế đơn luồng non-blocking dùng Event Queue, Event Loop và Thread Pool, kết hợp Callback, Promise và async/await.",
+      "topics": [
+        {
+          "id": "arch-event-loop-6-phases",
+          "title": "Event Queue, Thread Pool & 6 Pha của Event Loop",
+          "summary": "Node.js tiếp nhận mọi request vào Event Queue và dùng một vòng lặp sự kiện (Event Loop) để điều phối: tác vụ non-blocking chạy ngay, còn tác vụ blocking (file, DB, mạng) được giao cho Thread Pool xử lý ngầm rồi trả kết quả về Event Loop.",
+          "keyPoints": [
+            "6 pha Event Loop theo thứ tự: Timer -> Pending callbacks -> Idle, ignore -> Poll -> Check -> Close callbacks",
+            "Ưu điểm: mở rộng dọc/ngang tốt, phản hồi nhanh với nhiều kết nối I/O đồng thời",
+            "Hạn chế: tác vụ CPU nặng kéo dài sẽ làm chặn (block) luồng chính; callback lồng sâu dễ gây callback hell"
+          ],
+          "codeOrExample": "console.log('1');\nsetTimeout(() => console.log('3'), 0);\nPromise.resolve().then(() => console.log('2'));\n// Output: 1 -> 2 -> 3",
+          "commonMistakes": [
+            "Chạy vòng lặp tính toán CPU nặng trên main thread khiến toàn bộ request khác bị đơ"
+          ],
+          "deepDiveKeywords": [
+            "Node.js event loop phases explained",
+            "Node.js libuv thread pool vs event loop"
+          ]
+        },
+        {
+          "id": "arch-callback-promise-async",
+          "title": "Callback, Promise & async/await",
+          "summary": "Lập trình bất đồng bộ trong Node.js phát triển qua 3 mức: truyền hàm Callback, dùng đối tượng Promise quản lý 3 trạng thái (Pending, Fulfilled, Rejected) và cú pháp async/await giúp viết code bất đồng bộ gọn như đồng bộ.",
+          "keyPoints": [
+            "Callback: truyền hàm làm tham số để gọi lại khi tác vụ xong mà không chặn luồng",
+            "Promise có 3 trạng thái: Pending -> Fulfilled hoặc Rejected",
+            "Hàm đánh dấu async luôn trả về Promise; từ khóa await chỉ dùng được bên trong hàm async"
+          ],
+          "codeOrExample": "async function loadUser(id) {\n  const res = await fetch(`/users/${id}`);\n  return await res.json();\n}",
+          "commonMistakes": [
+            "Quên await trước hàm async khiến biến nhận về Promise { <pending> } thay vì dữ liệu thật",
+            "Quên bọc try-catch quanh await làm lỗi Rejected không được bắt"
+          ],
+          "deepDiveKeywords": [
+            "JavaScript callback vs Promise vs async await",
+            "JavaScript Promise states pending fulfilled rejected"
+          ]
+        },
+        {
+          "id": "arch-repl-npm-nvm",
+          "title": "REPL, Global Objects & Phân biệt NPM vs NVM",
+          "summary": "REPL (Read-Evaluate-Print-Loop) là shell tương tác đi kèm Node.js để thử nhanh đoạn mã JS mà không cần tạo file. NPM quản lý thư viện/package dự án, còn NVM quản lý và chuyển đổi nhiều phiên bản Node.js trên cùng một máy.",
+          "keyPoints": [
+            "Lệnh REPL phổ biến: .help, .clear/.break, .save <file>, .load <file>, Ctrl+C hai lần hoặc Ctrl+D để thoát",
+            "4 Global Objects trong slide: console, process, buffer, timer",
+            "NPM cài/cập nhật/gỡ package từ npm registry; NVM cài và đổi phiên bản Node.js"
+          ],
+          "codeOrExample": "npm install express        // Cai cuc bo\nnpm install -g nodemon     // Cai toan cuc",
+          "commonMistakes": [
+            "Nhầm lẫn vai trò giữa NPM (quản lý package) và NVM (quản lý phiên bản Node)"
+          ],
+          "deepDiveKeywords": [
+            "Node.js REPL commands cheat sheet",
+            "NPM vs NVM difference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modules-ecosystem",
+      "order": 3,
+      "title": "Hệ thống Module & Built-in / Third-Party Modules (Session 3, 4 & 5)",
+      "importance": "core",
+      "summary": "Tách mã thành module tái sử dụng bằng require() và module.exports, làm chủ các module lõi (fs, http, url, events, os, path, querystring) và gói ngoài phổ biến.",
+      "topics": [
+        {
+          "id": "mod-types-fs-os-path",
+          "title": "3 Loại Module, module.exports, fs, os & path",
+          "summary": "Node.js chia module thành 3 loại: Core (có sẵn), Local (tự viết, xuất bằng module.exports) và Third-Party (cài qua npm). Các module tiện ích lõi gồm fs xử lý tệp, os đọc thông tin hệ điều hành và path xử lý đường dẫn đa nền tảng.",
+          "keyPoints": [
+            "Nhập module bằng require('ten_module'); xuất local module bằng module.exports",
+            "fs: open, readFile, writeFile, appendFile, unlink / rmdir",
+            "os: os.type(), os.platform(), os.totalmem(); path: join(), parse(), dirname(), extname()"
+          ],
+          "codeOrExample": "const path = require('path');\nconst full = path.join(__dirname, 'data', 'users.json');",
+          "commonMistakes": [
+            "Nối đường dẫn bằng chuỗi '/' hoặc '\\\\' thủ công thay vì path.join() gây lỗi giữa Windows và Linux"
+          ],
+          "deepDiveKeywords": [
+            "Node.js CommonJS require module.exports vs ES Modules",
+            "Node.js fs and path module tutorial"
+          ]
+        },
+        {
+          "id": "mod-http-url-events",
+          "title": "Built-in Modules: http, url & events (EventEmitter)",
+          "summary": "Module http cung cấp 3 lớp chính (http.Server, http.ClientRequest, http.ServerResponse) để dựng server thuần. Module url tách/ghép địa chỉ, còn module events dùng lớp EventEmitter triển khai lập trình hướng sự kiện.",
+          "keyPoints": [
+            "http.Server: createServer(), listen(), close(); ServerResponse: writeHead(), write(), end()",
+            "url (trong slide): url.parse() tách thành object, url.format() ghép lại thành chuỗi",
+            "EventEmitter: on(), once(), emit(), removeListener(), setMaxListeners(n)"
+          ],
+          "codeOrExample": "const EventEmitter = require('events');\nconst bus = new EventEmitter();\nbus.once('ready', () => console.log('Started'));\nbus.emit('ready');",
+          "commonMistakes": [
+            "url.parse() và module domain trong slide hiện đã cũ/deprecated — dự án mới nên dùng lớp chuẩn WHATWG URL"
+          ],
+          "deepDiveKeywords": [
+            "Node.js http createServer request response",
+            "Node.js EventEmitter on once emit",
+            "Node.js WHATWG URL vs url.parse"
+          ]
+        },
+        {
+          "id": "mod-querystring-mail-upload",
+          "title": "querystring, Gửi Email (nodemailer) & Upload File (formidable)",
+          "summary": "querystring phân tích cặp key-value trong URL (parse/stringify, alias decode/encode). Vì Node.js không có module built-in cho email và upload file, hệ sinh thái dùng các gói third-party như nodemailer và formidable.",
+          "keyPoints": [
+            "querystring: parse/decode, stringify/encode, escape, unescape",
+            "nodemailer: cài qua npm install nodemailer, cấu hình transport (VD: Gmail) để gửi mail",
+            "formidable: cài qua npm install formidable để parse form multipart upload tệp"
+          ],
+          "codeOrExample": "const qs = require('querystring');\nconst obj = qs.parse('page=2&sort=asc');",
+          "commonMistakes": [
+            "querystring là API legacy; trong Node hiện đại thường dùng URLSearchParams thay thế"
+          ],
+          "deepDiveKeywords": [
+            "Node.js URLSearchParams vs querystring",
+            "Node.js nodemailer send email tutorial",
+            "Node.js formidable vs multer file upload"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "express-rest-mongodb",
+      "order": 4,
+      "title": "Express.js, RESTful API & MongoDB CRUD (Session 6, 8 & 9)",
+      "importance": "core",
+      "summary": "Xây dựng ứng dụng Web và RESTful API chuẩn bằng Express.js (MVC, Middleware, GET/POST) và kết nối lưu trữ dữ liệu với MongoDB.",
+      "topics": [
+        {
+          "id": "express-mvc-middleware",
+          "title": "Kiến trúc MVC, Luồng Middleware & req/res trong Express",
+          "summary": "Express.js là framework tối giản, mở rộng tốt theo mô hình MVC (Model-View-Controller). Mọi request đi qua chuỗi tuần tự: Server instance -> Router -> Middleware -> Handler Functions -> Templating / Static file serving.",
+          "keyPoints": [
+            "req: body, headers, ip, method, params, query, url",
+            "res: send(), json(), render(), redirect(), download(), status(), set()",
+            "GET gửi dữ liệu nhỏ trên URL (cache/bookmark được); POST gửi dữ liệu lớn trong body (không cache)"
+          ],
+          "codeOrExample": "app.use(express.json());\napp.use((req, res, next) => {\n  console.log(req.method, req.url);\n  next();\n});",
+          "commonMistakes": [
+            "Quên gọi next() trong middleware làm request bị treo vĩnh viễn",
+            "Slide trang 87 ghi nhầm npm install init (đúng là npm init) và trang 91 nói POST bảo mật cao (thực tế phải dùng HTTPS)"
+          ],
+          "deepDiveKeywords": [
+            "Express.js middleware execution order next()",
+            "HTTP GET vs POST security HTTPS",
+            "Express.js MVC folder structure"
+          ]
+        },
+        {
+          "id": "rest-http-mongodb",
+          "title": "RESTful API vs HTTP API & Kết nối MongoDB CRUD",
+          "summary": "RESTful API là tập con của HTTP API tuân theo các nguyên tắc REST (stateless, resource-centric, uniform interface, versioning, HATEOAS). Node.js kết nối MongoDB qua driver mongodb (hoặc Mongoose) và ánh xạ trực tiếp 4 thao tác CRUD sang POST, GET, PUT, DELETE.",
+          "keyPoints": [
+            "SQL drivers: mysql2, pg, sqlite3, mssql · NoSQL drivers: mongodb, ioredis (Redis), couchbase, cassandra-driver",
+            "CRUD Express: CREATE = app.post(), READ = app.get(), UPDATE = app.put(), DELETE = app.delete()",
+            "Dùng express.json() để đọc req.body, lấy ID từ req.params.id và trả mã trạng thái qua res.status()",
+            "Kiểm thử nhanh các endpoint CRUD bằng công cụ dòng lệnh cURL"
+          ],
+          "codeOrExample": "app.get('/api/books/:id', async (req, res) => {\n  const book = await booksCol.findOne({ _id: req.params.id });\n  res.status(200).json(book);\n});",
+          "commonMistakes": [
+            "Slide trang 125 viết nhầm tên Redis thành Reddit (driver đúng là ioredis cho Redis)",
+            "Quên đăng ký app.use(express.json()) khiến req.body luôn là undefined"
+          ],
+          "deepDiveKeywords": [
+            "RESTful API principles HATEOAS stateless",
+            "Node.js Express MongoDB CRUD tutorial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-integration-deploy",
+      "order": 5,
+      "title": "Tích hợp AI với Node.js & Triển khai Ứng dụng (Session 10–13)",
+      "importance": "important",
+      "summary": "Dùng Node.js làm lớp điều phối AI (AIaaS, Streaming, AJV validation, TensorFlow.js/Brain.js/ML.js) và triển khai ứng dụng hoàn chỉnh lên GitHub + Render.",
+      "topics": [
+        {
+          "id": "ai-orchestration-aiaas",
+          "title": "AIaaS, Prompt Engineering, Streaming & An toàn Output (AJV)",
+          "summary": "Node.js đóng vai trò tầng điều phối (Orchestration Layer) giữa người dùng, CSDL và các mô hình AI cloud (AIaaS như Gemini, OpenAI, Claude, AWS Bedrock). Để chạy an toàn trong thực tế cần thiết kế prompt rõ ràng, bắt lỗi try-catch, kiểm định JSON bằng AJV, làm sạch input và giới hạn tần suất gọi.",
+          "keyPoints": [
+            "3 nhóm logic AI: Predictive (dự đoán), Generative (tạo nội dung), Reasoning-based (suy luận)",
+            "Streaming phản hồi thời gian thực: Server-Sent Events (SSE), WebSocket và Backpressure Management",
+            "5 tiêu chí Prompt tốt: Clear, Context-aware, Structured, Constrained, Guarded",
+            "3 thư viện ML nhẹ trong Node: TensorFlow.js (deep learning/NLP), Brain.js (neural net cơ bản), ML.js (Linear Regression, K-means)",
+            "Responsible AI: Privacy by Design, Transparency, Fairness/Bias Testing, Human-in-the-Loop, Monitoring"
+          ],
+          "codeOrExample": "// 3 buoc ket noi AIaaS: 1) Tao API Key -> 2) Luu vao .env -> 3) Goi qua REST hoac SDK\nconst apiKey = process.env.GEMINI_API_KEY;",
+          "commonMistakes": [
+            "Commit file .env chứa API Key lên GitHub gây lộ khóa bảo mật",
+            "Tin tưởng mù quáng chuỗi JSON từ LLM mà không bọc try-catch và validate schema bằng AJV/Zod"
+          ],
+          "deepDiveKeywords": [
+            "Node.js Server-Sent Events SSE AI streaming",
+            "AJV JSON schema validation Node.js",
+            "TensorFlow.js vs Brain.js Node.js"
+          ]
+        },
+        {
+          "id": "ai-projects-deploy",
+          "title": "Dự án thực hành (Library AI & Movie App) & Deploy Render",
+          "summary": "Hai ứng dụng thực hành tổng hợp toàn bộ kiến thức: dùng Express, EJS, MongoDB Atlas, Passport + express-session cho đăng nhập/phân quyền, TensorFlow.js cho gợi ý sách, sau đó đưa mã nguồn lên GitHub và triển khai lên cloud Render.",
+          "keyPoints": [
+            "Tách cấu trúc rõ: model/ (schemas), views/ (.ejs), public/ (css/images), services/ (AI worker)",
+            "Xác thực phiên dùng passport, passport-local và app.use(express-session)",
+            "Quy trình deploy: tạo cluster MongoDB Atlas -> lấy connection string -> push GitHub -> deploy trên Render"
+          ],
+          "codeOrExample": "node Movie-list.js // Chay local tai http://localhost:3000/",
+          "commonMistakes": [
+            "Quên thêm IP/Whitelist trên MongoDB Atlas khi deploy lên Render làm app không kết nối được DB"
+          ],
+          "deepDiveKeywords": [
+            "Express Passport local authentication express-session",
+            "Deploy Node.js MongoDB Atlas app on Render"
+          ]
+        }
+      ]
+    }
+  ]
+}

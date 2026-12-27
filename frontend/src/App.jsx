@@ -7,6 +7,7 @@ import TriageView from './components/TriageView';
 import CheatSheetView from './components/CheatSheetView';
 import QuizArena from './components/QuizArena';
 import LastLookView from './components/LastLookView';
+import GuidesView from './components/GuidesView';
 import ImportModal from './components/ImportModal';
 import GlobalSearchDrawer from './components/GlobalSearchDrawer';
 import RulesDrawer from './components/RulesDrawer';
@@ -14,6 +15,7 @@ import QrLanModal from './components/QrLanModal';
 
 export default function App() {
   const [decks, setDecks] = useState([]);
+  const [guides, setGuides] = useState([]);
   const [activeDeckId, setActiveDeckId] = useState(() => localStorage.getItem('cram_deck') || '');
   const [pack, setPack] = useState(null);
   const [progress, setProgress] = useState(null);
@@ -48,9 +50,19 @@ export default function App() {
     localStorage.setItem('cram_font', String(fontScale));
   }, [fontScale]);
 
+  const loadGuidesList = useCallback(async () => {
+    try {
+      const g = await api.listGuides();
+      setGuides(g.guides || []);
+    } catch {
+      // Non-fatal if guides endpoint is empty
+    }
+  }, []);
+
   const loadDeckList = useCallback(async (preferredId) => {
     try {
       const [h, d] = await Promise.all([api.health(), api.listDecks()]);
+      loadGuidesList();
       setLanUrls(h.lanUrls || []);
       setDecks(d.decks || []);
       const target =
@@ -224,6 +236,7 @@ export default function App() {
           if (phase !== 'drill') setCustomDrillIds(null);
         }}
         deathCount={deathCount}
+        guideCount={guides.length}
         pacingSeconds={pacingSeconds}
         pacingTotalMin={pacingTotalMin}
         pacingRunning={pacingRunning}
@@ -248,7 +261,19 @@ export default function App() {
           </div>
         )}
 
-        {loading ? (
+        {activePhase === 'guides' ? (
+          <GuidesView
+            guides={guides}
+            activeDeckId={activeDeckId}
+            onRefreshGuides={loadGuidesList}
+            onJumpToDeck={(deckId) => {
+              setActiveDeckId(deckId);
+              localStorage.setItem('cram_deck', deckId);
+              setCustomDrillIds(null);
+              setActivePhase('strategy');
+            }}
+          />
+        ) : loading ? (
           <div className="py-20 text-center text-sm text-slate-500">Đang tải bộ đề từ ổ cứng...</div>
         ) : !pack ? (
           <div className="py-20 text-center space-y-3">

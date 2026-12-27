@@ -19,6 +19,13 @@ const {
   bulkUpdateBucket,
   resetProgress,
 } = require('./src/progressStore');
+const {
+  loadAllGuides,
+  loadGuideById,
+  saveGuide,
+  getGuideProgress,
+  updateGuideTopicStatus,
+} = require('./src/guideLoader');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
@@ -165,6 +172,63 @@ app.post('/api/decks/:id/reset', (req, res) => {
   const { level } = req.body;
   const progress = resetProgress(pack.meta.deckId, level || 'session');
   res.json({ ok: true, progress });
+});
+
+// ============================================================
+// Subject Guides Library (Tài liệu môn học)
+// ============================================================
+app.get('/api/guides', (req, res) => {
+  const guides = loadAllGuides();
+  const summaries = guides.map((g) => {
+    const progress = getGuideProgress(g.meta.guideId);
+    let totalTopics = 0;
+    let understood = 0;
+    let deepDive = 0;
+    for (const br of g.branches) {
+      for (const t of br.topics) {
+        totalTopics += 1;
+        if (progress[t.id] === 'understood') understood += 1;
+        if (progress[t.id] === 'deep_dive') deepDive += 1;
+      }
+    }
+    return {
+      meta: g.meta,
+      branchCount: g.branches.length,
+      counts: { totalTopics, understood, deepDive },
+    };
+  });
+  res.json({ guides: summaries });
+});
+
+app.get('/api/guides/:id', (req, res) => {
+  const guide = loadGuideById(req.params.id);
+  if (!guide) return res.status(404).json({ error: 'Không tìm thấy tài liệu.' });
+  const progress = getGuideProgress(guide.meta.guideId);
+  res.json({ guide, progress });
+});
+
+app.post('/api/guides/import', (req, res) => {
+  try {
+    const { raw } = req.body;
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    const guide = saveGuide(parsed);
+    res.json({ ok: true, guideId: guide.meta.guideId, guide });
+  } catch (err) {
+    res.status(400).json({ ok: false, error: err.message });
+  }
+});
+
+app.patch('/api/guides/:id/progress', (req, res) => {
+  const guide = loadGuideById(req.params.id);
+  if (!guide) return res.status(404).json({ error: 'Không tìm thấy tài liệu.' });
+  const { topicId, status } = req.body;
+  if (!topicId) return res.status(400).json({ error: 'Thiếu topicId.' });
+  try {
+    const progress = updateGuideTopicStatus(guide.meta.guideId, String(topicId), status || 'unread');
+    res.json({ ok: true, progress });
+  } catch (err) {
+    res.status(400).json({ ok: false, error: err.message });
+  }
 });
 
 // ============================================================
